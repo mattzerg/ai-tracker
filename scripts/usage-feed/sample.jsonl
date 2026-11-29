@@ -1,0 +1,6 @@
+{"timestamp":"2026-11-26T09:12:00Z","model":"anthropic__claude-sonnet-4-6","task_type":"coding","cost_usd":0.142,"outcome":"pass","task_id":"t_demo_001"}
+{"timestamp":"2026-11-26T10:05:30Z","model":"anthropic__claude-sonnet-4-6","task_type":"coding","cost_usd":0.185,"outcome":"fail","task_id":"t_demo_002"}
+{"timestamp":"2026-11-26T11:20:00Z","model":"openai__gpt-5.4","task_type":"coding","cost_usd":0.095,"outcome":"pass","task_id":"t_demo_003"}
+{"timestamp":"2026-11-26T12:45:00Z","model":"openai__gpt-5.4","task_type":"extraction","cost_usd":0.021,"outcome":"pass","task_id":"t_demo_004"}
+{"timestamp":"2026-11-26T14:10:00Z","model":"google__gemini-2.5-flash","task_type":"extraction","cost_usd":0.008,"outcome":"pass"}
+{"timestamp":"2026-11-26T15:00:00Z","model":"anthropic__claude-sonnet-4-6","task_type":"review","cost_usd":0.064,"outcome":"pass","task_id":"t_demo_006"}
