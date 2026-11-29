@@ -7,13 +7,12 @@
   "released": null,
   "built_on_models": [],
   "oss": true,
-  "oss_repo": "https://github.com/microsoft/agent-framework",
   "pricing_tiers": [
     {
       "name": "Free",
       "monthly_usd": 0,
       "per_seat": false,
-      "notes": "Open source"
+      "notes": "Open source (GitHub repo temporarily private during PyPI incident)"
     }
   ],
   "free_tier": true,
@@ -22,15 +21,16 @@
     "code"
   ],
   "links": {
-    "homepage": "https://github.com/microsoft/agent-framework",
-    "docs": "https://github.com/microsoft/agent-framework"
+    "homepage": "https://learn.microsoft.com/en-us/agent-framework/",
+    "docs": "https://learn.microsoft.com/en-us/agent-framework/overview/"
   },
   "tags": [
     "agentic-ai",
     "python"
   ],
   "sources": [
-    "https://github.com/microsoft/agent-framework"
+    "https://learn.microsoft.com/en-us/agent-framework/overview/",
+    "https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/"
   ],
   "status": "ga"
 }

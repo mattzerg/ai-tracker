@@ -3,7 +3,9 @@ name: ingest
 # Nightly ingest: pulls fresh data from authoritative + supplementary sources,
 # runs the merge layer, applies pricing/link/tag updates to existing entries
 # (skips new entries from supplementary — those still require human review via
-# the submissions/queue PR pattern), commits, and pushes.
+# the submissions/queue PR pattern), reverts timestamp-only diffs, and commits
+# + pushes only when models, tools, first-class repos, events, or candidate
+# rows actually changed.
 #
 # Manual trigger via workflow_dispatch supports --dry-run for safety.
 
@@ -33,7 +35,7 @@ jobs:
 
       # pnpm version comes from package.json's packageManager pin — specifying
       # it here too makes action-setup@v4 hard-fail ("Multiple versions of pnpm
-      # specified"), which killed every scheduled ingest 06-30 -> 07-04.
+      # specified"), which killed scheduled ingests #1-#37 (2026-05-29..2026-07-04).
       - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
@@ -62,11 +64,13 @@ jobs:
       - name: Commit + push if anything changed
         if: ${{ inputs.dry_run != true }}
         run: |
-          if git diff --quiet data/; then
-            echo "No data changes — nothing to commit."
+          node scripts/ingest/filter-timestamp-only-diffs.ts
+          CHANGED="$(git status --porcelain -- data/models data/tools data/repos data/events data/repo-candidates)"
+          if [ -z "$CHANGED" ]; then
+            echo "No real catalog or candidate changes — nothing to commit."
             exit 0
           fi
-          git add data/
+          git add -- data/models data/tools data/repos data/events data/repo-candidates
           git commit -m "ingest($(date -u +%Y-%m-%d)): nightly updates" \
             -m "Auto-applied updates from authoritative + supplementary sources." \
             -m "New entries from supplementary sources skipped (review-required)."
