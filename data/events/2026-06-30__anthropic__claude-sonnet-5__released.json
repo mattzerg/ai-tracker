@@ -1,0 +1,8 @@
+{
+  "date": "2026-06-30",
+  "entity": "anthropic__claude-sonnet-5",
+  "type": "released",
+  "summary": "Claude Sonnet 5 released by anthropic. 1,000,000-token context.",
+  "source": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+  "submitted_by": "ingest-bot"
+}

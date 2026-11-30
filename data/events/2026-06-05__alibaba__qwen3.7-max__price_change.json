@@ -1,0 +1,13 @@
+{
+  "date": "2026-06-05",
+  "entity": "alibaba__qwen3.7-max",
+  "type": "price_change",
+  "summary": "Qwen3.7 Max: Output price increased from $3.75/M to $7.5/M (100% change).",
+  "delta": {
+    "field": "pricing.output_per_mtok",
+    "from": 3.75,
+    "to": 7.5
+  },
+  "source": "https://qwenlm.github.io/",
+  "submitted_by": "ingest-bot"
+}

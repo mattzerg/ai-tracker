@@ -1,0 +1,36 @@
+{
+  "kind": "model",
+  "id": "anthropic__claude-sonnet-5",
+  "name": "Claude Sonnet 5",
+  "provider": "anthropic",
+  "released": "2026-06-30",
+  "context_window": 1000000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2,
+    "output_per_mtok": 10,
+    "cached_input_per_mtok": 0.2,
+    "as_of": "2026-10-10"
+  },
+  "links": {
+    "homepage": "https://www.anthropic.com/claude",
+    "docs": "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+  },
+  "tags": [
+    "balanced",
+    "long-context",
+    "extended-thinking",
+    "legacy"
+  ],
+  "sources": [
+    "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+  ],
+  "status": "ga",
+  "token_multiplier": 1.3
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "id": "hkuds-nanobot",
+  "name": "nanobot",
+  "vendor": "HKUDS",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/HKUDS/nanobot",
+  "pricing_tiers": [
+    {
+      "name": "Self-hosted software",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "No software license fee for uses permitted by the project license; model/API usage and hosting costs are separate. See license terms."
+    }
+  ],
+  "free_tier": null,
+  "pricing_notes": "Self-hosted software fees are separate from hosted plans. Model/API usage, hosting and other infrastructure may cost extra; a hosted free tier is not established by these sources.",
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "modalities": [],
+  "links": {
+    "homepage": "https://nanobot.wiki",
+    "docs": "https://github.com/HKUDS/nanobot"
+  },
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/HKUDS/nanobot",
+    "https://raw.githubusercontent.com/HKUDS/nanobot/main/README.md",
+    "https://raw.githubusercontent.com/HKUDS/nanobot/main/LICENSE"
+  ],
+  "status": null
+}

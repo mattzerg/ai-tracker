@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "id": "langchain-ai-langchain",
+  "name": "LangChain",
+  "vendor": "LangChain",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/langchain-ai/langchain",
+  "pricing_tiers": [
+    {
+      "name": "Self-hosted software",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "No software license fee for uses permitted by the project license; model/API usage and hosting costs are separate. See license terms."
+    }
+  ],
+  "free_tier": null,
+  "pricing_notes": "Self-hosted software fees are separate from hosted plans. Model/API usage, hosting and other infrastructure may cost extra; a hosted free tier is not established by these sources.",
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "modalities": [],
+  "links": {
+    "homepage": "https://docs.langchain.com/langchain/",
+    "docs": "https://github.com/langchain-ai/langchain"
+  },
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/langchain-ai/langchain",
+    "https://raw.githubusercontent.com/langchain-ai/langchain/master/README.md",
+    "https://raw.githubusercontent.com/langchain-ai/langchain/master/LICENSE"
+  ],
+  "status": null
+}

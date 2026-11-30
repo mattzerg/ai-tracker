@@ -1,0 +1,8 @@
+{
+  "date": "2026-09-01",
+  "entity": "anthropic__claude-fable-5-1",
+  "type": "released",
+  "summary": "Claude Fable 5.1 released by anthropic. 1,000,000-token context.",
+  "source": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+  "submitted_by": "ingest-bot"
+}

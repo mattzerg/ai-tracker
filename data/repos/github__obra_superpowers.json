@@ -1,0 +1,43 @@
+{
+  "kind": "repo",
+  "id": "github__obra_superpowers",
+  "owner": "obra",
+  "name": "superpowers",
+  "full_name": "obra/superpowers",
+  "description": "An agentic skills framework & software development methodology that works.",
+  "category": "agent-framework",
+  "language": "Shell",
+  "license": "MIT License",
+  "stars": 318149,
+  "forks": 28351,
+  "open_issues": 355,
+  "topics": [
+    "ai",
+    "brainstorming",
+    "coding",
+    "obra",
+    "sdlc",
+    "skills",
+    "subagent-driven-development",
+    "superpowers"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/obra/superpowers",
+  "package_urls": [],
+  "created_at": "2025-10-09",
+  "pushed_at": "2026-11-03",
+  "archived": false,
+  "tags": [
+    "ai",
+    "brainstorming",
+    "coding",
+    "obra",
+    "sdlc",
+    "skills",
+    "subagent-driven-development",
+    "superpowers"
+  ],
+  "sources": [
+    "https://github.com/obra/superpowers"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "id": "rlaope-oh-my-hermes",
+  "name": "oh-my-hermes",
+  "vendor": "rlaope",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/rlaope/oh-my-hermes",
+  "pricing_tiers": [
+    {
+      "name": "Self-hosted software",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "No software license fee for uses permitted by the project license; model/API usage and hosting costs are separate. See license terms."
+    }
+  ],
+  "free_tier": null,
+  "pricing_notes": "Self-hosted software fees are separate from hosted plans. Model/API usage, hosting and other infrastructure may cost extra; a hosted free tier is not established by these sources.",
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability. The README labels the desktop component beta; that label is not applied to the whole project.",
+  "modalities": [],
+  "links": {
+    "homepage": "https://omher.app/",
+    "docs": "https://github.com/rlaope/oh-my-hermes"
+  },
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/rlaope/oh-my-hermes",
+    "https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/README.md",
+    "https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/LICENSE"
+  ],
+  "status": null
+}

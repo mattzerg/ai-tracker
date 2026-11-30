@@ -1,0 +1,50 @@
+{
+  "kind": "model",
+  "id": "anthropic__claude-haiku-5-5",
+  "name": "Claude Haiku 5.5",
+  "provider": "anthropic",
+  "released": "2026-10-07",
+  "context_window": 1000000,
+  "output_window": 128000,
+  "modalities": ["text", "vision"],
+  "license": "proprietary",
+  "pricing": null,
+  "pricing_tiers": [
+    {
+      "max_prompt_tokens_inclusive": 100000,
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "cached_input_per_mtok": 0.01
+    },
+    {
+      "min_prompt_tokens_exclusive": 100000,
+      "input_per_mtok": 0.5,
+      "output_per_mtok": 2.5,
+      "cached_input_per_mtok": 0.05
+    }
+  ],
+  "pricing_tiers_as_of": "2026-10-11",
+  "links": {
+    "homepage": "https://www.anthropic.com/claude/haiku",
+    "docs": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+  },
+  "tags": ["high-volume", "fast", "small-model"],
+  "benchmarks": {
+    "gdpval_aa_v2_1": 1620,
+    "aa_briefcase_v1_1": 1578,
+    "osworld_2_1_offline_subset": 0.724,
+    "humanitys_last_exam_no_tools": 0.459,
+    "humanitys_last_exam_with_tools": 0.574,
+    "terminal_bench_4_0": 0.392,
+    "frontiercode_1_1_main": 0.464,
+    "chartography_no_tools": 0.464
+  },
+  "sources": [
+    "https://www.anthropic.com/claude-haiku-5-5",
+    "https://www.anthropic.com/claude-haiku-5-5-system-card",
+    "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+  ],
+  "status": "ga",
+  "token_multiplier": 1.3
+}
