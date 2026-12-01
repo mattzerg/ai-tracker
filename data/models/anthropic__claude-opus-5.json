@@ -31,15 +31,8 @@
   "sources": [
     "https://platform.claude.com/docs/en/models/opus-5/overview",
     "https://platform.claude.com/docs/en/about-claude/pricing",
-    "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+    "https://openrouter.ai/api/v1/models"
   ],
-  "status": "ga",
-  "token_multiplier": 1.3,
-  "refusal_risk": [
-    "cyber",
-    "bio",
-    "frontier_llm",
-    "reasoning_extraction",
-    "general_harms"
-  ]
+  "status": "ga"
 }

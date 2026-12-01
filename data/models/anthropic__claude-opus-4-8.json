@@ -16,6 +16,12 @@
     "output_per_mtok": 25,
     "as_of": "2026-06-02"
   },
+  "benchmarks": {
+    "swe_bench_verified": 0.886,
+    "gpqa_diamond": 0.936,
+    "terminal_bench": 0.746,
+    "swe_bench_pro": 0.692
+  },
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
@@ -31,13 +37,8 @@
     "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
     "https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-8",
     "https://www.anthropic.com/claude/opus",
-    "https://llm-stats.com/blog/research/claude-opus-4-8-launch"
+    "https://llm-stats.com/blog/research/claude-opus-4-8-launch",
+    "https://openrouter.ai/api/v1/models"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "swe_bench_verified": 0.886,
-    "gpqa_diamond": 0.936,
-    "terminal_bench": 0.746,
-    "swe_bench_pro": 0.692
-  }
+  "status": "ga"
 }
