@@ -1,0 +1,52 @@
+{
+  "kind": "repo",
+  "id": "github__rebelytics_one-skill-to-rule-them-all",
+  "owner": "rebelytics",
+  "name": "one-skill-to-rule-them-all",
+  "full_name": "rebelytics/one-skill-to-rule-them-all",
+  "description": "The meta-skill that improves your skills, including itself. Turns the corrections, judgement calls and repeated workflows of your sessions (autonomous or human-led) into small skill updates and new skill candidates, each with its evidence and reason. Nothing touches a skill until you approve it. Augmented Expertise in practice. CC BY 4.0.",
+  "category": "workflow-automation",
+  "language": "Markdown",
+  "license": "Creative Commons Attribution 4.0 International",
+  "stars": 4081,
+  "forks": 413,
+  "open_issues": 27,
+  "topics": [
+    "agent-skills",
+    "ai-skills",
+    "augmented-expertise",
+    "awesome-skills",
+    "claude",
+    "claude-code",
+    "claude-code-skill",
+    "claude-code-skills",
+    "claude-cowork",
+    "claude-skills",
+    "meta-skill",
+    "rebelytics",
+    "skill-automation",
+    "skill-builder",
+    "skill-creation",
+    "skill-improvement",
+    "skill-management",
+    "skills"
+  ],
+  "homepage": "https://www.rebelytics.com/task-observer/",
+  "repo_url": "https://github.com/rebelytics/one-skill-to-rule-them-all",
+  "package_urls": [],
+  "created_at": "2026-02-15",
+  "pushed_at": "2026-11-27",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-skills",
+    "augmented-expertise",
+    "awesome-skills",
+    "claude",
+    "claude-code",
+    "markdown"
+  ],
+  "sources": [
+    "https://github.com/rebelytics/one-skill-to-rule-them-all"
+  ]
+}

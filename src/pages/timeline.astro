@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { dedupedEventSummary, entityById, eventSlug, loadEvents, loadModels } from "../lib/data.ts";
 
@@ -43,18 +44,23 @@ const maxDate = events.length ? events[0].date : "";
   {events.length === 0 ? (
     <p><em>No events yet.</em></p>
   ) : (
-    <ul id="timeline">
+    <ul id="timeline" class="tl-list">
       {events.map((e) => {
         const entity = entityById(e.entity);
-        const path = entity?.kind === "model" ? `/models/${e.entity}` : entity?.kind === "tool" ? `/tools/${e.entity}` : `/repos/${e.entity}`;
+        const path = entity?.kind === "model" ? `${siteBase}/models/${e.entity}` : entity?.kind === "tool" ? `${siteBase}/tools/${e.entity}` : `${siteBase}/repos/${e.entity}`;
         const provider = entity?.kind === "model" ? entity.provider : entity?.kind === "tool" ? (entity as any).vendor : (entity as any)?.owner ?? "";
         return (
-          <li data-provider={provider} data-type={e.type} data-date={e.date}>
-            <code>{e.date}</code> · <strong>{e.type}</strong> ·
-            <a href={path}>{entity?.name ?? e.entity}</a>
-            — {dedupedEventSummary(e.summary, entity?.name)}
-            {" "}<a href={`/events/${eventSlug(e)}`}>[details]</a>
-            {" "}<a href={e.source} rel="nofollow noopener">[source]</a>
+          <li class="tl-item" data-provider={provider} data-type={e.type} data-date={e.date}>
+            <code class="tl-date">{e.date}</code>
+            <span class="tl-type" data-type={e.type}>{e.type.replaceAll("_", " ")}</span>
+            <div class="tl-body">
+              <a class="tl-entity" href={path}>{entity?.name ?? e.entity}</a>
+              <span class="tl-summary">{dedupedEventSummary(e.summary, entity?.name)}</span>
+            </div>
+            <div class="tl-links">
+              <a class="tl-action" href={`${siteBase}/events/${eventSlug(e)}`}>Details</a>
+              <a class="tl-action tl-source" href={e.source} rel="nofollow noopener">Source ↗</a>
+            </div>
           </li>
         );
       })}
@@ -62,11 +68,35 @@ const maxDate = events.length ? events[0].date : "";
   )}
 
   <style>
-    .filters { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; padding: 0.75rem; background: #f6f6f6; border-radius: 4px; flex-wrap: wrap; }
-    .filters label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
-    .filters select, .filters input[type="date"] { padding: 0.25rem 0.4rem; font: inherit; }
-    .count { margin-left: auto; color: #666; font-size: 0.85rem; }
-    li[hidden] { display: none; }
+    .filters { display: flex; gap: 0.85rem; align-items: center; margin: 1rem 0 1.25rem; padding: 0.85rem 1rem; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; flex-wrap: wrap; }
+    .filters label { display: inline-flex; gap: 0.45rem; align-items: center; font-size: 0.88rem; font-weight: 600; color: var(--muted, #687386); }
+    .filters select, .filters input[type="date"] { padding: 0.35rem 0.55rem; border: 1px solid var(--line, #cbd5e1); border-radius: 6px; background: #fff; color: var(--text, #18202f); font: inherit; font-weight: 500; }
+    .count { margin-left: auto; color: var(--muted, #687386); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tl-list { list-style: none; padding: 0; margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; overflow: hidden; }
+    .tl-item { display: grid; grid-template-columns: 6.6rem 7.2rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: baseline; padding: 0.7rem 1rem; border-bottom: 1px solid #eef2f6; font-size: 0.9rem; }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-item:hover { background: #f8fafc; }
+    .tl-item[hidden] { display: none; }
+    .tl-date { color: var(--muted, #687386); font-size: 0.84rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tl-type { display: inline-flex; align-items: center; justify-content: center; width: fit-content; padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-soft, #f0f3f7); color: #475569; white-space: nowrap; }
+    .tl-type[data-type="released"] { background: var(--accent-soft, #dff3ee); color: var(--accent-strong, #0b4f47); }
+    .tl-type[data-type="price_change"] { background: #fee2e2; color: #b91c1c; }
+    .tl-type[data-type="deprecated"] { background: #fef3c7; color: #92400e; }
+    .tl-type[data-type="capability_added"] { background: #dbeafe; color: #1d4ed8; }
+    .tl-body { min-width: 0; line-height: 1.45; }
+    .tl-entity { color: var(--text, #18202f); font-weight: 650; text-decoration: none; margin-right: 0.45rem; }
+    .tl-entity:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .tl-summary { color: #4f5a6d; }
+    .tl-links { display: inline-flex; gap: 0.4rem; align-items: center; white-space: nowrap; }
+    .tl-action { font-size: 0.8rem; font-weight: 600; color: var(--muted, #687386); text-decoration: none; padding: 0.16rem 0.48rem; border: 1px solid var(--line, #d8dee8); border-radius: 6px; background: var(--surface, #fff); }
+    .tl-action:hover { color: var(--accent-strong, #0b4f47); border-color: var(--accent, #0f6b5f); background: var(--accent-soft, #dff3ee); }
+    @media (max-width: 720px) {
+      .tl-item { grid-template-columns: auto auto 1fr; row-gap: 0.35rem; column-gap: 0.5rem; padding: 0.75rem 0.85rem; }
+      .tl-date { grid-column: 1; grid-row: 1; }
+      .tl-type { grid-column: 2; grid-row: 1; }
+      .tl-links { grid-column: 3; grid-row: 1; justify-self: end; }
+      .tl-body { grid-column: 1 / -1; grid-row: 2; }
+    }
   </style>
   <script is:inline>
     (() => {
@@ -95,7 +125,11 @@ const maxDate = events.length ? events[0].date : "";
         setOrDel("type", typeSel.value);
         setOrDel("from", fromInp.value);
         setOrDel("to", toInp.value);
-        history.replaceState({}, "", url);
+        try {
+          history.replaceState({}, "", url);
+        } catch {
+          /* opaque-origin CSP sandbox disallows history.replaceState */
+        }
       }
 
       function apply() {

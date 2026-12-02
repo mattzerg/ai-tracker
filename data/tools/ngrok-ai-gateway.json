@@ -1,0 +1,30 @@
+{
+  "kind": "tool",
+  "id": "ngrok-ai-gateway",
+  "name": "ngrok AI Gateway",
+  "vendor": "ngrok",
+  "category": "ops",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://ngrok.com/docs/ai-gateway/overview",
+    "docs": "https://ngrok.com/docs/ai-gateway/overview"
+  },
+  "tags": [
+    "ai-gateway",
+    "routing",
+    "proxy",
+    "api"
+  ],
+  "sources": [
+    "https://ngrok.com/docs/ai-gateway/overview"
+  ],
+  "status": "ga"
+}

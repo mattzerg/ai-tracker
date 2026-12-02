@@ -1,0 +1,50 @@
+{
+  "kind": "repo",
+  "id": "github__agentscope-ai_qwenpaw",
+  "owner": "agentscope-ai",
+  "name": "QwenPaw",
+  "full_name": "agentscope-ai/QwenPaw",
+  "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+  "category": "mcp",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 38374,
+  "forks": 3329,
+  "open_issues": 1189,
+  "topics": [
+    "agent",
+    "agent-harness",
+    "agentscope",
+    "ai-agent",
+    "ai-agents",
+    "chatbot",
+    "harness-engineering",
+    "llm-tools",
+    "llms",
+    "loop-engineering",
+    "mcp",
+    "personal-ai-assistant",
+    "self-hosted",
+    "skills",
+    "super-agent",
+    "webui"
+  ],
+  "homepage": "http://qwenpaw.agentscope.io/",
+  "repo_url": "https://github.com/agentscope-ai/QwenPaw",
+  "package_urls": [],
+  "created_at": "2026-02-24",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "agent-harness",
+    "agentscope",
+    "ai-agent",
+    "ai-agents",
+    "chatbot",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/agentscope-ai/QwenPaw"
+  ]
+}

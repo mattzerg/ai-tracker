@@ -16,11 +16,6 @@
     "output_per_mtok": 15,
     "as_of": "2026-05-09"
   },
-  "benchmarks": {
-    "swe_bench_pro": 0.577,
-    "quality_index": 0.93,
-    "arena_elo": 1495
-  },
   "links": {
     "homepage": "https://openai.com",
     "docs": "https://platform.openai.com/docs/models"
@@ -32,8 +27,10 @@
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://platform.openai.com/docs/models",
-    "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
   ],
-  "status": "ga"
+  "status": "ga",
+  "benchmarks": {
+    "swe_bench_pro": 0.577
+  }
 }

@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__firecrawl_open-lovable",
+  "owner": "firecrawl",
+  "name": "open-lovable",
+  "full_name": "firecrawl/open-lovable",
+  "description": "\ud83d\udd25 Clone and recreate any website as a modern React app in seconds",
+  "category": "browser-automation",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 28983,
+  "forks": 5515,
+  "open_issues": 152,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/firecrawl/open-lovable",
+  "package_urls": [],
+  "created_at": "2025-08-08",
+  "pushed_at": "2026-10-09",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/firecrawl/open-lovable"
+  ]
+}

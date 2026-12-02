@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import { loadModels, loadTools } from "../../lib/data.ts";
@@ -48,40 +49,64 @@ for (const [provider, list] of groups) {
   });
 }
 rows.sort((a, b) => b.modelCount - a.modelCount);
+
+function fmtPrice(v: number | null): string {
+  if (v == null) return "—";
+  const r = Math.round(v * 1e6) / 1e6;
+  if (r === 0) return "$0";
+  if (r >= 1) return Number.isInteger(r) ? `$${r}` : `$${r.toFixed(2)}`;
+  const s = r.toFixed(4).replace(/0+$/, "");
+  const dec = s.split(".")[1] ?? "";
+  return dec.length < 2 ? `$${r.toFixed(2)}` : `$${s}`;
+}
 ---
 <Base title="Providers — ai-tracker" description="All AI model providers tracked, with cheapest pricing, longest context, and tool adoption.">
   <h1>Providers</h1>
   <p>{rows.length} providers · {models.length} models combined.</p>
 
-  <table class="providers">
-    <thead>
-      <tr>
-        <th>Provider</th>
-        <th>Models</th>
-        <th>Cheapest $/M in</th>
-        <th>Longest context</th>
-        <th>Latest release</th>
-        <th>Tools using</th>
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map((r) => (
+  <div class="table-wrap">
+    <table class="providers">
+      <thead>
         <tr>
-          <td><ProviderMark provider={r.name} /><a href={`/providers/${r.name}`}>{r.name}</a></td>
-          <td class="num">{r.modelCount}</td>
-          <td class="num">{r.cheapestInput ?? "—"}</td>
-          <td class="num">{r.longestContext ? r.longestContext.toLocaleString() : "—"}</td>
-          <td>{r.latestRelease ?? "—"}</td>
-          <td class="num">{r.toolsBuiltOn || "—"}</td>
+          <th>Provider</th>
+          <th class="num">Models</th>
+          <th class="num">Cheapest $/M in</th>
+          <th class="num">Longest context</th>
+          <th>Latest release</th>
+          <th class="num">Tools using</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="prov-col">
+              <a class="prov-link" href={`${siteBase}/providers/${r.name}`}>
+                <ProviderMark provider={r.name} size={20} />
+                <span>{r.name}</span>
+              </a>
+            </td>
+            <td class="num">{r.modelCount}</td>
+            <td class="num">{fmtPrice(r.cheapestInput)}</td>
+            <td class="num">{r.longestContext ? r.longestContext.toLocaleString() : "—"}</td>
+            <td class="rel-col">{r.latestRelease ?? "—"}</td>
+            <td class="num">{r.toolsBuiltOn || "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   <style>
-    table.providers { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 1rem; }
-    table.providers th, table.providers td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid #eee; }
-    table.providers th { background: #f9f9f9; font-weight: 600; }
-    table.providers td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line, #d8dee8); border-radius: 10px; background: var(--surface, #fff); margin-top: 1rem; }
+    table.providers { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.92rem; }
+    table.providers th, table.providers td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    table.providers tbody tr:last-child td { border-bottom: none; }
+    table.providers tbody tr:hover { background: #f8fafc; }
+    table.providers th { background: #f8fafc; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; white-space: nowrap; }
+    table.providers th.num, table.providers td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.providers td.rel-col { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted, #687386); }
+    table.providers td.prov-col { white-space: nowrap; }
+    .prov-link { display: inline-flex; align-items: center; gap: 0.1rem; color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    .prov-link:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
   </style>
 </Base>

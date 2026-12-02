@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mattzerg/ai-tracker/schemas/usage-feed-row.schema.json",
+  "title": "UsageFeedRow",
+  "description": "One finished unit of model work recorded in the AI tracker usage-log feed (JSONL, one object per line).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp",
+    "model",
+    "task_type",
+    "cost_usd",
+    "outcome"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when the unit of work finished (e.g. 2026-11-27T11:30:00Z)."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model identifier used for the finished work (e.g. anthropic__claude-sonnet-4-6 or gpt-5.4)."
+    },
+    "task_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Category of finished work (e.g. coding, extraction, review, summarization, ingest)."
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Observed USD cost for the finished work (non-negative finite number)."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["pass", "fail"],
+      "description": "Binary quality/completion outcome for the finished work."
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional identifier linking the row to a ticket, run, or task."
+    }
+  }
+}

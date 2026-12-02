@@ -1,0 +1,29 @@
+{
+  "kind": "model",
+  "id": "google__lyria-3-pro-preview",
+  "name": "Lyria 3 Pro Preview",
+  "provider": "google",
+  "released": "2026-03-30",
+  "context_window": 1048576,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "audio"
+  ],
+  "license": "proprietary",
+  "pricing": null,
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/lyria-3-pro-preview"
+  },
+  "tags": [
+    "frontier",
+    "long-context",
+    "audio-gen"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/lyria-3-pro-preview"
+  ],
+  "status": "ga"
+}

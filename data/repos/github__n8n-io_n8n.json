@@ -8,8 +8,9 @@
   "category": "mcp",
   "language": "TypeScript",
   "license": "Other",
-  "stars": 191776,
-  "forks": 58420,
+  "stars": 212777,
+  "forks": 61719,
+  "open_issues": 1335,
   "topics": [
     "ai",
     "apis",
@@ -36,32 +37,18 @@
   "repo_url": "https://github.com/n8n-io/n8n",
   "package_urls": [],
   "created_at": "2019-06-22",
-  "pushed_at": "2026-06-09",
+  "pushed_at": "2026-12-01",
   "archived": false,
   "tags": [
-    "mcp-server",
-    "typescript",
     "ai",
     "apis",
     "automation",
     "cli",
     "data-flow",
     "development",
-    "integration-framework",
-    "integrations",
-    "ipaas",
-    "low-code",
-    "low-code-platform",
-    "mcp",
-    "mcp-client",
-    "n8n",
-    "no-code",
-    "self-hosted",
-    "workflow",
-    "workflow-automation"
+    "typescript"
   ],
   "sources": [
     "https://github.com/n8n-io/n8n"
-  ],
-  "open_issues": 1465
+  ]
 }

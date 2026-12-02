@@ -1,0 +1,8 @@
+{
+  "date": "2026-09-03",
+  "entity": "alibaba__qwen3.8-max-0902",
+  "type": "released",
+  "summary": "Qwen3.8 Max (0902) released by alibaba. 1,000,000-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3.8-max-0902",
+  "submitted_by": "ingest-bot"
+}

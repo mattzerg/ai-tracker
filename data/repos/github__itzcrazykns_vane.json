@@ -8,9 +8,9 @@
   "category": "rag",
   "language": "TypeScript",
   "license": "MIT License",
-  "stars": 35083,
-  "forks": 3871,
-  "open_issues": 316,
+  "stars": 36889,
+  "forks": 4097,
+  "open_issues": 353,
   "topics": [
     "ai-agents",
     "ai-search-engine",
@@ -30,7 +30,7 @@
   "repo_url": "https://github.com/ItzCrazyKns/Vane",
   "package_urls": [],
   "created_at": "2024-04-09",
-  "pushed_at": "2026-04-11",
+  "pushed_at": "2026-09-01",
   "archived": false,
   "tags": [
     "rag",

@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__vercel-labs_skills",
+  "owner": "vercel-labs",
+  "name": "skills",
+  "full_name": "vercel-labs/skills",
+  "description": "The open agent skills tool - npx skills",
+  "category": "coding-agent",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 41627,
+  "forks": 3709,
+  "open_issues": 820,
+  "topics": [],
+  "homepage": "https://skills.sh",
+  "repo_url": "https://github.com/vercel-labs/skills",
+  "package_urls": [],
+  "created_at": "2026-01-14",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/vercel-labs/skills"
+  ]
+}

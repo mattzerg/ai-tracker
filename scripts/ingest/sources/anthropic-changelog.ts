@@ -1,22 +1,45 @@
 import type { Model } from "../../../schemas/index.ts";
 import type { Source, SourceContext, SourceResult } from "../types.ts";
 
-const CHANGELOG_URL = "https://platform.claude.com/docs/en/docs/about-claude/models/overview";
+const CHANGELOG_URL = "https://platform.claude.com/docs/en/models/overview";
 
-// Hand-curated extraction map. The page is a Markdown comparison table; we extract canonical
-// rows for each currently-GA model. Adding a new model to the page = adding an entry below.
-// Conservative: only emit fields we can read directly from the table's "Latest models" section.
+// Hand-curated extraction map. Official model pages and pricing supply the canonical
+// rows for current and active legacy models. A release requires a reviewed entry below.
+// HEAD checks availability only; it does not discover models or verify these rates.
 interface AnthropicRow {
   apiId: string;          // "claude-opus-4-7"
   name: string;           // "Claude Opus 4.7"
   contextWindow: number;
   outputWindow: number;
-  inputPerMtok: number;
-  outputPerMtok: number;
+  inputPerMtok?: number;
+  outputPerMtok?: number;
   released: string | null;
+  verifiedOn?: string;
+  cachedInputPerMtok?: number;
+  pricingTiers?: Array<{
+    max_prompt_tokens_inclusive?: number;
+    min_prompt_tokens_exclusive?: number;
+    input_per_mtok: number;
+    output_per_mtok: number;
+    cached_input_per_mtok?: number;
+  }>;
+  pricingTiersAsOf?: string;
+  tokenMultiplier?: number;
+  refusalRisk?: string[];
+  tags?: string[];
+  docsUrl?: string;
+  sources?: string[];
 }
 
 const KNOWN: AnthropicRow[] = [
+  // Verified against official model pages and first-party pricing on 2026-10-10.
+  // Haiku 5.5 uses explicit prompt-length tiers; never flatten to a misleading rate.
+  {"apiId": "claude-opus-5-5", "name": "Claude Opus 5.5", "contextWindow": 1000000, "outputWindow": 128000, "inputPerMtok": 4, "outputPerMtok": 20, "released": "2026-09-22", "verifiedOn": "2026-10-10", "cachedInputPerMtok": 0.2, "tokenMultiplier": 1.3, "tags": ["frontier", "long-context", "reasoning", "agentic-coding"], "docsUrl": "https://platform.claude.com/docs/en/models/opus-5-5/overview", "sources": ["https://platform.claude.com/docs/en/models/opus-5-5/overview", "https://platform.claude.com/docs/en/about-claude/pricing", "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"], "refusalRisk": ["cyber", "bio", "frontier_llm", "reasoning_extraction", "general_harms"]},
+  {"apiId": "claude-opus-5", "name": "Claude Opus 5", "contextWindow": 1000000, "outputWindow": 128000, "inputPerMtok": 5, "outputPerMtok": 25, "released": "2026-07-24", "verifiedOn": "2026-10-10", "cachedInputPerMtok": 0.5, "tokenMultiplier": 1.3, "tags": ["frontier", "long-context", "reasoning", "agentic-coding", "legacy"], "docsUrl": "https://platform.claude.com/docs/en/models/opus-5/overview", "sources": ["https://platform.claude.com/docs/en/models/opus-5/overview", "https://platform.claude.com/docs/en/about-claude/pricing", "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"], "refusalRisk": ["cyber", "bio", "frontier_llm", "reasoning_extraction", "general_harms"]},
+  {"apiId": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "contextWindow": 1000000, "outputWindow": 128000, "inputPerMtok": 2, "outputPerMtok": 10, "released": "2026-09-28", "verifiedOn": "2026-10-10", "cachedInputPerMtok": 0.1, "tokenMultiplier": 1.3, "tags": ["balanced", "long-context", "extended-thinking"], "docsUrl": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview", "sources": ["https://platform.claude.com/docs/en/models/sonnet-5-5/overview", "https://platform.claude.com/docs/en/about-claude/pricing", "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"], "refusalRisk": ["cyber", "bio", "frontier_llm", "reasoning_extraction", "general_harms"]},
+  {"apiId": "claude-sonnet-5", "name": "Claude Sonnet 5", "contextWindow": 1000000, "outputWindow": 128000, "inputPerMtok": 2, "outputPerMtok": 10, "released": "2026-06-30", "verifiedOn": "2026-10-10", "cachedInputPerMtok": 0.2, "tokenMultiplier": 1.3, "tags": ["balanced", "long-context", "extended-thinking", "legacy"], "docsUrl": "https://platform.claude.com/docs/en/models/sonnet-5/overview", "sources": ["https://platform.claude.com/docs/en/models/sonnet-5/overview", "https://platform.claude.com/docs/en/about-claude/pricing"]},
+  {"apiId": "claude-fable-5-1", "name": "Claude Fable 5.1", "contextWindow": 1000000, "outputWindow": 128000, "inputPerMtok": 10, "outputPerMtok": 50, "released": "2026-09-01", "verifiedOn": "2026-10-10", "cachedInputPerMtok": 0.25, "tokenMultiplier": 1.3, "tags": ["frontier", "long-context", "reasoning", "agentic-coding"], "docsUrl": "https://platform.claude.com/docs/en/models/fable-5-1/overview", "sources": ["https://platform.claude.com/docs/en/models/fable-5-1/overview", "https://platform.claude.com/docs/en/about-claude/pricing", "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"], "refusalRisk": ["cyber", "bio", "frontier_llm", "reasoning_extraction", "general_harms"]},
+  {"apiId": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "contextWindow": 1000000, "outputWindow": 128000, "released": "2026-10-07", "verifiedOn": "2026-10-11", "pricingTiersAsOf": "2026-10-11", "pricingTiers": [{"max_prompt_tokens_inclusive": 100000, "input_per_mtok": 0.1, "output_per_mtok": 0.5, "cached_input_per_mtok": 0.01}, {"min_prompt_tokens_exclusive": 100000, "input_per_mtok": 0.5, "output_per_mtok": 2.5, "cached_input_per_mtok": 0.05}], "tokenMultiplier": 1.3, "tags": ["high-volume", "fast", "small-model"], "docsUrl": "https://platform.claude.com/docs/en/models/haiku-5-5/overview", "sources": ["https://www.anthropic.com/claude-haiku-5-5", "https://platform.claude.com/docs/en/models/haiku-5-5/overview", "https://platform.claude.com/docs/en/about-claude/pricing"]},
   { apiId: "claude-opus-4-8",   name: "Claude Opus 4.8",   contextWindow: 1_000_000, outputWindow: 128_000, inputPerMtok: 5, outputPerMtok: 25, released: "2026-05-28" },
   { apiId: "claude-opus-4-7",   name: "Claude Opus 4.7",   contextWindow: 1_000_000, outputWindow: 128_000, inputPerMtok: 5, outputPerMtok: 25, released: "2026-04-16" },
   { apiId: "claude-sonnet-4-6", name: "Claude Sonnet 4.6", contextWindow: 1_000_000, outputWindow: 64_000,  inputPerMtok: 3, outputPerMtok: 15, released: "2026-02-17" },
@@ -34,11 +57,16 @@ function toModel(row: AnthropicRow, now: Date): Model {
     output_window: row.outputWindow,
     modalities: ["text", "vision"],
     license: "proprietary",
-    pricing: { input_per_mtok: row.inputPerMtok, output_per_mtok: row.outputPerMtok, as_of: now.toISOString().slice(0, 10) },
-    links: { homepage: "https://www.anthropic.com/claude", docs: CHANGELOG_URL },
-    tags: [],
-    sources: [CHANGELOG_URL],
+    pricing: row.pricingTiers
+      ? null
+      : { input_per_mtok: row.inputPerMtok ?? null, output_per_mtok: row.outputPerMtok ?? null, as_of: row.verifiedOn ?? now.toISOString().slice(0, 10), ...(row.cachedInputPerMtok != null ? { cached_input_per_mtok: row.cachedInputPerMtok } : {}) },
+    ...(row.pricingTiers ? { pricing_tiers: row.pricingTiers, pricing_tiers_as_of: row.pricingTiersAsOf ?? row.verifiedOn ?? now.toISOString().slice(0, 10) } : {}),
+    links: { homepage: "https://www.anthropic.com/claude", docs: row.docsUrl ?? CHANGELOG_URL },
+    tags: row.tags ?? [],
+    sources: row.sources ?? [CHANGELOG_URL],
     status: "ga",
+    ...(row.tokenMultiplier != null ? { token_multiplier: row.tokenMultiplier } : {}),
+    ...(row.refusalRisk?.length ? { refusal_risk: row.refusalRisk } : {}),
   };
 }
 

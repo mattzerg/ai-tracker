@@ -1,0 +1,43 @@
+{
+  "kind": "repo",
+  "id": "github__h4ckf0r0day_obscura",
+  "owner": "h4ckf0r0day",
+  "name": "obscura",
+  "full_name": "h4ckf0r0day/obscura",
+  "description": "The headless browser for AI agents and web scraping",
+  "category": "browser-automation",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 38545,
+  "forks": 3098,
+  "open_issues": 318,
+  "topics": [
+    "antidetect",
+    "antidetect-browser",
+    "browser",
+    "browser-automation",
+    "cdp",
+    "headless",
+    "playwright",
+    "puppeteer",
+    "rust"
+  ],
+  "homepage": "https://obscura.sh",
+  "repo_url": "https://github.com/h4ckf0r0day/obscura",
+  "package_urls": [],
+  "created_at": "2026-04-13",
+  "pushed_at": "2026-11-30",
+  "archived": false,
+  "tags": [
+    "antidetect",
+    "antidetect-browser",
+    "browser",
+    "browser-automation",
+    "cdp",
+    "headless",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/h4ckf0r0day/obscura"
+  ]
+}

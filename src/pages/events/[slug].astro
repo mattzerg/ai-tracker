@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { entityById, eventSlug, eventsForEntity, loadEvents } from "../../lib/data.ts";
-import { requireSite } from "../../lib/site.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
 
 const allEvents = loadEvents();
 import type { Event } from "../../../schemas/index.ts";
@@ -22,15 +22,15 @@ interface Props { event: Event; prev: Event | null; next: Event | null; }
 const { event, prev, next } = Astro.props;
 const entity = entityById(event.entity);
 const entityKind = entity?.kind ?? "model";
-const entityPath = `/${entityKind}s/${event.entity}`;
+const entityPath = `${siteBase}/${entityKind}s/${event.entity}`;
 const entityName = entity?.name ?? event.entity;
 const sibling = eventsForEntity(event.entity).filter((e) => eventSlug(e) !== eventSlug(event));
 
 const title = `${entityName} — ${event.type} — ${event.date}`;
 const description = event.summary;
-const ogImage = entity && entity.kind !== "repo" ? `/og/${entityKind}s/${event.entity}.png` : undefined;
+const ogImage = entity && entity.kind !== "repo" ? `${siteBase}/og/${entityKind}s/${event.entity}.png` : undefined;
 const site = requireSite(Astro.site);
-const canonicalUrl = new URL(`/events/${eventSlug(event)}`, site).toString();
+const canonicalUrl = new URL(`${siteBase}/events/${eventSlug(event)}`, site).toString();
 // Suppress the site-wide latest banner when the event we're rendering IS the latest.
 const newest = allEvents[0];
 const isLatest = newest && eventSlug(newest) === eventSlug(event);
@@ -43,7 +43,7 @@ const isLatest = newest && eventSlug(newest) === eventSlug(event);
   canonical={canonicalUrl}
   hideLatestBanner={isLatest}
 >
-  <p><a href="/timeline">← Timeline</a> · <a href="/changes">Changes</a></p>
+  <p><a href={`${siteBase}/timeline`}>← Timeline</a> · <a href={`${siteBase}/changes`}>Changes</a></p>
 
   <div class="head">
     <span class="badge type" data-type={event.type}>{event.type}</span>
@@ -56,20 +56,20 @@ const isLatest = newest && eventSlug(newest) === eventSlug(event);
     <p class="entity-line">
       {entity.kind === "model" ? (
         <>
-          <a href={`/providers/${(entity as any).provider}`}>{(entity as any).provider}</a>
+          <a href={`${siteBase}/providers/${(entity as any).provider}`}>{(entity as any).provider}</a>
           {(entity as any).context_window ? <> · {(entity as any).context_window.toLocaleString()} ctx</> : null}
         </>
       ) : entity.kind === "tool" ? (
         <>
           {(entity as any).vendor}
           {" · "}
-          <a href={`/categories/${(entity as any).category}`}>{(entity as any).category}</a>
+          <a href={`${siteBase}/categories/${(entity as any).category}`}>{(entity as any).category}</a>
         </>
       ) : (
         <>
           {(entity as any).owner}
           {" · "}
-          <a href={`/repos/${entity.id}`}>{(entity as any).category}</a>
+          <a href={`${siteBase}/repos/${entity.id}`}>{(entity as any).category}</a>
         </>
       )}
     </p>
@@ -107,7 +107,7 @@ const isLatest = newest && eventSlug(newest) === eventSlug(event);
       <ul>
         {sibling.map((s) => (
           <li>
-            <a href={`/events/${eventSlug(s)}`}>
+            <a href={`${siteBase}/events/${eventSlug(s)}`}>
               <code>{s.date}</code> · {s.type} · {s.summary}
             </a>
           </li>
@@ -118,10 +118,10 @@ const isLatest = newest && eventSlug(newest) === eventSlug(event);
 
   <nav class="adjacent">
     {prev ? (
-      <a href={`/events/${eventSlug(prev)}`} class="prev">← Older: {entityById(prev.entity)?.name ?? prev.entity} ({prev.date})</a>
+      <a href={`${siteBase}/events/${eventSlug(prev)}`} class="prev">← Older: {entityById(prev.entity)?.name ?? prev.entity} ({prev.date})</a>
     ) : <span />}
     {next ? (
-      <a href={`/events/${eventSlug(next)}`} class="next">Newer: {entityById(next.entity)?.name ?? next.entity} ({next.date}) →</a>
+      <a href={`${siteBase}/events/${eventSlug(next)}`} class="next">Newer: {entityById(next.entity)?.name ?? next.entity} ({next.date}) →</a>
     ) : <span />}
   </nav>
 

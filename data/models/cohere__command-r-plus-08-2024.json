@@ -31,10 +31,10 @@
   ],
   "status": "ga",
   "benchmarks": {
-    "mmlu": 0.785,
+    "arena_elo": 1170,
     "humaneval": 0.748,
     "math": 0.582,
-    "arena_elo": 1170,
+    "mmlu": 0.785,
     "quality_index": 0.68
   }
 }

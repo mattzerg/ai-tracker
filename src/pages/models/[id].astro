@@ -6,7 +6,7 @@ import Votes from "../../components/Votes.astro";
 import { eventsForEntity, loadConcordSummary, loadModels, loadTools } from "../../lib/data.ts";
 import { freshnessForEntity } from "../../lib/freshness.ts";
 import { qualityForModel } from "../../lib/quality.ts";
-import { requireSite } from "../../lib/site.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return loadModels().map((m) => ({ params: { id: m.id }, props: { model: m } }));
@@ -22,7 +22,7 @@ const usedBy = loadTools()
   .filter((t) => t.built_on_models.includes(model.id))
   .sort((a, b) => a.name.localeCompare(b.name));
 const site = requireSite(Astro.site);
-const canonicalUrl = new URL(`/models/${model.id}`, site).toString();
+const canonicalUrl = new URL(`${siteBase}/models/${model.id}`, site).toString();
 const priceBit =
   model.pricing?.input_per_mtok != null && model.pricing?.output_per_mtok != null
     ? ` $${model.pricing.input_per_mtok}/Mtok input · $${model.pricing.output_per_mtok}/Mtok output.`
@@ -159,19 +159,19 @@ const freshness = freshnessForEntity(model, events);
 <Base
   title={`${model.name} — ai-tracker`}
   description={description}
-  ogImage={`/og/models/${model.id}.png`}
+  ogImage={`${siteBase}/og/models/${model.id}.png`}
   ogType="article"
   canonical={canonicalUrl}
 >
   <JsonLd entity={model} url={canonicalUrl} />
-  <p class="back"><a href="/models">← Models</a></p>
+  <p class="back"><a href={`${siteBase}/models`}>← Models</a></p>
   <section class="model-hero">
     <div>
       <p class="eyebrow">Model profile</p>
       <h1>{model.name}</h1>
       <p class="dek">
         <ProviderMark provider={model.provider} />
-        <strong><a href={`/providers/${model.provider}`}>{model.provider}</a></strong>
+        <strong><a href={`${siteBase}/providers/${model.provider}`}>{model.provider}</a></strong>
         · {model.released ? `released ${model.released}` : "release date n/a"}
         · {model.status === "ga" ? "ga" : <span class={`status-badge status-${model.status}`}>{model.status}</span>}
         · {model.license}
@@ -182,7 +182,7 @@ const freshness = freshnessForEntity(model, events);
       </div>
       <Votes entityId={model.id} entityName={model.name} />
     </div>
-    <aside class="quick panel">
+    <section class="quick panel" aria-label="Model quick reference">
       <div>
         <span>API-style id</span>
         <code>{apiId}</code>
@@ -199,9 +199,9 @@ const freshness = freshnessForEntity(model, events);
         <div>
           <span>Price</span>
           <strong>
-            {model.pricing.input_per_mtok != null ? `$${model.pricing.input_per_mtok}/Mtok in` : "input n/a"}
+            {model.pricing.input_per_mtok != null ? `$${model.pricing.input_per_mtok} / 1M input tokens` : "input n/a"}
             {" · "}
-            {model.pricing.output_per_mtok != null ? `$${model.pricing.output_per_mtok}/Mtok out` : "output n/a"}
+            {model.pricing.output_per_mtok != null ? `$${model.pricing.output_per_mtok} / 1M output tokens` : "output n/a"}
           </strong>
           <small>as of {model.pricing.as_of}</small>
         </div>
@@ -211,7 +211,7 @@ const freshness = freshnessForEntity(model, events);
         <strong>{freshness.label}</strong>
         <small>{freshness.source}</small>
       </div>
-    </aside>
+    </section>
   </section>
 
   <section class="dev-grid">
@@ -238,10 +238,10 @@ const freshness = freshnessForEntity(model, events);
         <p>No provider links recorded yet.</p>
       )}
       <div class="machine-links">
-        <a href={`/models/${model.id}.json`}>JSON</a>
-        <a href={`/models/${model.id}.md`}>Markdown</a>
-        <a href="/picker">Cost picker</a>
-        <a href={`/compare?models=${model.id}`}>Compare</a>
+        <a href={`${siteBase}/models/${model.id}.json`}>JSON</a>
+        <a href={`${siteBase}/models/${model.id}.md`}>Markdown</a>
+        <a href={`${siteBase}/picker`}>Cost picker</a>
+        <a href={`${siteBase}/compare?models=${model.id}`}>Compare</a>
       </div>
     </div>
   </section>
@@ -250,7 +250,7 @@ const freshness = freshnessForEntity(model, events);
     <section class="panel content-panel">
       <h2>Concord benchmark</h2>
       <p class="muted small">
-        Multi-agent strategic-game performance from <a href="/concord">Concord</a> ({concordEntry.matches_played} matches as <code>{concordEntry.concord_model_id}</code>). Different from single-agent benchmarks — measures how this model plays against other LLMs.
+        Multi-agent strategic-game performance from <a href={`${siteBase}/concord`}>Concord</a> ({concordEntry.matches_played} matches as <code>{concordEntry.concord_model_id}</code>). Different from single-agent benchmarks — measures how this model plays against other LLMs.
       </p>
       <div class="concord-grid">
         <div class="concord-stat">
@@ -343,7 +343,7 @@ const freshness = freshnessForEntity(model, events);
     <section class="panel content-panel">
       <h2>Used by</h2>
       <ul class="tool-list">
-        {usedBy.map((t) => <li><a href={`/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}</li>)}
+        {usedBy.map((t) => <li><a href={`${siteBase}/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}</li>)}
       </ul>
     </section>
   ) : null}

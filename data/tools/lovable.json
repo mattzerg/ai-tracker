@@ -14,7 +14,6 @@
     {
       "name": "Free",
       "monthly_usd": 0,
-      "per_seat": false,
       "notes": "Limited daily messages"
     },
     {
@@ -39,19 +38,5 @@
   "sources": [
     "https://lovable.dev"
   ],
-  "status": "ga",
-  "signals": {
-    "signal_score": 9,
-    "counts": {
-      "newsletter": 1
-    },
-    "mentions": [
-      {
-        "source": "newsletter:the-ai-corner",
-        "type": "newsletter",
-        "ts": "2026-05-29"
-      }
-    ],
-    "updated_at": "2026-06-09"
-  }
+  "status": "ga"
 }

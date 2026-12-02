@@ -1,0 +1,8 @@
+{
+  "date": "2026-06-30",
+  "entity": "google__gemini-3.1-flash-lite-image",
+  "type": "released",
+  "summary": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) released by google. 65,536-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-3.1-flash-lite-image",
+  "submitted_by": "ingest-bot"
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.8-2.4t-a95b",
+  "name": "Qwen3.8 2.4T A95B",
+  "provider": "alibaba",
+  "released": "2026-08-12",
+  "context_window": 1000000,
+  "output_window": 900000,
+  "modalities": [
+    "text"
+  ],
+  "license": "apache-2.0",
+  "pricing": {
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 6.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.8-2.4t-a95b"
+  },
+  "tags": [
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.8-2.4t-a95b"
+  ],
+  "status": "ga"
+}

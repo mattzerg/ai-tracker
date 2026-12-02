@@ -1,0 +1,47 @@
+{
+  "kind": "repo",
+  "id": "github__koala73_worldmonitor",
+  "owner": "koala73",
+  "name": "worldmonitor",
+  "full_name": "koala73/worldmonitor",
+  "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server \u2014 live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 91393,
+  "forks": 14210,
+  "open_issues": 331,
+  "topics": [
+    "agent",
+    "ai",
+    "dashboard",
+    "gemini-cli-extension",
+    "geopolitics",
+    "mcp",
+    "mcp-server",
+    "monitoring",
+    "news",
+    "opensource",
+    "osint",
+    "palantir",
+    "situation"
+  ],
+  "homepage": "https://www.worldmonitor.app",
+  "repo_url": "https://github.com/koala73/worldmonitor",
+  "package_urls": [],
+  "created_at": "2026-01-08",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "ai",
+    "dashboard",
+    "gemini-cli-extension",
+    "geopolitics",
+    "mcp",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/koala73/worldmonitor"
+  ]
+}

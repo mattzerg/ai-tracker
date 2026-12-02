@@ -8,8 +8,9 @@
   "category": "agent-framework",
   "language": "Python",
   "license": "Other",
-  "stars": 184861,
-  "forks": 46168,
+  "stars": 188046,
+  "forks": 45855,
+  "open_issues": 701,
   "topics": [
     "agentic-ai",
     "agents",
@@ -27,11 +28,10 @@
   "repo_url": "https://github.com/Significant-Gravitas/AutoGPT",
   "package_urls": [],
   "created_at": "2023-03-16",
-  "pushed_at": "2026-06-09",
+  "pushed_at": "2026-11-16",
   "archived": false,
   "tags": [
     "agentic-ai",
-    "python",
     "agents",
     "ai",
     "artificial-intelligence",
@@ -40,10 +40,10 @@
     "gpt",
     "llama-api",
     "llm",
-    "openai"
+    "openai",
+    "python"
   ],
   "sources": [
     "https://github.com/Significant-Gravitas/AutoGPT"
-  ],
-  "open_issues": 438
+  ]
 }

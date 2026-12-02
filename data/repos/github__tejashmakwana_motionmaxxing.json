@@ -1,0 +1,42 @@
+{
+  "kind": "repo",
+  "id": "github__tejashmakwana_motionmaxxing",
+  "owner": "Tejashmakwana",
+  "name": "motionmaxxing",
+  "full_name": "Tejashmakwana/motionmaxxing",
+  "description": "Looksmaxxing for motion graphics. An agent skill that turns AI slop videos into films that look made by a motion designer.",
+  "category": "coding-agent",
+  "language": "JavaScript",
+  "license": "Apache License 2.0",
+  "stars": 1950,
+  "forks": 197,
+  "open_issues": 4,
+  "topics": [
+    "agent-skills",
+    "ai",
+    "claude-code",
+    "gsap",
+    "hyperframes",
+    "motion-graphics",
+    "motionmaxxing",
+    "video"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/Tejashmakwana/motionmaxxing",
+  "package_urls": [],
+  "created_at": "2026-10-06",
+  "pushed_at": "2026-10-06",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai",
+    "claude-code",
+    "gsap",
+    "hyperframes",
+    "motion-graphics",
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/Tejashmakwana/motionmaxxing"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "repo",
+  "id": "github__msitarzewski_agency-agents",
+  "owner": "msitarzewski",
+  "name": "agency-agents",
+  "full_name": "msitarzewski/agency-agents",
+  "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+  "category": "agent-framework",
+  "language": "Shell",
+  "license": "MIT License",
+  "stars": 172501,
+  "forks": 28107,
+  "open_issues": 304,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/msitarzewski/agency-agents",
+  "package_urls": [],
+  "created_at": "2025-10-13",
+  "pushed_at": "2026-11-09",
+  "archived": false,
+  "tags": [
+    "agent-skill",
+    "agent-roster",
+    "shell"
+  ],
+  "sources": [
+    "https://github.com/msitarzewski/agency-agents"
+  ]
+}

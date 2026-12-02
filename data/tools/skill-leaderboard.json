@@ -1,0 +1,28 @@
+{
+  "kind": "tool",
+  "id": "skill-leaderboard",
+  "name": "Skill Leaderboard",
+  "vendor": "Skill Leaderboard",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "code",
+    "text"
+  ],
+  "links": {
+    "homepage": "https://www.skillleaderboard.com"
+  },
+  "tags": [
+    "agent-skills",
+    "directory",
+    "leaderboard"
+  ],
+  "sources": [
+    "https://www.skillleaderboard.com"
+  ],
+  "status": "ga"
+}

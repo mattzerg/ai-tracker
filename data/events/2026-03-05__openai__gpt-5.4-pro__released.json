@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-05",
+  "entity": "openai__gpt-5.4-pro",
+  "type": "released",
+  "summary": "GPT-5.4 Pro released by openai. 1,050,000-token context.",
+  "source": "https://openrouter.ai/models/openai/gpt-5.4-pro",
+  "submitted_by": "ingest-bot"
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__openbmb_minicpm",
+  "owner": "OpenBMB",
+  "name": "MiniCPM",
+  "full_name": "OpenBMB/MiniCPM",
+  "description": "MiniCPM5: SOTA on-device LLMs, small yet powerful.",
+  "category": "inference",
+  "language": "Jupyter Notebook",
+  "license": "Apache License 2.0",
+  "stars": 11952,
+  "forks": 830,
+  "open_issues": 25,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/OpenBMB/MiniCPM",
+  "package_urls": [],
+  "created_at": "2024-01-29",
+  "pushed_at": "2026-11-09",
+  "archived": false,
+  "tags": [
+    "jupyter notebook"
+  ],
+  "sources": [
+    "https://github.com/OpenBMB/MiniCPM"
+  ]
+}

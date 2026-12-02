@@ -5,7 +5,7 @@ import Votes from "../../components/Votes.astro";
 import { entityById, eventsForEntity, loadTools } from "../../lib/data.ts";
 import { freshnessForEntity } from "../../lib/freshness.ts";
 import { qualityForTool } from "../../lib/quality.ts";
-import { requireSite } from "../../lib/site.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
 import type { Tool } from "../../../schemas/index.ts";
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const builtOn = tool.built_on_models
   .map((id) => entityById(id))
   .filter((m): m is NonNullable<ReturnType<typeof entityById>> => m != null);
 const site = requireSite(Astro.site);
-const canonicalUrl = new URL(`/tools/${tool.id}`, site).toString();
+const canonicalUrl = new URL(`${siteBase}/tools/${tool.id}`, site).toString();
 const cheapestPaid = tool.pricing_tiers
   .filter((t) => t.monthly_usd != null && t.monthly_usd > 0)
   .sort((a, b) => a.monthly_usd! - b.monthly_usd!)[0];
@@ -37,9 +37,9 @@ const pricingSummary = tool.free_tier
   : cheapestPaid ? `${cheapestPaid.name} from $${cheapestPaid.monthly_usd}/mo` : "Not tracked";
 
 function entityRoute(entity: NonNullable<ReturnType<typeof entityById>>): string {
-  if (entity.kind === "model") return `/models/${entity.id}`;
-  if (entity.kind === "tool") return `/tools/${entity.id}`;
-  return `/repos/${entity.id}`;
+  if (entity.kind === "model") return `${siteBase}/models/${entity.id}`;
+  if (entity.kind === "tool") return `${siteBase}/tools/${entity.id}`;
+  return `${siteBase}/repos/${entity.id}`;
 }
 
 function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string {
@@ -49,18 +49,18 @@ function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string
 <Base
   title={`${tool.name} — ai-tracker`}
   description={description}
-  ogImage={`/og/tools/${tool.id}.png`}
+  ogImage={`${siteBase}/og/tools/${tool.id}.png`}
   ogType="article"
   canonical={canonicalUrl}
 >
   <JsonLd entity={tool} url={canonicalUrl} />
-  <p class="back"><a href="/tools">← Tools</a></p>
+  <p class="back"><a href={`${siteBase}/tools`}>← Tools</a></p>
   <section class="tool-hero">
     <div>
       <p class="eyebrow">Tool profile</p>
       <h1>{tool.name}</h1>
       <p class="dek">
-        <strong>{tool.vendor}</strong> · <a href={`/categories/${tool.category}`}>{tool.category}</a> · {tool.released ? `released ${tool.released}` : "release date n/a"}
+        <strong>{tool.vendor}</strong> · <a href={`${siteBase}/categories/${tool.category}`}>{tool.category}</a> · {tool.released ? `released ${tool.released}` : "release date n/a"}
         {tool.oss ? " · open source" : ""}
       </p>
       <div class="tag-row">
@@ -68,8 +68,8 @@ function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string
       </div>
       <div class="button-row">
         <a class="button primary" href={tool.links.homepage} rel="nofollow noopener">Homepage</a>
-        <a class="button" href={`/tools/${tool.id}.json`}>JSON</a>
-        <a class="button" href={`/tools/${tool.id}.md`}>Markdown</a>
+        <a class="button" href={`${siteBase}/tools/${tool.id}.json`}>JSON</a>
+        <a class="button" href={`${siteBase}/tools/${tool.id}.md`}>Markdown</a>
       </div>
       <Votes entityId={tool.id} entityName={tool.name} />
     </div>
@@ -115,10 +115,10 @@ function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string
     <div class="panel content-panel">
       <h2>Machine Links</h2>
       <div class="machine-links">
-        <a href={`/tools/${tool.id}.json`}>JSON</a>
-        <a href={`/tools/${tool.id}.md`}>Markdown</a>
-        <a href="/api/search.json">Search API</a>
-        <a href="/dump/all.json">Full dump</a>
+        <a href={`${siteBase}/tools/${tool.id}.json`}>JSON</a>
+        <a href={`${siteBase}/tools/${tool.id}.md`}>Markdown</a>
+        <a href={`${siteBase}/api/search.json`}>Search API</a>
+        <a href={`${siteBase}/dump/all.json`}>Full dump</a>
       </div>
     </div>
   </section>

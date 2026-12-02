@@ -1,0 +1,8 @@
+{
+  "date": "2026-08-14",
+  "entity": "alibaba__qwen3.8-27b",
+  "type": "released",
+  "summary": "Qwen3.8 27B released by alibaba. 1,024,000-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3.8-27b",
+  "submitted_by": "ingest-bot"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "repo",
+  "id": "github__rtk-ai_rtk",
+  "owner": "rtk-ai",
+  "name": "rtk",
+  "full_name": "rtk-ai/rtk",
+  "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+  "category": "coding-agent",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 88443,
+  "forks": 5706,
+  "open_issues": 1731,
+  "topics": [
+    "agentic-coding",
+    "ai-coding",
+    "anthropic",
+    "claude-code",
+    "cli",
+    "command-line-tool",
+    "cost-reduction",
+    "developer-tools",
+    "llm",
+    "open-source",
+    "productivity",
+    "rust",
+    "token-optimization"
+  ],
+  "homepage": "https://www.rtk-ai.app",
+  "repo_url": "https://github.com/rtk-ai/rtk",
+  "package_urls": [],
+  "created_at": "2026-01-22",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agentic-coding",
+    "ai-coding",
+    "anthropic",
+    "claude-code",
+    "cli",
+    "command-line-tool",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/rtk-ai/rtk"
+  ]
+}

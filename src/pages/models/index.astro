@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import { loadModels, loadTools } from "../../lib/data.ts";
@@ -65,11 +66,11 @@ const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].
           <th>Name</th>
           <th>Provider</th>
           <th>Released</th>
-          <th>Context</th>
-          <th>$/M in</th>
-          <th>$/M out</th>
+          <th class="num">Context</th>
+          <th class="num">$/M in</th>
+          <th class="num">$/M out</th>
           <th>License</th>
-          <th>Tools</th>
+          <th class="num">Tools</th>
         </tr>
       </thead>
       <tbody id="models-body">
@@ -89,16 +90,16 @@ const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].
             data-status={m.status}
           >
             <td class="cmp-col"><input type="checkbox" class="cmp" data-id={m.id} aria-label={`Compare ${m.name}`} /></td>
-            <td>
-              <a href={`/models/${m.id}`}>{m.name}</a>
+            <td class="name-col">
+              <a href={`${siteBase}/models/${m.id}`}>{m.name}</a>
               {m.status !== "ga" ? <span class={`status-badge status-${m.status}`}>{m.status}</span> : null}
             </td>
-            <td><ProviderMark provider={m.provider} size={18} /><a href={`/providers/${m.provider}`}>{m.provider}</a></td>
-            <td>{m.released ?? "—"}</td>
+            <td class="prov-col"><ProviderMark provider={m.provider} size={18} /><a href={`${siteBase}/providers/${m.provider}`}>{m.provider}</a></td>
+            <td class="rel-col">{m.released ?? "—"}</td>
             <td class="num">{m.context_window ? m.context_window.toLocaleString() : "—"}</td>
-            <td class="num">{m.pricing?.input_per_mtok ?? "—"}</td>
-            <td class="num">{m.pricing?.output_per_mtok ?? "—"}</td>
-            <td>{m.license}</td>
+            <td class="num">{m.pricing?.input_per_mtok != null ? `$${m.pricing.input_per_mtok}` : "—"}</td>
+            <td class="num">{m.pricing?.output_per_mtok != null ? `$${m.pricing.output_per_mtok}` : "—"}</td>
+            <td class="lic-col">{m.license}</td>
             <td class="num">{tu || "—"}</td>
           </tr>
         );})}
@@ -113,27 +114,37 @@ const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].
   </div>
 
   <style>
-    .status-badge { display: inline-flex; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.74rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
+    .status-badge { display: inline-flex; margin-left: 0.35rem; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
     .status-deprecated { background: #fef3c7; color: #92400e; }
     .status-retired { background: #e5e7eb; color: #4b5563; }
     .status-preview { background: #dbeafe; color: #1e40af; }
-    .filters { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; padding: 0.75rem; background: #f6f6f6; border-radius: 4px; flex-wrap: wrap; }
-    .filters label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
-    .filters select { padding: 0.25rem 0.4rem; }
-    .count { margin-left: auto; color: #666; font-size: 0.85rem; }
-    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #eee; border-radius: 6px; background: #fff; }
-    table.models { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.92rem; }
-    table.models th, table.models td { padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #eee; }
-    table.models th { background: #f9f9f9; font-weight: 600; }
-    table.models td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    table.models th.cmp-col, table.models td.cmp-col { width: 1.5rem; padding: 0.4rem 0.3rem; }
+    .filters { display: flex; gap: 0.85rem; align-items: center; margin: 1rem 0; padding: 0.85rem 1rem; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; flex-wrap: wrap; }
+    .filters label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.88rem; color: var(--muted, #475569); font-weight: 600; }
+    .filters select { padding: 0.35rem 0.55rem; border: 1px solid var(--line, #cbd5e1); border-radius: 6px; background: #fff; color: var(--text, #18202f); font: inherit; font-weight: 500; }
+    .count { margin-left: auto; color: var(--muted, #687386); font-size: 0.85rem; font-weight: 600; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line, #d8dee8); border-radius: 10px; background: var(--surface, #fff); }
+    table.models { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.9rem; }
+    table.models th, table.models td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    table.models tbody tr:last-child td { border-bottom: none; }
+    table.models tbody tr:hover { background: #f8fafc; }
+    table.models th { background: #f8fafc; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; white-space: nowrap; }
+    table.models th.num, table.models td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.models td.rel-col, table.models td.lic-col { white-space: nowrap; color: var(--muted, #475569); }
+    table.models td.prov-col { white-space: nowrap; }
+    table.models td.name-col a { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    table.models td.name-col a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    table.models td.prov-col a { color: var(--muted, #475569); text-decoration: none; }
+    table.models td.prov-col a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    table.models th.cmp-col, table.models td.cmp-col { width: 2rem; padding: 0.6rem 0.5rem; text-align: center; }
     tr[hidden] { display: none; }
-    #cmp-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.7rem 1rem; background: #111; color: #fff; display: flex; gap: 1rem; align-items: center; justify-content: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.15); font-size: 0.95rem; }
-    #cmp-bar a { color: #8eb6ff; font-weight: 600; }
-    #cmp-bar button { background: transparent; color: #ccc; border: 1px solid #555; padding: 0.25rem 0.6rem; border-radius: 3px; cursor: pointer; }
-    #cmp-bar button:hover { color: #fff; border-color: #888; }
+    #cmp-bar[hidden] { display: none; }
+    #cmp-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; padding: 0.75rem 1rem; background: #18202f; color: #fff; display: flex; gap: 1rem; align-items: center; justify-content: center; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); font-size: 0.92rem; }
+    #cmp-bar a { color: #7ee3cf; font-weight: 700; text-decoration: none; }
+    #cmp-bar a:hover { text-decoration: underline; }
+    #cmp-bar button { background: transparent; color: #cbd5e1; border: 1px solid #475569; padding: 0.25rem 0.65rem; border-radius: 5px; cursor: pointer; font: inherit; }
+    #cmp-bar button:hover { color: #fff; border-color: #94a3b8; }
   </style>
-  <script is:inline>
+  <script is:inline define:vars={{ siteBase }}>
     (() => {
       const provSel = document.getElementById("filter-provider");
       const licSel = document.getElementById("filter-license");
@@ -206,7 +217,7 @@ const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].
         const ids = selected();
         cmpCount.textContent = String(ids.length);
         cmpBar.hidden = ids.length === 0;
-        cmpLink.href = "/compare?models=" + ids.join(",");
+        cmpLink.href = `${siteBase}/compare?models=` + ids.join(",");
       }
       checkboxes.forEach((c) => c.addEventListener("change", () => {
         const ids = selected();

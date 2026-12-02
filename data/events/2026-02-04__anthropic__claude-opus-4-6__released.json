@@ -1,0 +1,8 @@
+{
+  "date": "2026-02-04",
+  "entity": "anthropic__claude-opus-4-6",
+  "type": "released",
+  "summary": "Claude Opus 4.6 released by anthropic. 1,000,000-token context.",
+  "source": "https://llm-stats.com/models/claude-opus-4-6",
+  "submitted_by": "ingest-bot"
+}

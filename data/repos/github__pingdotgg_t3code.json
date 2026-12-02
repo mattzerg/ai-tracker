@@ -1,0 +1,42 @@
+{
+  "kind": "repo",
+  "id": "github__pingdotgg_t3code",
+  "owner": "pingdotgg",
+  "name": "t3code",
+  "full_name": "pingdotgg/t3code",
+  "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+  "category": "coding-agent",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 86193,
+  "forks": 15050,
+  "open_issues": 4036,
+  "topics": [
+    "agent-orchestration",
+    "agents",
+    "ai",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "code",
+    "vibe-coding"
+  ],
+  "homepage": "https://t3.codes",
+  "repo_url": "https://github.com/pingdotgg/t3code",
+  "package_urls": [],
+  "created_at": "2026-02-08",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent-orchestration",
+    "agents",
+    "ai",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/pingdotgg/t3code"
+  ]
+}

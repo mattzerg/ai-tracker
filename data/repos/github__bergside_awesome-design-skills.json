@@ -1,0 +1,51 @@
+{
+  "kind": "repo",
+  "id": "github__bergside_awesome-design-skills",
+  "owner": "bergside",
+  "name": "awesome-design-skills",
+  "full_name": "bergside/awesome-design-skills",
+  "description": "List of 67 awesome DESIGN.md and SKILL.md design skill files for agentic tools like Claude Design, Google Stitch, Codex, Cursor, and other AI tools",
+  "category": "workflow-automation",
+  "language": null,
+  "license": "MIT License",
+  "stars": 3859,
+  "forks": 359,
+  "open_issues": 17,
+  "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-workflow",
+    "agents",
+    "ai",
+    "ai-agents",
+    "ai-tools",
+    "awesome",
+    "awesome-list",
+    "awesome-readme",
+    "claude-design",
+    "codex",
+    "cursor",
+    "design",
+    "design-md",
+    "design-system",
+    "google-stitch",
+    "skills"
+  ],
+  "homepage": "https://www.typeui.sh/design-skills",
+  "repo_url": "https://github.com/bergside/awesome-design-skills",
+  "package_urls": [],
+  "created_at": "2026-03-09",
+  "pushed_at": "2026-06-28",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-workflow",
+    "agents",
+    "ai",
+    "ai-agents"
+  ],
+  "sources": [
+    "https://github.com/bergside/awesome-design-skills"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__jacob-bd_gemini-notebook-mcp-cli",
+  "owner": "jacob-bd",
+  "name": "gemini-notebook-mcp-cli",
+  "full_name": "jacob-bd/gemini-notebook-mcp-cli",
+  "description": "Programmatic access to Gemini Notebook - via command-line interface (CLI), Model Context Protocol (MCP) server, and AI agent skills.",
+  "category": "mcp",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 6654,
+  "forks": 996,
+  "open_issues": 0,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/jacob-bd/gemini-notebook-mcp-cli",
+  "package_urls": [],
+  "created_at": "2025-12-23",
+  "pushed_at": "2026-11-30",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/jacob-bd/gemini-notebook-mcp-cli"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "kind": "repo",
+  "id": "github__systran_faster-whisper",
+  "owner": "SYSTRAN",
+  "name": "faster-whisper",
+  "full_name": "SYSTRAN/faster-whisper",
+  "description": "Faster Whisper transcription with CTranslate2",
+  "category": "inference",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 27162,
+  "forks": 2332,
+  "open_issues": 34,
+  "topics": [
+    "deep-learning",
+    "inference",
+    "openai",
+    "quantization",
+    "speech-recognition",
+    "speech-to-text",
+    "transformer",
+    "whisper"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/SYSTRAN/faster-whisper",
+  "package_urls": [],
+  "created_at": "2023-02-11",
+  "pushed_at": "2026-11-25",
+  "archived": false,
+  "tags": [
+    "deep-learning",
+    "inference",
+    "openai",
+    "quantization",
+    "speech-recognition",
+    "speech-to-text",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/SYSTRAN/faster-whisper"
+  ]
+}

@@ -1,6 +1,7 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
-import { loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
+import { loadConcordSummary, loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
 
 const models = loadModels();
 const tools = loadTools();
@@ -9,6 +10,8 @@ const events = loadEvents();
 const providers = Array.from(new Set(models.map((m) => m.provider))).sort();
 const categories = Array.from(new Set(tools.map((t) => t.category))).sort();
 const repoCategories = Array.from(new Set(repos.map((r) => r.category))).sort();
+// Concord results are internal evaluations and are not in the public build.
+const hasConcord = loadConcordSummary() !== null;
 ---
 <Base
   title="About — ai-tracker"
@@ -27,9 +30,11 @@ const repoCategories = Array.from(new Set(repos.map((r) => r.category))).sort();
   <p>
     Maintained by <a href="https://zergai.com">Zerg AI</a> as a public good for the AI builder
     community — for engineers, researchers, agent authors, and the agents themselves. Code is
-    MIT-licensed; data is public-domain; the source corpus is curated from authoritative provider
-    documentation plus aggregator readers, with every claim sourced. Anyone can submit a new model /
-    tool / repo / event via <a href="/submit">/submit</a>; submissions land in a moderated review
+    MIT-licensed; project-authored structured records and curated metadata are dedicated under
+    CC0 1.0 Universal (third-party source material remains under its original terms); the source
+    corpus is curated from authoritative provider documentation plus aggregator readers, with every
+    claim sourced. Anyone can submit a new model /
+    tool / repo / event via <a href={`${siteBase}/submit`}>/submit</a>; submissions land in a moderated review
     queue and a watchdog pings if a queue sits unreviewed past 24h.
   </p>
 
@@ -51,20 +56,24 @@ const repoCategories = Array.from(new Set(repos.map((r) => r.category))).sort();
     Other directories list AI products. This one is built so an LLM agent can answer
     <em>what's changed for Claude Opus 4.8 in the last month</em> without scraping HTML.
     Every model, tool, and repo has HTML, JSON, and Markdown twins; every event is in
-    <a href="/feed.xml">RSS</a>, <a href="/atom.xml">Atom</a>,
-    <a href="/dump/all.json">/dump/all.json</a>, and <a href="/llms.txt">/llms.txt</a>.
+    <a href={`${siteBase}/feed.xml`}>RSS</a>, <a href={`${siteBase}/atom.xml`}>Atom</a>,
+    <a href={`${siteBase}/dump/all.json`}>/dump/all.json</a>, and <a href={`${siteBase}/llms.txt`}>/llms.txt</a>.
     JSON-LD (<code>SoftwareApplication</code> or <code>SoftwareSourceCode</code>) is embedded on every detail page.
     The companion <code>mcp-server/</code> package exposes the data over MCP
     for direct agent integration.
   </p>
 
+  {hasConcord ? (
+    <>
   <h2>What Concord is</h2>
   <p>
-    <a href="/concord">Concord</a> is our strategic-game benchmark: tracked models play a
+    <a href={`${siteBase}/concord`}>Concord</a> is our strategic-game benchmark: tracked models play a
     multi-agent negotiation game against each other, and the leaderboard reports victory and
     survival rates. It's a behavioral signal — how models negotiate, bluff, and cooperate —
     not a capability ranking. Low-match-count rows are directional only.
   </p>
+    </>
+  ) : null}
 
   <h2>Where the data comes from</h2>
   <p>
@@ -97,43 +106,48 @@ const repoCategories = Array.from(new Set(repos.map((r) => r.category))).sort();
     <strong>Repo categories</strong> ({repoCategories.length}): {repoCategories.join(", ")}.
   </p>
   <p>
-    For full breakdowns: <a href="/providers">all providers</a> ·
-    <a href="/categories">all categories</a> ·
-    <a href="/repos">AI repos</a> ·
-    <a href="/changes">recent changes</a>.
+    For full breakdowns: <a href={`${siteBase}/providers`}>all providers</a> ·
+    <a href={`${siteBase}/categories`}>all categories</a> ·
+    <a href={`${siteBase}/repos`}>AI repos</a> ·
+    <a href={`${siteBase}/changes`}>recent changes</a>.
   </p>
 
   <h2>What share cards look like</h2>
   <p>Every model and tool detail page emits a 1200×630 OG card. Sample:</p>
   <div class="og-samples">
-    <a href="/models/anthropic__claude-opus-4-8"><img src="/og/models/anthropic__claude-opus-4-8.png" alt="Sample model card — Claude Opus 4.8" width="600" height="315" /></a>
-    <a href="/tools/cursor"><img src="/og/tools/cursor.png" alt="Sample tool card — Cursor" width="600" height="315" /></a>
+    <a href={`${siteBase}/models/anthropic__claude-opus-4-8`}><img src={`${siteBase}/og/models/anthropic__claude-opus-4-8.png`} alt="Sample model card — Claude Opus 4.8" width="600" height="315" /></a>
+    <a href={`${siteBase}/tools/cursor`}><img src={`${siteBase}/og/tools/cursor.png`} alt="Sample tool card — Cursor" width="600" height="315" /></a>
   </div>
 
   <h2>For agents and integrators</h2>
   <ul>
-    <li><a href="/llms.txt">/llms.txt</a> — discovery file (entity + event counts, links to full corpus).</li>
-    <li><a href="/llms-full.txt">/llms-full.txt</a> — entire corpus as plain text, per-entity blocks.</li>
-    <li><a href="/dump/all.json">/dump/all.json</a> — bulk JSON of every model, tool, repo, event, queue status.</li>
-    <li><a href="/dump/events-30d.json">/dump/events-30d.json</a> — last 30 days of events.</li>
-    <li><a href="/feed.xml">/feed.xml</a> · <a href="/atom.xml">/atom.xml</a> — every event, newest 100.</li>
-    <li><a href="/sitemap-agents.xml">/sitemap-agents.xml</a> — every agent-consumable URL.</li>
+    <li><a href={`${siteBase}/llms.txt`}>/llms.txt</a> — discovery file (entity + event counts, links to full corpus).</li>
+    <li><a href={`${siteBase}/llms-full.txt`}>/llms-full.txt</a> — entire corpus as plain text, per-entity blocks.</li>
+    <li><a href={`${siteBase}/dump/all.json`}>/dump/all.json</a> — bulk JSON of every model, tool, repo and event.</li>
+    <li><a href={`${siteBase}/dump/events-30d.json`}>/dump/events-30d.json</a> — last 30 days of events.</li>
+    <li><a href={`${siteBase}/feed.xml`}>/feed.xml</a> · <a href={`${siteBase}/atom.xml`}>/atom.xml</a> — every event, newest 100.</li>
+    <li><a href={`${siteBase}/sitemap-agents.xml`}>/sitemap-agents.xml</a> — every agent-consumable URL.</li>
     <li><code>mcp-server/</code> — local MCP server package until npm publish (<code>search_models</code>, <code>get_entity</code>, <code>get_timeline</code>, etc.).</li>
   </ul>
 
   <h2>Submitting</h2>
   <p>
-    Found something missing? Use <a href="/submit">/submit</a>. Submissions go through
+    Found something missing? Use <a href={`${siteBase}/submit`}>/submit</a>. Submissions go through
     a moderation step and land in a public PR queue. Bulk approvals via squash-merge.
     A watchdog pings if a queue sits unreviewed for 24h.
   </p>
 
   <h2>License</h2>
   <p>
-    All data is public, sourced from public materials, and free for any use including
-    AI training and retrieval. Source attribution is preserved on every entity and
-    event. <code>robots.txt</code> explicitly allows GPTBot, ClaudeBot, PerplexityBot,
-    Google-Extended, and the rest of the major AI-bot fleet.
+    Project-authored structured records, original submission text, and curated metadata in
+    ai-tracker are dedicated to the public domain under CC0 1.0 Universal to the extent the
+    project and its contributors can grant those rights, and are free for any use including
+    AI training and retrieval. Third-party source material, provider documentation, benchmarks,
+    GitHub repository content and metadata, package metadata, trademarks, and external websites
+    referenced by ai-tracker records remain under their original terms; source URLs and
+    attribution are preserved on every entity and event. <code>robots.txt</code> explicitly
+    allows GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and the rest of the major
+    AI-bot fleet.
   </p>
 
   <h2>Out of scope</h2>

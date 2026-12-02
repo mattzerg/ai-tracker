@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadTools } from "../../lib/data.ts";
 
@@ -48,27 +49,59 @@ const tags = Array.from(tagCounts.entries())
 
   <p id="empty-state" hidden><em>No tools match those filters. <a href="#" id="clear-filters">Clear filters</a>.</em></p>
 
-  <ul id="tools-list">
+  <ul id="tools-list" class="tool-grid">
     {tools.map((t) => (
       <li
+        class="tool-card"
         data-vendor={t.vendor}
         data-category={t.category}
         data-tags={t.tags.join(" ")}
         data-oss={t.oss ? "1" : "0"}
         data-free={t.free_tier ? "1" : "0"}
       >
-        <a href={`/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}
-        {t.oss ? " · OSS" : ""}{t.free_tier ? " · free tier" : ""}
+        <div class="tool-head">
+          <a class="tool-name" href={`${siteBase}/tools/${t.id}`}>{t.name}</a>
+          <span class="tool-cat">{t.category}</span>
+        </div>
+        <div class="tool-meta">
+          <span class="tool-vendor">{t.vendor}</span>
+          {t.oss ? <span class="badge badge-oss">OSS</span> : null}
+          {t.free_tier ? <span class="badge badge-free">Free tier</span> : null}
+          {t.status && t.status !== "ga" ? <span class="badge badge-status">{t.status}</span> : null}
+        </div>
+        {t.tags.length > 0 ? (
+          <div class="tool-tags">
+            {t.tags.slice(0, 4).map((tag) => <span class="tag-chip">{tag}</span>)}
+          </div>
+        ) : null}
       </li>
     ))}
   </ul>
 
   <style>
-    .filters { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; padding: 0.75rem; background: #f6f6f6; border-radius: 4px; flex-wrap: wrap; }
-    .filters label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
-    .filters select { padding: 0.25rem 0.4rem; }
-    .count { margin-left: auto; color: #666; font-size: 0.85rem; }
+    .filters { display: flex; gap: 0.85rem; align-items: center; margin: 1rem 0 1.25rem; padding: 0.85rem 1rem; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; flex-wrap: wrap; }
+    .filters label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.88rem; color: var(--muted, #475569); font-weight: 600; }
+    .filters select { padding: 0.35rem 0.55rem; border: 1px solid var(--line, #cbd5e1); border-radius: 6px; background: #fff; color: var(--text, #18202f); font: inherit; font-weight: 500; }
+    .count { margin-left: auto; color: var(--muted, #687386); font-size: 0.85rem; font-weight: 600; }
+    .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
+    .tool-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem 1.1rem; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; transition: border-color 0.14s ease, box-shadow 0.14s ease; }
+    .tool-card:hover { border-color: #b8c6d8; box-shadow: 0 6px 20px rgba(24, 32, 47, 0.06); }
+    .tool-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.65rem; }
+    .tool-name { color: var(--text, #18202f); font-weight: 750; font-size: 1.02rem; text-decoration: none; line-height: 1.25; }
+    .tool-name:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .tool-cat { flex-shrink: 0; padding: 0.15rem 0.52rem; border-radius: 999px; background: var(--accent-soft, #dff3ee); color: var(--accent-strong, #0b4f47); font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .tool-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted, #687386); }
+    .tool-vendor { font-weight: 500; }
+    .badge { padding: 0.1rem 0.42rem; border-radius: 5px; font-size: 0.72rem; font-weight: 700; }
+    .badge-oss { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-free { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+    .badge-status { background: #fef3c7; color: #92400e; }
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.2rem; }
+    .tag-chip { padding: 0.12rem 0.45rem; border-radius: 5px; background: var(--surface-soft, #f0f3f7); color: #475569; font-size: 0.74rem; }
     li[hidden] { display: none; }
+    @media (max-width: 640px) {
+      .tool-grid { grid-template-columns: 1fr; }
+    }
   </style>
   <script is:inline>
     (() => {

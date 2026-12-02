@@ -1,0 +1,39 @@
+{
+  "kind": "repo",
+  "id": "github__mempalace_mempalace",
+  "owner": "MemPalace",
+  "name": "mempalace",
+  "full_name": "MemPalace/mempalace",
+  "description": "The best-benchmarked open-source AI memory system. And it's free.",
+  "category": "mcp",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 60782,
+  "forks": 7682,
+  "open_issues": 830,
+  "topics": [
+    "ai",
+    "chromadb",
+    "llm",
+    "mcp",
+    "memory",
+    "python"
+  ],
+  "homepage": "http://mempalaceofficial.com/",
+  "repo_url": "https://github.com/MemPalace/mempalace",
+  "package_urls": [],
+  "created_at": "2026-04-05",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "chromadb",
+    "llm",
+    "mcp",
+    "memory",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/MemPalace/mempalace"
+  ]
+}

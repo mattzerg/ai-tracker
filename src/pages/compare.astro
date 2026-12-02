@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { loadModels } from "../lib/data.ts";
 import { htmlSafeJson } from "../lib/html.ts";
@@ -43,22 +44,151 @@ const FIELDS = [
   <script is:inline id="fields-data" type="application/json" set:html={htmlSafeJson(FIELDS)}></script>
 
   <style>
-    .picker { display: flex; gap: 0.75rem; align-items: center; margin: 1rem 0; padding: 0.75rem; background: #f6f6f6; border-radius: 4px; flex-wrap: wrap; }
-    .picker label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
-    .picker select { padding: 0.25rem 0.4rem; min-width: 240px; }
-    button { padding: 0.3rem 0.75rem; cursor: pointer; }
-    table.compare { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 0.5rem; }
-    table.compare th, table.compare td { padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
-    table.compare th { background: #f9f9f9; font-weight: 600; }
-    table.compare td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    table.compare th.field { width: 12rem; color: #555; font-weight: 500; }
-    table.compare th.model { background: #f0f4ff; }
-    table.compare th.section { background: #f6f6f6; color: #333; font-weight: 600; padding-top: 0.9rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    table.compare th.bench { font-family: ui-monospace, monospace; font-size: 0.85rem; font-weight: 500; color: #555; }
-    .remove { background: none; border: none; color: #c33; cursor: pointer; font-size: 0.85rem; padding: 0; margin-left: 0.4rem; }
-    .best { background: #f0fff4; font-weight: 600; }
+    .picker {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      background: var(--surface, #fff);
+      border: 1px solid var(--line, #e2e8f0);
+      border-radius: 10px;
+      flex-wrap: wrap;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .picker label {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted, #475569);
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .picker select {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 360px;
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--line, #cbd5e1);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--text, #0f172a);
+    }
+    .picker button {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--line, #cbd5e1);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text, #0f172a);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .picker button:hover {
+      background: #f8fafc;
+    }
+    #table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 1rem;
+      border: 1px solid var(--line, #e2e8f0);
+      border-radius: 10px;
+      background: var(--surface, #fff);
+    }
+    #table-wrap:empty {
+      display: none;
+    }
+    #table-wrap :global(table.compare) {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    #table-wrap :global(table.compare th),
+    #table-wrap :global(table.compare td) {
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line, #eef2f6);
+      vertical-align: top;
+    }
+    #table-wrap :global(table.compare tr:last-child th),
+    #table-wrap :global(table.compare tr:last-child td) {
+      border-bottom: none;
+    }
+    #table-wrap :global(table.compare th.field) {
+      width: 11rem;
+      color: var(--muted, #475569);
+      font-weight: 600;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    #table-wrap :global(table.compare th.model) {
+      background: #f1f7f4;
+      color: var(--text, #0f172a);
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 1px solid #d5e6de;
+    }
+    #table-wrap :global(table.compare th.model a) {
+      color: #0b5d3e;
+      text-decoration: none;
+    }
+    #table-wrap :global(table.compare th.model a:hover) {
+      text-decoration: underline;
+    }
+    #table-wrap :global(table.compare td.num) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #table-wrap :global(table.compare th.section) {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      padding-top: 0.85rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    #table-wrap :global(table.compare th.bench) {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #475569;
+      background: #f8fafc;
+    }
+    #table-wrap :global(.remove) {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1;
+      padding: 0.15rem 0.35rem;
+      margin-left: 0.5rem;
+    }
+    #table-wrap :global(.remove:hover) {
+      color: #b91c1c;
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+    #table-wrap :global(td.best) {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+    }
   </style>
-  <script is:inline>
+  <script is:inline define:vars={{ siteBase }}>
     (() => {
       const models = JSON.parse(document.getElementById("models-data").textContent);
       const fields = JSON.parse(document.getElementById("fields-data").textContent);
@@ -76,7 +206,11 @@ const FIELDS = [
         const url = new URL(location.href);
         if (ids.length) url.searchParams.set("models", ids.join(","));
         else url.searchParams.delete("models");
-        history.replaceState({}, "", url);
+        try {
+          history.replaceState({}, "", url);
+        } catch {
+          /* opaque-origin CSP sandbox disallows history.replaceState */
+        }
       }
 
       function fmt(value, field) {
@@ -149,7 +283,7 @@ const FIELDS = [
         empty.style.display = "none";
         const picked = ids.map((id) => byId.get(id));
         const head = `<thead><tr><th class="field"></th>${picked.map((m, i) =>
-          `<th class="model"><a href="/models/${m.id}">${esc(m.name)}</a><button class="remove" data-i="${i}" type="button" aria-label="remove">×</button></th>`
+          `<th class="model"><a href="${siteBase}/models/${m.id}">${esc(m.name)}</a><button class="remove" data-i="${i}" type="button" aria-label="remove">×</button></th>`
         ).join("")}</tr></thead>`;
         const body = fields.map((f) => {
           const values = rowValues(f, picked);

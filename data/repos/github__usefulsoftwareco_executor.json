@@ -1,0 +1,31 @@
+{
+  "kind": "repo",
+  "id": "github__usefulsoftwareco_executor",
+  "owner": "UsefulSoftwareCo",
+  "name": "executor",
+  "full_name": "UsefulSoftwareCo/executor",
+  "description": "The missing integration layer for AI agents. Let them call any OpenAPI / MCP / GraphQL / custom js functions in secure environment.",
+  "category": "workflow-automation",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 4692,
+  "forks": 443,
+  "open_issues": 232,
+  "topics": [],
+  "homepage": "https://executor.sh",
+  "repo_url": "https://github.com/UsefulSoftwareCo/executor",
+  "package_urls": [],
+  "created_at": "2026-02-07",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent-integrations",
+    "agent-infrastructure",
+    "tool-execution",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/UsefulSoftwareCo/executor",
+    "https://github.com/usefulsoftwareco/executor"
+  ]
+}

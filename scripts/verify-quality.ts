@@ -27,7 +27,7 @@ function loadDir(dir: string): Array<{ file: string; data: any }> {
 }
 
 // Benchmarks that are integer scores (not 0–1 fractions). Everything else must be ≤1.
-const INTEGER_BENCHMARKS = new Set(["arena_elo"]);
+const INTEGER_BENCHMARKS = new Set(["arena_elo", "gdpval_aa_v2_1", "aa_briefcase_v1_1"]);
 const VALID_STATUS = new Set(["preview", "ga", "deprecated", "retired"]);
 
 const models = loadDir("models");

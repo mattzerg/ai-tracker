@@ -1,0 +1,46 @@
+{
+  "kind": "repo",
+  "id": "github__qwenlm_qwen-code",
+  "owner": "QwenLM",
+  "name": "qwen-code",
+  "full_name": "QwenLM/qwen-code",
+  "description": "An open-source AI coding agent that lives in your terminal.",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "Apache License 2.0",
+  "stars": 31072,
+  "forks": 3599,
+  "open_issues": 2645,
+  "topics": [
+    "agentic",
+    "ai",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "developer-tools",
+    "llm",
+    "mcp",
+    "qwen",
+    "terminal",
+    "typescript"
+  ],
+  "homepage": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+  "repo_url": "https://github.com/QwenLM/qwen-code",
+  "package_urls": [],
+  "created_at": "2025-06-26",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agentic",
+    "ai",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/QwenLM/qwen-code"
+  ]
+}

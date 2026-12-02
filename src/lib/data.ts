@@ -1,3 +1,4 @@
+import { publicFiles, publicRecord } from "./public-catalog.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,22 +24,29 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_ROOT = resolve(__dirname, "../../data");
+declare const __TRACKER_PUBLIC_BUILD__: boolean;
+const PUBLIC_BUILD = typeof __TRACKER_PUBLIC_BUILD__ !== "undefined" && __TRACKER_PUBLIC_BUILD__;
+
+function readRecord(path: string): unknown {
+  return PUBLIC_BUILD ? publicRecord(DATA_ROOT, path) : JSON.parse(readFileSync(join(DATA_ROOT, path), "utf8"));
+}
+
 const CACHE_DATA = process.env.NODE_ENV !== "development";
 
 function loadJsonDir<T>(dir: string, parse: (raw: unknown, file: string) => T): T[] {
   const full = join(DATA_ROOT, dir);
   let files: string[];
   try {
-    files = readdirSync(full).filter((f) => f.endsWith(".json"));
+    files = PUBLIC_BUILD ? publicFiles(dir) : readdirSync(full).filter((f) => f.endsWith(".json"));
   } catch {
     return [];
   }
   return files.map((f) => {
     let raw: unknown;
     try {
-      raw = JSON.parse(readFileSync(join(full, f), "utf8")) as unknown;
+      raw = readRecord(dir + "/" + f);
     } catch (err) {
-      throw new Error(`${dir}/${f}: invalid JSON - ${(err as Error).message}`);
+      throw new Error(`${dir}/${f}: invalid record - ${(err as Error).message}`);
     }
     return parse(raw, f);
   });
@@ -79,11 +87,11 @@ let _signalsIndex: SignalsIndex | null | undefined = undefined;
 export function loadInfluencers(): InfluencerList | null {
   if (CACHE_DATA && _influencerList !== undefined) return _influencerList;
   const path = resolve(DATA_ROOT, "influencers.json");
-  if (!existsSync(path)) {
+  if (!PUBLIC_BUILD && !existsSync(path)) {
     if (CACHE_DATA) _influencerList = null;
     return null;
   }
-  const raw = JSON.parse(readFileSync(path, "utf8")) as unknown;
+  const raw = readRecord("influencers.json");
   const r = influencerListSchema.safeParse(raw);
   if (!r.success) throw new Error(`influencers.json: ${r.error.message}`);
   if (CACHE_DATA) _influencerList = r.data;
@@ -91,9 +99,10 @@ export function loadInfluencers(): InfluencerList | null {
 }
 
 export function loadConcordSummary(): ConcordSummary | null {
+  if (PUBLIC_BUILD) return null;
   if (CACHE_DATA && _concordSummary !== undefined) return _concordSummary;
   const path = resolve(DATA_ROOT, "concord-summary.json");
-  if (!existsSync(path)) {
+  if (!PUBLIC_BUILD && !existsSync(path)) {
     if (CACHE_DATA) _concordSummary = null;
     return null;
   }
@@ -107,11 +116,11 @@ export function loadConcordSummary(): ConcordSummary | null {
 export function loadSignalsIndex(): SignalsIndex | null {
   if (CACHE_DATA && _signalsIndex !== undefined) return _signalsIndex;
   const path = resolve(DATA_ROOT, "signals/index.json");
-  if (!existsSync(path)) {
+  if (!PUBLIC_BUILD && !existsSync(path)) {
     if (CACHE_DATA) _signalsIndex = null;
     return null;
   }
-  const raw = JSON.parse(readFileSync(path, "utf8")) as unknown;
+  const raw = readRecord("signals/index.json");
   const r = signalsIndexSchema.safeParse(raw);
   if (!r.success) throw new Error(`signals/index.json: ${r.error.message}`);
   if (CACHE_DATA) _signalsIndex = r.data;

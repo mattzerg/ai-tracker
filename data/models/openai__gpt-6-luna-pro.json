@@ -1,0 +1,32 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6-luna-pro",
+  "name": "GPT-6 Luna Pro",
+  "provider": "openai",
+  "released": "2026-09-22",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.1,
+    "output_per_mtok": 0.5,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6-luna-pro"
+  },
+  "tags": [
+    "frontier",
+    "long-context",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6-luna-pro"
+  ],
+  "status": "ga"
+}

@@ -27,7 +27,8 @@
   },
   "tags": [
     "agentic-ai",
-    "python"
+    "python",
+    "go"
   ],
   "sources": [
     "https://github.com/infiniflow/ragflow"

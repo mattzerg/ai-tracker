@@ -27,11 +27,7 @@
   ],
   "sources": [
     "https://openrouter.ai/api/v1/models",
-    "https://www.llama.com/",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://www.llama.com/"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "quality_index": 0.5
-  }
+  "status": "ga"
 }

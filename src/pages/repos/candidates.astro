@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadRepoCandidateQueue } from "../../lib/data.ts";
 
@@ -43,8 +44,8 @@ function candidateJson(r: (typeof candidates)[number]): string {
       </dl>
       <p>{generatedLabel}</p>
       <div class="summary-links">
-        <a href="/repos">Tracked repos</a>
-        <a href="/repos/candidates.json">JSON</a>
+        <a href={`${siteBase}/repos`}>Tracked repos</a>
+        <a href={`${siteBase}/repos/candidates.json`}>JSON</a>
       </div>
     </div>
   </section>

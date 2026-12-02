@@ -1,0 +1,31 @@
+{
+  "kind": "repo",
+  "id": "github__punkpeye_awesome-mcp-servers",
+  "owner": "punkpeye",
+  "name": "awesome-mcp-servers",
+  "full_name": "punkpeye/awesome-mcp-servers",
+  "description": "A collection of MCP servers.",
+  "category": "mcp",
+  "language": null,
+  "license": "MIT License",
+  "stars": 98709,
+  "forks": 21379,
+  "open_issues": 5909,
+  "topics": [
+    "ai",
+    "mcp"
+  ],
+  "homepage": "https://glama.ai/mcp/servers",
+  "repo_url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "package_urls": [],
+  "created_at": "2024-11-30",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "mcp"
+  ],
+  "sources": [
+    "https://github.com/punkpeye/awesome-mcp-servers"
+  ]
+}

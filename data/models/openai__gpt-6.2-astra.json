@@ -1,0 +1,35 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6.2-astra",
+  "name": "GPT-6.2 Astra",
+  "provider": "openai",
+  "released": "2026-11-17",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 8.0,
+    "output_per_mtok": 40.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6.2-astra"
+  },
+  "tags": [
+    "frontier",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6.2-astra",
+    "https://llm-stats.com/models/gpt-6.2-astra"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "gpqa_diamond": 0.97
+  }
+}

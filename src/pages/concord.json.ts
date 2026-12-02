@@ -10,7 +10,8 @@ export const GET: APIRoute = () => {
       JSON.stringify({
         schema_version: 1,
         generated_at: new Date().toISOString(),
-        error: "No Concord summary file present.",
+        published: false,
+        note: "Concord results are not part of the public catalog.",
       }),
       { status: 404, headers: { "content-type": "application/json; charset=utf-8" } },
     );

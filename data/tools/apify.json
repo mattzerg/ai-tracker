@@ -1,0 +1,28 @@
+{
+  "kind": "tool",
+  "id": "apify",
+  "name": "Apify",
+  "vendor": "Apify",
+  "category": "scraping",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://apify.com"
+  },
+  "tags": [
+    "scraping",
+    "actors",
+    "mcp",
+    "data-extraction"
+  ],
+  "sources": [
+    "https://apify.com"
+  ],
+  "status": "ga"
+}

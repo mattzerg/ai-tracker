@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__op7418_guizang-ppt-skill",
+  "owner": "op7418",
+  "name": "guizang-ppt-skill",
+  "full_name": "op7418/guizang-ppt-skill",
+  "description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
+  "category": "coding-agent",
+  "language": "HTML",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 30717,
+  "forks": 2109,
+  "open_issues": 53,
+  "topics": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "html-deck",
+    "image-generation",
+    "ppt",
+    "presentation",
+    "skill",
+    "skills",
+    "swiss-design",
+    "web-ppt"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/op7418/guizang-ppt-skill",
+  "package_urls": [],
+  "created_at": "2026-04-23",
+  "pushed_at": "2026-10-30",
+  "archived": false,
+  "tags": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "html-deck",
+    "image-generation",
+    "ppt",
+    "html"
+  ],
+  "sources": [
+    "https://github.com/op7418/guizang-ppt-skill"
+  ]
+}

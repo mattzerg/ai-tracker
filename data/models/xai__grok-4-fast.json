@@ -11,7 +11,7 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 0.19999999999999998,
+    "input_per_mtok": 0.2,
     "output_per_mtok": 0.5,
     "as_of": "2026-05-10"
   },
@@ -19,11 +19,7 @@
   "tags": [],
   "sources": [
     "https://openrouter.ai/api/v1/models",
-    "https://docs.x.ai/developers/migration/may-15-retirement",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://docs.x.ai/developers/migration/may-15-retirement"
   ],
-  "status": "retired",
-  "benchmarks": {
-    "quality_index": 0.58
-  }
+  "status": "retired"
 }

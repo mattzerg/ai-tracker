@@ -1,0 +1,38 @@
+{
+  "kind": "model",
+  "id": "google__gemini-4-hydrogen",
+  "name": "Gemini 4 Hydrogen",
+  "provider": "google",
+  "released": "2026-11-12",
+  "context_window": 1048576,
+  "output_window": 943718,
+  "modalities": [
+    "text",
+    "vision",
+    "audio",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1.5,
+    "output_per_mtok": 7.5,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-4-hydrogen"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-4-hydrogen",
+    "https://llm-stats.com/models/gemini-4-hydrogen"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "chartography_no_tools": 0.666,
+    "osworld_2_1_offline_subset": 0.776
+  }
+}

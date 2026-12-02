@@ -1,0 +1,8 @@
+{
+  "date": "2026-08-26",
+  "entity": "alibaba__qwen3.8-flash",
+  "type": "released",
+  "summary": "Qwen3.8 Flash released by alibaba. 1,000,000-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3.8-flash",
+  "submitted_by": "ingest-bot"
+}

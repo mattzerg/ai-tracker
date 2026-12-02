@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__letta-ai_claude-subconscious",
+  "owner": "letta-ai",
+  "name": "claude-subconscious",
+  "full_name": "letta-ai/claude-subconscious",
+  "description": "Give Claude Code a subconscious",
+  "category": "coding-agent",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 2921,
+  "forks": 226,
+  "open_issues": 7,
+  "topics": [],
+  "homepage": "https://docs.letta.com/letta-code",
+  "repo_url": "https://github.com/letta-ai/claude-subconscious",
+  "package_urls": [],
+  "created_at": "2026-01-14",
+  "pushed_at": "2026-09-25",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/letta-ai/claude-subconscious"
+  ]
+}

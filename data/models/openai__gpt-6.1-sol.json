@@ -1,0 +1,37 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6.1-sol",
+  "name": "GPT-6.1 Sol",
+  "provider": "openai",
+  "released": "2026-09-29",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 10.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6.1-sol"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6.1-sol",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/gpt-6.1-sol"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "frontiercode_1_1_main": 0.502,
+    "quality_index": 0.98
+  }
+}

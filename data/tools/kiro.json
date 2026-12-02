@@ -1,0 +1,28 @@
+{
+  "kind": "tool",
+  "id": "kiro",
+  "name": "Kiro",
+  "vendor": "AWS",
+  "category": "ide",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "code",
+    "text"
+  ],
+  "links": {
+    "homepage": "https://kiro.dev"
+  },
+  "tags": [
+    "spec-driven",
+    "agentic-ide",
+    "coding-agent"
+  ],
+  "sources": [
+    "https://kiro.dev"
+  ],
+  "status": "ga"
+}

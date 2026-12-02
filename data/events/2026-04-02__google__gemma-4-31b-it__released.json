@@ -1,0 +1,8 @@
+{
+  "date": "2026-04-02",
+  "entity": "google__gemma-4-31b-it",
+  "type": "released",
+  "summary": "Gemma 4 31B released by google. 262,144-token context.",
+  "source": "https://openrouter.ai/models/google/gemma-4-31b-it",
+  "submitted_by": "ingest-bot"
+}

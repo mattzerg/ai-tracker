@@ -1,0 +1,27 @@
+{
+  "kind": "tool",
+  "id": "saga",
+  "name": "Saga",
+  "vendor": "Saga",
+  "category": "writing",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://saga.so"
+  },
+  "tags": [
+    "workspace",
+    "notes",
+    "knowledge-base"
+  ],
+  "sources": [
+    "https://saga.so"
+  ],
+  "status": "ga"
+}

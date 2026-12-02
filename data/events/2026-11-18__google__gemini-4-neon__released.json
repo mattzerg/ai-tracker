@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-18",
+  "entity": "google__gemini-4-neon",
+  "type": "released",
+  "summary": "Gemini 4 Neon released by google. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-4-neon",
+  "submitted_by": "ingest-bot"
+}

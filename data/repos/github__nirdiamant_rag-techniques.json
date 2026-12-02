@@ -1,0 +1,52 @@
+{
+  "kind": "repo",
+  "id": "github__nirdiamant_rag-techniques",
+  "owner": "NirDiamant",
+  "name": "RAG_Techniques",
+  "full_name": "NirDiamant/RAG_Techniques",
+  "description": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.",
+  "category": "rag",
+  "language": "Jupyter Notebook",
+  "license": "Other",
+  "stars": 30605,
+  "forks": 3732,
+  "open_issues": 8,
+  "topics": [
+    "agentic-rag",
+    "ai",
+    "embeddings",
+    "generative-ai",
+    "gpt",
+    "langchain",
+    "llama-index",
+    "llm",
+    "llms",
+    "machine-learning",
+    "nlp",
+    "openai",
+    "python",
+    "rag",
+    "retrieval-augmented-generation",
+    "semantic-search",
+    "tutorials",
+    "vector-database"
+  ],
+  "homepage": "https://diamant-ai.com",
+  "repo_url": "https://github.com/NirDiamant/RAG_Techniques",
+  "package_urls": [],
+  "created_at": "2024-07-13",
+  "pushed_at": "2026-11-02",
+  "archived": false,
+  "tags": [
+    "agentic-rag",
+    "ai",
+    "embeddings",
+    "generative-ai",
+    "gpt",
+    "langchain",
+    "jupyter notebook"
+  ],
+  "sources": [
+    "https://github.com/NirDiamant/RAG_Techniques"
+  ]
+}

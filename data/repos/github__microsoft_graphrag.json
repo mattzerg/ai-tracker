@@ -8,9 +8,9 @@
   "category": "rag",
   "language": "Python",
   "license": "MIT License",
-  "stars": 33417,
-  "forks": 3537,
-  "open_issues": 138,
+  "stars": 36048,
+  "forks": 3796,
+  "open_issues": 46,
   "topics": [
     "gpt",
     "gpt-4",
@@ -24,7 +24,7 @@
   "repo_url": "https://github.com/microsoft/graphrag",
   "package_urls": [],
   "created_at": "2024-03-27",
-  "pushed_at": "2026-05-28",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "rag",

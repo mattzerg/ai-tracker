@@ -1,0 +1,29 @@
+{
+  "kind": "tool",
+  "id": "scribe",
+  "name": "Scribe",
+  "vendor": "Scribe",
+  "category": "ops",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "links": {
+    "homepage": "https://scribe.com"
+  },
+  "tags": [
+    "documentation",
+    "workflow-capture",
+    "sops",
+    "guides"
+  ],
+  "sources": [
+    "https://scribe.com"
+  ],
+  "status": "ga"
+}

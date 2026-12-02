@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import { loadEvents, loadModels, loadRepos, loadTools } from "../../lib/data.ts";
@@ -53,7 +54,7 @@ function buildBoards(): Board[] {
     .sort((a, b) => (a.pricing!.input_per_mtok! - b.pricing!.input_per_mtok!))
     .slice(0, 25)
     .map((m) => ({
-      href: `/models/${m.id}`,
+      href: `${siteBase}/models/${m.id}`,
       primary: m.name,
       secondary: m.provider,
       value: fmtUsd(m.pricing!.input_per_mtok!),
@@ -66,7 +67,7 @@ function buildBoards(): Board[] {
     .sort((a, b) => (b.context_window! - a.context_window!))
     .slice(0, 25)
     .map((m) => ({
-      href: `/models/${m.id}`,
+      href: `${siteBase}/models/${m.id}`,
       primary: m.name,
       secondary: m.provider,
       value: `${fmtTokens(m.context_window!)} tok`,
@@ -82,7 +83,7 @@ function buildBoards(): Board[] {
     .sort((a, b) => b.count - a.count)
     .slice(0, 25)
     .map(({ model, count }) => ({
-      href: `/models/${model.id}`,
+      href: `${siteBase}/models/${model.id}`,
       primary: model.name,
       secondary: model.provider,
       value: `${count} tool${count === 1 ? "" : "s"}`,
@@ -100,7 +101,7 @@ function buildBoards(): Board[] {
     .sort((a, b) => b.activityScore - a.activityScore)
     .slice(0, 25)
     .map(({ repo, ageDays }) => ({
-      href: `/repos/${repo.id}`,
+      href: `${siteBase}/repos/${repo.id}`,
       primary: repo.full_name,
       secondary: `${(repo.stars ?? 0).toLocaleString()} stars`,
       value: ageDays === 0 ? "pushed today" : `pushed ${relativeAge(repo.pushed_at!)}`,
@@ -125,11 +126,14 @@ function buildBoards(): Board[] {
     const p = providerOf(e.entity);
     providerCounts.set(p, (providerCounts.get(p) ?? 0) + 1);
   }
+  const knownProviders = new Set(models.map((m) => m.provider));
   const mostShippingProviders: Row[] = Array.from(providerCounts.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 25)
     .map(([provider, count]) => ({
-      href: `/providers/${encodeURIComponent(provider)}`,
+      href: knownProviders.has(provider)
+        ? `${siteBase}/providers/${encodeURIComponent(provider)}`
+        : `${siteBase}/search?q=${encodeURIComponent(provider)}`,
       primary: provider,
       value: `${count} event${count === 1 ? "" : "s"}`,
       rawValue: count,
@@ -145,19 +149,19 @@ function buildBoards(): Board[] {
       .filter((m) => m.benchmarks?.[key] != null)
       .sort((a, b) => (b.benchmarks![key] as number) - (a.benchmarks![key] as number))
       .slice(0, 25)
-      .map((m) => ({ href: `/models/${m.id}`, primary: m.name, secondary: m.provider, value: fmt(m.benchmarks![key] as number), rawValue: m.benchmarks![key] as number, provider: m.provider }));
+      .map((m) => ({ href: `${siteBase}/models/${m.id}`, primary: m.name, secondary: m.provider, value: fmt(m.benchmarks![key] as number), rawValue: m.benchmarks![key] as number, provider: m.provider }));
 
   const topQualityModels: Row[] = models
     .map((m) => ({ m, q: qualityForModel(m, now).score }))
     .sort((a, b) => b.q - a.q)
     .slice(0, 25)
-    .map(({ m, q }) => ({ href: `/models/${m.id}`, primary: m.name, secondary: m.provider, value: `${q}/100`, rawValue: q, provider: m.provider }));
+    .map(({ m, q }) => ({ href: `${siteBase}/models/${m.id}`, primary: m.name, secondary: m.provider, value: `${q}/100`, rawValue: q, provider: m.provider }));
 
   const topQualityRepos: Row[] = repos
     .map((r) => ({ r, q: qualityForRepo(r, now).score }))
     .sort((a, b) => b.q - a.q)
     .slice(0, 25)
-    .map(({ r, q }) => ({ href: `/repos/${r.id}`, primary: r.full_name, secondary: r.owner, value: `${q}/100`, rawValue: q, provider: r.owner }));
+    .map(({ r, q }) => ({ href: `${siteBase}/repos/${r.id}`, primary: r.full_name, secondary: r.owner, value: `${q}/100`, rawValue: q, provider: r.owner }));
 
   // Most-mentioned: any entity carrying a signal_score, ranked.
   const allWithSignals = [...models, ...tools, ...repos].filter((e) => (e.signals?.signal_score ?? 0) > 0);
@@ -167,7 +171,7 @@ function buildBoards(): Board[] {
     .map((e) => {
       const kind = "provider" in e ? "models" : "full_name" in e ? "repos" : "tools";
       const name = "full_name" in e ? (e as { full_name: string }).full_name : (e as { name: string }).name;
-      return { href: `/${kind}/${e.id}`, primary: name, value: `${e.signals!.signal_score}`, rawValue: e.signals!.signal_score };
+      return { href: `${siteBase}/${kind}/${e.id}`, primary: name, value: `${e.signals!.signal_score}`, rawValue: e.signals!.signal_score };
     });
 
   return [
@@ -277,10 +281,10 @@ const board = boards.find((b) => b.slug === slug);
 if (!board) return new Response("Not found", { status: 404 });
 ---
 <Base title={`${board.title} — ai-tracker leaderboard`} description={board.description}>
-  <p class="breadcrumb"><a href="/leaderboards">← All leaderboards</a></p>
+  <p class="breadcrumb"><a href={`${siteBase}/leaderboards`}>← All leaderboards</a></p>
   <h1>{board.title}</h1>
   <p class="muted">{board.description}</p>
-  <p class="muted small">Top {board.rows.length}. Machine-readable: <a href="/leaderboards.json">/leaderboards.json</a></p>
+  <p class="muted small">Top {board.rows.length}. Machine-readable: <a href={`${siteBase}/leaderboards.json`}>/leaderboards.json</a></p>
 
   <ol class="board">
     {board.rows.map((row, i) => (

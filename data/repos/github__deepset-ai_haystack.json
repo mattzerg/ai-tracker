@@ -6,11 +6,11 @@
   "full_name": "deepset-ai/haystack",
   "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
   "category": "rag",
-  "language": "MDX",
+  "language": "Python",
   "license": "Apache License 2.0",
-  "stars": 25444,
-  "forks": 2827,
-  "open_issues": 120,
+  "stars": 26565,
+  "forks": 3157,
+  "open_issues": 184,
   "topics": [
     "agent",
     "agents",
@@ -31,13 +31,22 @@
     "retrieval-augmented-generation",
     "semantic-search",
     "summarization",
-    "transformers"
+    "transformers",
+    "agent-framework",
+    "agentic-ai",
+    "agentic-rag",
+    "ai-agents",
+    "context-engineering",
+    "framework",
+    "genai",
+    "mcp",
+    "multi-agent"
   ],
   "homepage": "https://haystack.deepset.ai",
   "repo_url": "https://github.com/deepset-ai/haystack",
   "package_urls": [],
   "created_at": "2019-11-14",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "rag",
@@ -60,7 +69,16 @@
     "retrieval-augmented-generation",
     "semantic-search",
     "summarization",
-    "transformers"
+    "transformers",
+    "agent-framework",
+    "agentic-ai",
+    "agentic-rag",
+    "ai-agents",
+    "context-engineering",
+    "framework",
+    "genai",
+    "mcp",
+    "multi-agent"
   ],
   "sources": [
     "https://github.com/deepset-ai/haystack"

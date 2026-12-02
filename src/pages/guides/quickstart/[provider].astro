@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../../lib/site.ts";
 import Base from "../../../layouts/Base.astro";
 import { QUICKSTARTS, QUICKSTART_SLUGS } from "../../../lib/quickstartContent.ts";
 
@@ -15,14 +16,14 @@ if (!q) return new Response("Not found", { status: 404 });
   description={`60-second guide to using ${q.display_name} models — recommended model, curl + Python + Node snippets, pricing, gotchas.`}
 >
   <p class="breadcrumb">
-    <a href="/guides/quickstart">← All quickstart guides</a>
+    <a href={`${siteBase}/guides/quickstart`}>← All quickstart guides</a>
   </p>
   <h1>{q.display_name} — quickstart</h1>
   <p class="lede">{q.what_its_for}</p>
 
   <section class="rec">
     <span class="rec-label">Recommended starting model</span>
-    <a href={`/models/${q.recommended_model_id}`} class="rec-name">{q.recommended_model_name}</a>
+    <a href={`${siteBase}/models/${q.recommended_model_id}`} class="rec-name">{q.recommended_model_name}</a>
     <code class="rec-id">{q.api_id}</code>
   </section>
 
@@ -51,7 +52,7 @@ if (!q) return new Response("Not found", { status: 404 });
   <ul class="alts">
     {q.alt_models.map((a) => (
       <li>
-        <a href={`/models/${a.id}`}>{a.name}</a>
+        <a href={`${siteBase}/models/${a.id}`}>{a.name}</a>
         <span class="muted"> — {a.note}</span>
       </li>
     ))}

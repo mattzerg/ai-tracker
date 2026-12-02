@@ -1,0 +1,47 @@
+{
+  "kind": "repo",
+  "id": "github__blader_humanizer",
+  "owner": "blader",
+  "name": "humanizer",
+  "full_name": "blader/humanizer",
+  "description": "Agent skill that removes signs of AI-generated writing from text",
+  "category": "coding-agent",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 75881,
+  "forks": 5978,
+  "open_issues": 14,
+  "topics": [
+    "agent-skills",
+    "ai-humanizer",
+    "ai-writing",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor",
+    "humanize-ai-text",
+    "humanizer",
+    "llm",
+    "prompt-engineering",
+    "writing-tools"
+  ],
+  "homepage": "https://skills.sh/blader/humanizer",
+  "repo_url": "https://github.com/blader/humanizer",
+  "package_urls": [],
+  "created_at": "2026-01-18",
+  "pushed_at": "2026-11-19",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-humanizer",
+    "ai-writing",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/blader/humanizer"
+  ]
+}

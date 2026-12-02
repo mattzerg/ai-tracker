@@ -1,0 +1,28 @@
+{
+  "kind": "tool",
+  "id": "context-dev",
+  "name": "Context.dev",
+  "vendor": "Context.dev",
+  "category": "scraping",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://www.context.dev"
+  },
+  "tags": [
+    "web-data",
+    "mcp",
+    "api",
+    "agents"
+  ],
+  "sources": [
+    "https://www.context.dev"
+  ],
+  "status": "ga"
+}

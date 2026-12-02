@@ -1,8 +1,11 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
-import { loadRepos } from "../../lib/data.ts";
+import { loadRepoCandidateQueue, loadRepos } from "../../lib/data.ts";
 
 const repos = loadRepos();
+// The candidate queue is internal; the public build has none, so no link is shown.
+const hasCandidates = loadRepoCandidateQueue().candidates.length > 0;
 const categories = Array.from(new Set(repos.map((r) => r.category))).sort();
 const languages = Array.from(new Set(repos.map((r) => r.language).filter((x): x is string => Boolean(x)))).sort();
 const licenses = Array.from(new Set(repos.map((r) => r.license).filter((x): x is string => Boolean(x)))).sort();
@@ -44,9 +47,9 @@ function packageLabels(urls: string[]): string[] {
         <div><dt>Packages</dt><dd>{packageCount}</dd></div>
       </dl>
       <div class="summary-links">
-        <a href="/api/search.json">Search API</a>
-        <a href="/dump/all.json">Full dump</a>
-        <a href="/repos/candidates">Candidates</a>
+        <a href={`${siteBase}/api/search.json`}>Search API</a>
+        <a href={`${siteBase}/dump/all.json`}>Full dump</a>
+        {hasCandidates ? <a href={`${siteBase}/repos/candidates`}>Candidates</a> : null}
       </div>
     </div>
   </section>
@@ -116,7 +119,7 @@ function packageLabels(urls: string[]): string[] {
         data-active={r.archived ? "0" : "1"}
       >
         <div class="repo-card-head">
-          <a href={`/repos/${r.id}`} class="repo-name">{r.full_name}</a>
+          <a href={`${siteBase}/repos/${r.id}`} class="repo-name">{r.full_name}</a>
           <span>{r.category}</span>
         </div>
         <p>{r.description ?? "No description tracked yet."}</p>
@@ -133,7 +136,7 @@ function packageLabels(urls: string[]): string[] {
         <div class="repo-links">
           <a href={r.repo_url} rel="nofollow noopener">GitHub</a>
           {r.homepage ? <a href={r.homepage} rel="nofollow noopener">Homepage</a> : null}
-          <a href={`/repos/${r.id}.json`}>JSON</a>
+          <a href={`${siteBase}/repos/${r.id}.json`}>JSON</a>
           <button type="button" data-copy={`git clone ${r.repo_url}`}>Clone</button>
         </div>
       </article>

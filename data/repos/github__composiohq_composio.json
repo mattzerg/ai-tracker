@@ -8,9 +8,9 @@
   "category": "agent-framework",
   "language": "TypeScript",
   "license": "MIT License",
-  "stars": 28592,
-  "forks": 4602,
-  "open_issues": 115,
+  "stars": 30267,
+  "forks": 4811,
+  "open_issues": 89,
   "topics": [
     "agentic-ai",
     "agents",
@@ -34,7 +34,7 @@
   "repo_url": "https://github.com/ComposioHQ/composio",
   "package_urls": [],
   "created_at": "2024-02-23",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "agentic-ai",

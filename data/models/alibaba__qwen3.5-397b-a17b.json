@@ -1,0 +1,40 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.5-397b-a17b",
+  "name": "Qwen3.5 397B A17B",
+  "provider": "alibaba",
+  "released": "2026-02-16",
+  "context_window": 262144,
+  "output_window": 235929,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "open-weights",
+  "pricing": {
+    "input_per_mtok": 0.5,
+    "output_per_mtok": 3.6,
+    "as_of": "2026-12-02"
+  },
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.5-397b-a17b"
+  },
+  "tags": [
+    "open-weights",
+    "multimodal",
+    "moe"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.5-397b-a17b",
+    "https://llm-stats.com/models/qwen3.5-397b-a17b"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "gpqa_diamond": 0.884,
+    "humanitys_last_exam_no_tools": 0.287,
+    "mmlu_pro": 0.878,
+    "swe_bench_verified": 0.764
+  }
+}

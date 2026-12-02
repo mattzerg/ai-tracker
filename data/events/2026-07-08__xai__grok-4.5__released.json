@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-08",
+  "entity": "xai__grok-4.5",
+  "type": "released",
+  "summary": "Grok 4.5 released by xai. 500,000-token context.",
+  "source": "https://openrouter.ai/models/x-ai/grok-4.5",
+  "submitted_by": "ingest-bot"
+}

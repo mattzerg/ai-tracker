@@ -29,10 +29,13 @@
     "https://openrouter.ai/api/v1/models",
     "https://qwenlm.github.io/",
     "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://llm-stats.com/models/qwen3-vl-235b-a22b-instruct"
   ],
   "status": "ga",
   "benchmarks": {
-    "quality_index": 0.82
+    "aime_2025": 0.747,
+    "mmlu": 0.888,
+    "mmlu_pro": 0.818,
+    "osworld": 0.667
   }
 }

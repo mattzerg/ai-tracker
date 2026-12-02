@@ -16,17 +16,6 @@
     "output_per_mtok": 25,
     "as_of": "2026-06-02"
   },
-  "benchmarks": {
-    "swe_bench_verified": 0.886,
-    "gpqa_diamond": 0.936,
-    "terminal_bench": 0.746,
-    "swe_bench_pro": 0.692,
-    "mmlu": 0.906,
-    "humaneval": 0.962,
-    "math": 0.904,
-    "arena_elo": 1512,
-    "quality_index": 0.99
-  },
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
@@ -46,18 +35,15 @@
     "https://www.swfte.com/ai/leaderboard"
   ],
   "status": "ga",
-  "signals": {
-    "signal_score": 9,
-    "counts": {
-      "newsletter": 1
-    },
-    "mentions": [
-      {
-        "source": "newsletter:the-neuron",
-        "type": "newsletter",
-        "ts": "2026-05-28"
-      }
-    ],
-    "updated_at": "2026-06-09"
+  "benchmarks": {
+    "arena_elo": 1512,
+    "gpqa_diamond": 0.936,
+    "humaneval": 0.962,
+    "math": 0.904,
+    "mmlu": 0.906,
+    "quality_index": 0.98,
+    "swe_bench_pro": 0.692,
+    "swe_bench_verified": 0.886,
+    "terminal_bench": 0.746
   }
 }

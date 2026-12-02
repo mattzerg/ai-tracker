@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__voltagent_awesome-agent-skills",
+  "owner": "VoltAgent",
+  "name": "awesome-agent-skills",
+  "full_name": "VoltAgent/awesome-agent-skills",
+  "description": "A curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more.",
+  "category": "coding-agent",
+  "language": null,
+  "license": "MIT License",
+  "stars": 37700,
+  "forks": 4284,
+  "open_issues": 25,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "awesome-list",
+    "claude-code",
+    "claude-code-skills",
+    "claude-skills",
+    "codex",
+    "codex-skills",
+    "cursor",
+    "cursor-skills",
+    "gemini-skills",
+    "skills"
+  ],
+  "homepage": "https://mobile-starterkit.getdesign.md/",
+  "repo_url": "https://github.com/VoltAgent/awesome-agent-skills",
+  "package_urls": [],
+  "created_at": "2025-10-28",
+  "pushed_at": "2026-11-29",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "awesome-list",
+    "claude-code",
+    "claude-code-skills",
+    "claude-skills"
+  ],
+  "sources": [
+    "https://github.com/VoltAgent/awesome-agent-skills"
+  ]
+}

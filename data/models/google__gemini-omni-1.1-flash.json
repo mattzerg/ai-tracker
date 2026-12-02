@@ -1,0 +1,32 @@
+{
+  "kind": "model",
+  "id": "google__gemini-omni-1.1-flash",
+  "name": "Gemini Omni 1.1 Flash",
+  "provider": "google",
+  "released": "2026-11-04",
+  "context_window": 131072,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1.5,
+    "output_per_mtok": 9.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
+  },
+  "tags": [
+    "fast",
+    "multimodal"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
+  ],
+  "status": "ga"
+}

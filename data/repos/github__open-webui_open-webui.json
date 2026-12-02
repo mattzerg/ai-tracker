@@ -8,9 +8,9 @@
   "category": "ui",
   "language": "Python",
   "license": "Other",
-  "stars": 139761,
-  "forks": 20059,
-  "open_issues": 271,
+  "stars": 152671,
+  "forks": 22341,
+  "open_issues": 324,
   "topics": [
     "ai",
     "llm",
@@ -32,7 +32,7 @@
   "repo_url": "https://github.com/open-webui/open-webui",
   "package_urls": [],
   "created_at": "2023-10-06",
-  "pushed_at": "2026-06-02",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "rag",

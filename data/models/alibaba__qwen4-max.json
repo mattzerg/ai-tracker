@@ -1,0 +1,37 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen4-max",
+  "name": "Qwen4 Max",
+  "provider": "alibaba",
+  "released": "2026-11-16",
+  "context_window": 1000000,
+  "output_window": 131072,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1.425,
+    "output_per_mtok": 4.275,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen4-max"
+  },
+  "tags": [
+    "frontier",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen4-max",
+    "https://llm-stats.com/models/qwen4-max"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "humanitys_last_exam_no_tools": 0.517,
+    "terminal_bench_4_0": 0.485
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6.1-terra-pro",
+  "name": "GPT-6.1 Terra Pro",
+  "provider": "openai",
+  "released": "2026-10-26",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1.0,
+    "output_per_mtok": 5.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6.1-terra-pro"
+  },
+  "tags": [
+    "frontier",
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6.1-terra-pro"
+  ],
+  "status": "ga"
+}

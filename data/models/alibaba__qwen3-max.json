@@ -27,10 +27,12 @@
     "https://openrouter.ai/api/v1/models",
     "https://qwenlm.github.io/",
     "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://llm-stats.com/models/qwen3-max"
   ],
   "status": "ga",
   "benchmarks": {
-    "quality_index": 0.82
+    "aime_2025": 0.816,
+    "gpqa_diamond": 0.62,
+    "swe_bench_verified": 0.696
   }
 }

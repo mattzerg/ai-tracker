@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__charmbracelet_crush",
+  "owner": "charmbracelet",
+  "name": "crush",
+  "full_name": "charmbracelet/crush",
+  "description": "Glamourous agentic coding for all 💘",
+  "category": "agent-framework",
+  "language": "Go",
+  "license": "Other",
+  "stars": 29101,
+  "forks": 2368,
+  "open_issues": 553,
+  "topics": [
+    "agentic-ai",
+    "ai",
+    "llms",
+    "ravishing"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/charmbracelet/crush",
+  "package_urls": [],
+  "created_at": "2025-05-21",
+  "pushed_at": "2026-11-16",
+  "archived": false,
+  "tags": [
+    "agentic-ai",
+    "ai",
+    "llms",
+    "ravishing"
+  ],
+  "sources": [
+    "https://github.com/charmbracelet/crush"
+  ]
+}

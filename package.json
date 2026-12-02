@@ -18,7 +18,8 @@
     "verify:all": "pnpm verify:refs && pnpm verify:sources && pnpm verify:headers && pnpm verify:quality",
     "smoke": "tsx scripts/smoke.ts",
     "check:links": "tsx scripts/check-links.ts",
-    "verify:health": "astro build && pnpm smoke && pnpm check:links",
+    "public:records": "node --import tsx scripts/public-records.ts",
+    "verify:health": "pnpm typecheck && astro build && pnpm smoke && pnpm check:links",
     "ingest:dry": "tsx scripts/ingest.ts --dry-run",
     "ingest:staging": "tsx scripts/ingest.ts --write-staging",
     "ingest:apply": "tsx scripts/ingest.ts --apply",
@@ -43,6 +44,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.0",
     "@types/node": "^22.0.0",
+    "fast-check": "^4.3.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

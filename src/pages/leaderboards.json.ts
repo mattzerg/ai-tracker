@@ -1,3 +1,4 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
 import { loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
 import { qualityForModel, qualityForRepo } from "../lib/quality.ts";
@@ -37,7 +38,7 @@ export const GET: APIRoute = () => {
       name: m.name,
       provider: m.provider,
       value: m.pricing!.input_per_mtok!,
-      href: `/models/${m.id}`,
+      href: `${siteBase}/models/${m.id}`,
     }));
 
   const longestContext = models
@@ -50,7 +51,7 @@ export const GET: APIRoute = () => {
       name: m.name,
       provider: m.provider,
       value: m.context_window!,
-      href: `/models/${m.id}`,
+      href: `${siteBase}/models/${m.id}`,
     }));
 
   const usageCount = new Map<string, number>();
@@ -66,7 +67,7 @@ export const GET: APIRoute = () => {
       name: model.name,
       provider: model.provider,
       value: count,
-      href: `/models/${model.id}`,
+      href: `${siteBase}/models/${model.id}`,
     }));
 
   const mostActiveRepos = repos
@@ -83,7 +84,7 @@ export const GET: APIRoute = () => {
       name: r.full_name,
       provider: r.owner,
       value: Math.round(score),
-      href: `/repos/${r.id}`,
+      href: `${siteBase}/repos/${r.id}`,
     }));
 
   const ninetyDaysAgo = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
@@ -102,6 +103,7 @@ export const GET: APIRoute = () => {
     const p = providerOf(e.entity);
     providerCounts.set(p, (providerCounts.get(p) ?? 0) + 1);
   }
+  const knownProviders = new Set(models.map((m) => m.provider));
   const mostShipping = Array.from(providerCounts.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 25)
@@ -109,7 +111,9 @@ export const GET: APIRoute = () => {
       rank: i + 1,
       name: provider,
       value: count,
-      href: `/providers/${encodeURIComponent(provider)}`,
+      href: knownProviders.has(provider)
+        ? `${siteBase}/providers/${encodeURIComponent(provider)}`
+        : `${siteBase}/search?q=${encodeURIComponent(provider)}`,
     }));
 
   // Benchmark boards: top models by a given benchmark key. Fractions are stored
@@ -126,7 +130,7 @@ export const GET: APIRoute = () => {
         name: m.name,
         provider: m.provider,
         value: m.benchmarks![key]!,
-        href: `/models/${m.id}`,
+        href: `${siteBase}/models/${m.id}`,
       }));
     return { slug, title, metric, rows };
   }
@@ -150,7 +154,7 @@ export const GET: APIRoute = () => {
         .map((m) => ({ m, q: qualityForModel(m, now) }))
         .sort((a, b) => b.q.score - a.q.score)
         .slice(0, 25)
-        .map(({ m, q }, i) => ({ rank: i + 1, id: m.id, name: m.name, provider: m.provider, value: q.score, href: `/models/${m.id}` })),
+        .map(({ m, q }, i) => ({ rank: i + 1, id: m.id, name: m.name, provider: m.provider, value: q.score, href: `${siteBase}/models/${m.id}` })),
     },
     {
       slug: "top-quality-repos",
@@ -160,7 +164,7 @@ export const GET: APIRoute = () => {
         .map((r) => ({ r, q: qualityForRepo(r, now) }))
         .sort((a, b) => b.q.score - a.q.score)
         .slice(0, 25)
-        .map(({ r, q }, i) => ({ rank: i + 1, id: r.id, name: r.full_name, provider: r.owner, value: q.score, href: `/repos/${r.id}` })),
+        .map(({ r, q }, i) => ({ rank: i + 1, id: r.id, name: r.full_name, provider: r.owner, value: q.score, href: `${siteBase}/repos/${r.id}` })),
     },
   ].filter((b) => b.rows.length > 0);
 

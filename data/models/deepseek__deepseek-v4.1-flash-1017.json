@@ -1,0 +1,37 @@
+{
+  "kind": "model",
+  "id": "deepseek__deepseek-v4.1-flash-1017",
+  "name": "DeepSeek V4.1 Flash 1017",
+  "provider": "deepseek",
+  "released": "2026-10-17",
+  "context_window": 1048576,
+  "output_window": 384000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "mit",
+  "pricing": {
+    "input_per_mtok": 0.02,
+    "output_per_mtok": 0.2,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://api-docs.deepseek.com/",
+    "card": "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017"
+  },
+  "tags": [
+    "fast",
+    "long-context",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017",
+    "https://llm-stats.com/models/deepseek-v4.1-flash-1017"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "humanitys_last_exam_no_tools": 0.426,
+    "terminal_bench_4_0": 0.423
+  }
+}

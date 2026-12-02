@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__iamcorey_wake",
+  "owner": "iAmCorey",
+  "name": "Wake",
+  "full_name": "iAmCorey/Wake",
+  "description": "All your AI agent sessions in one place \u2014 browse, search, resume. Rust + GPUI.",
+  "category": "agent-framework",
+  "language": "Rust",
+  "license": "MIT License",
+  "stars": 1602,
+  "forks": 118,
+  "open_issues": 6,
+  "topics": [],
+  "homepage": "https://wake.cool",
+  "repo_url": "https://github.com/iAmCorey/Wake",
+  "package_urls": [],
+  "created_at": "2026-08-18",
+  "pushed_at": "2026-11-25",
+  "archived": false,
+  "tags": [
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/iAmCorey/Wake"
+  ]
+}

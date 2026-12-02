@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-06",
+  "entity": "google__gemini-nano-banana-2.1",
+  "type": "released",
+  "summary": "Nano Banana 2.1 released by google. 65,536-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-nano-banana-2.1",
+  "submitted_by": "ingest-bot"
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__cloudflare_security-audit-skill",
+  "owner": "cloudflare",
+  "name": "security-audit-skill",
+  "full_name": "cloudflare/security-audit-skill",
+  "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+  "category": "coding-agent",
+  "language": "JavaScript",
+  "license": "MIT License",
+  "stars": 81183,
+  "forks": 5531,
+  "open_issues": 146,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/cloudflare/security-audit-skill",
+  "package_urls": [],
+  "created_at": "2026-06-18",
+  "pushed_at": "2026-09-14",
+  "archived": false,
+  "tags": [
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/cloudflare/security-audit-skill"
+  ]
+}

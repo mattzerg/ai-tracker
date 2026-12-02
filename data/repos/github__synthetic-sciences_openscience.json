@@ -1,0 +1,51 @@
+{
+  "kind": "repo",
+  "id": "github__synthetic-sciences_openscience",
+  "owner": "synthetic-sciences",
+  "name": "openscience",
+  "full_name": "synthetic-sciences/openscience",
+  "description": "The open-source AI workbench for scientific research",
+  "category": "agent-framework",
+  "language": "TypeScript",
+  "license": "Apache License 2.0",
+  "stars": 4465,
+  "forks": 559,
+  "open_issues": 2,
+  "topics": [
+    "agent",
+    "ai",
+    "ai-agent",
+    "ai-scientist",
+    "bioinformatics",
+    "bun",
+    "cli",
+    "co-scientist",
+    "llm",
+    "ml",
+    "ml-engineering",
+    "open-source",
+    "opensource",
+    "research",
+    "research-tools",
+    "science",
+    "scientific-computing"
+  ],
+  "homepage": "https://openscience.sh",
+  "repo_url": "https://github.com/synthetic-sciences/openscience",
+  "package_urls": [],
+  "created_at": "2026-07-03",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "ai",
+    "ai-agent",
+    "ai-scientist",
+    "bioinformatics",
+    "bun",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/synthetic-sciences/openscience"
+  ]
+}

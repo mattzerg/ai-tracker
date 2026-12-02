@@ -8,9 +8,9 @@
   "category": "rag",
   "language": "Python",
   "license": "MIT License",
-  "stars": 36106,
-  "forks": 5105,
-  "open_issues": 224,
+  "stars": 39790,
+  "forks": 5603,
+  "open_issues": 256,
   "topics": [
     "genai",
     "gpt",
@@ -20,13 +20,16 @@
     "large-language-models",
     "llm",
     "rag",
-    "retrieval-augmented-generation"
+    "retrieval-augmented-generation",
+    "docling",
+    "mineru",
+    "ragas"
   ],
   "homepage": "https://arxiv.org/abs/2410.05779",
   "repo_url": "https://github.com/HKUDS/LightRAG",
   "package_urls": [],
   "created_at": "2024-10-02",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "rag",
@@ -38,7 +41,10 @@
     "knowledge-graph",
     "large-language-models",
     "llm",
-    "retrieval-augmented-generation"
+    "retrieval-augmented-generation",
+    "docling",
+    "mineru",
+    "ragas"
   ],
   "sources": [
     "https://github.com/HKUDS/LightRAG"

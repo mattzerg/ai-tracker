@@ -1,0 +1,33 @@
+{
+  "kind": "model",
+  "id": "google__gemini-nano-banana-2.1",
+  "name": "Nano Banana 2.1",
+  "provider": "google",
+  "released": "2026-10-06",
+  "context_window": 65536,
+  "output_window": 58982,
+  "modalities": [
+    "text",
+    "vision",
+    "image-gen"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1.5,
+    "output_per_mtok": 7.5,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-nano-banana-2.1"
+  },
+  "tags": [
+    "fast",
+    "multimodal",
+    "image-gen"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-nano-banana-2.1"
+  ],
+  "status": "ga"
+}

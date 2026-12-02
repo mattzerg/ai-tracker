@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadInfluencers } from "../../lib/data.ts";
 
@@ -37,7 +38,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   title="AI influencers — ai-tracker leaderboard"
   description="Curated list of widely-cited public voices in AI: founders, researchers, builders, educators, commentators. v0 — opinionated starting list, follower counts are point-in-time estimates."
 >
-  <p class="breadcrumb"><a href="/leaderboards">← All leaderboards</a></p>
+  <p class="breadcrumb"><a href={`${siteBase}/leaderboards`}>← All leaderboards</a></p>
   <h1>AI influencers</h1>
   <p>
     A starting curation of widely-cited public voices in AI — founders shipping frontier models,
@@ -49,7 +50,7 @@ const CATEGORY_LABEL: Record<string, string> = {
     not a definitive ranking. Twitter follower counts are point-in-time estimates
     ({influencers[0]?.followers_as_of ?? "2026-05-19"}) and shouldn't be read as a quality
     signal — they reflect audience scale, not influence-per-thought. Curation by Zerg; corrections
-    welcomed via <a href="/submit">/submit</a>. Machine-readable: <a href="/influencers.json">/influencers.json</a>.
+    welcomed via <a href={`${siteBase}/submit`}>/submit</a>. Machine-readable: <a href={`${siteBase}/influencers.json`}>/influencers.json</a>.
   </p>
 
   <h2>By audience scale</h2>

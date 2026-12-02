@@ -1,5 +1,6 @@
 ---
-import { dedupedEventSummary, entityById, eventSlug, loadEvents } from "../lib/data.ts";
+import { siteBase } from "../lib/site.ts";
+import { dedupedEventSummary, entityById, eventSlug, loadConcordSummary, loadEvents } from "../lib/data.ts";
 import { BUILD_TIME } from "../lib/build-info.ts";
 
 interface Props {
@@ -9,12 +10,21 @@ interface Props {
   ogType?: "website" | "article";
   canonical?: string; // absolute URL of this page
   hideLatestBanner?: boolean; // suppress the site-wide latest-event banner (e.g. on the event-self page)
+  hideHeaderSearch?: boolean; // suppress compact header search bar on /search (avoids double search bar)
 }
-const { title, description, ogImage, ogType = "website", canonical, hideLatestBanner = false } = Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  ogType = "website",
+  canonical,
+  hideLatestBanner = false,
+  hideHeaderSearch = false,
+} = Astro.props;
 if (!Astro.site) throw new Error("Astro.site must be configured for canonical and social URLs.");
 const siteUrl = Astro.site.toString().replace(/\/$/, "");
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
-const resolvedImage = ogImage ?? "/og/default.png";
+const resolvedImage = ogImage ?? `${siteBase}/og/default.png`;
 function absoluteAssetUrl(value: string): string {
   if (/^https?:\/\//.test(value)) return value;
   if (value.startsWith("//")) return `https:${value}`;
@@ -28,7 +38,7 @@ const absImage = absoluteAssetUrl(resolvedImage);
 const latest = loadEvents()[0] ?? null;
 const latestEntity = latest ? entityById(latest.entity) : null;
 if (latest && !latestEntity) console.warn(`latest event references unknown entity: ${latest.entity}`);
-const latestPath = latest ? `/events/${eventSlug(latest)}` : null;
+const latestPath = latest ? `${siteBase}/events/${eventSlug(latest)}` : null;
 const latestName = latestEntity?.name ?? latest?.entity ?? "";
 function relativeAge(dateStr: string): string {
   const days = Math.floor((Date.now() - new Date(dateStr + "T12:00:00Z").getTime()) / 86400000);
@@ -42,30 +52,31 @@ const latestAge = latest ? relativeAge(latest.date) : "";
 const buildTime = BUILD_TIME;
 const currentPath = Astro.url.pathname;
 const navLinks = [
-  { href: "/models", label: "Models" },
-  { href: "/tools", label: "Tools" },
-  { href: "/repos", label: "Repos" },
-  { href: "/changes", label: "Changes" },
-  { href: "/leaderboards", label: "Leaderboards" },
-  { href: "/explorer", label: "Explorer" },
-  { href: "/concord", label: "Concord" },
-  { href: "/guides", label: "Guides" },
-  { href: "/picker", label: "Picker" },
-  { href: "/compare", label: "Compare" },
-  { href: "/timeline", label: "Timeline" },
-  { href: "/search", label: "Search" },
+  { href: `${siteBase}/models`, label: "Models" },
+  { href: `${siteBase}/tools`, label: "Tools" },
+  { href: `${siteBase}/repos`, label: "Repos" },
+  { href: `${siteBase}/changes`, label: "Changes" },
+  { href: `${siteBase}/leaderboards`, label: "Leaderboards" },
+  { href: `${siteBase}/explorer`, label: "Explorer" },
+  // Concord results are internal evaluations; the public build has none to show.
+  ...(loadConcordSummary() ? [{ href: `${siteBase}/concord`, label: "Concord" }] : []),
+  { href: `${siteBase}/guides`, label: "Guides" },
+  { href: `${siteBase}/picker`, label: "Picker" },
+  { href: `${siteBase}/compare`, label: "Compare" },
+  { href: `${siteBase}/timeline`, label: "Timeline" },
 ];
 const actionLinks = [
-  { href: "/submit", label: "Submit", primary: true },
-  { href: "/about", label: "About", primary: false },
+  { href: `${siteBase}/submit`, label: "Submit", primary: true },
+  { href: `${siteBase}/about`, label: "About", primary: false },
 ];
 const noindexPreview = process.env.CF_PAGES === "1" && !process.env.SITE_URL;
 function activeFor(href: string): boolean {
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
+const onSearchPage = activeFor(`${siteBase}/search`);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-site-base={siteBase}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -86,14 +97,14 @@ function activeFor(href: string): boolean {
     {description ? <meta name="twitter:description" content={description} /> : null}
     {absImage ? <meta name="twitter:image" content={absImage} /> : null}
 
-    <link rel="alternate" type="application/rss+xml" title="ai-tracker — every event (RSS)" href="/feed.xml" />
-    <link rel="alternate" type="application/atom+xml" title="ai-tracker — every event (Atom)" href="/atom.xml" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="ai-tracker — every event (RSS)" href={`${siteBase}/feed.xml`} />
+    <link rel="alternate" type="application/atom+xml" title="ai-tracker — every event (Atom)" href={`${siteBase}/atom.xml`} />
+    <link rel="icon" href={`${siteBase}/favicon.svg`} />
   </head>
   <body>
     <header class="site-header">
       <nav class="site-nav" aria-label="Primary">
-        <a href="/" class="brand" aria-label="ai-tracker home">
+        <a href={`${siteBase}/`} class="brand" aria-label="ai-tracker home">
           <span class="brand-mark" aria-hidden="true">ai</span>
           <span class="brand-text">ai-tracker</span>
         </a>
@@ -103,6 +114,33 @@ function activeFor(href: string): boolean {
           ))}
         </div>
         <div class="nav-actions">
+          {!hideHeaderSearch ? (
+            <div class="nav-search" role="search" aria-label="Search directory">
+              <a id="global-search-go" href={`${siteBase}/search`} class="nav-search-icon" aria-label="Open search page" title="Open search page">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.75" />
+                  <path d="M10.8 10.8 14 14" />
+                </svg>
+              </a>
+              <input
+                type="search"
+                id="global-search"
+                placeholder="Search…"
+                aria-label="Search models, tools, repos, and events"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd class="nav-search-kbd" aria-hidden="true">/</kbd>
+            </div>
+          ) : (
+            <a href={`${siteBase}/search`} class:list={["nav-search-pill", onSearchPage ? "active" : null]} aria-current={onSearchPage ? "page" : undefined}>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.75" />
+                <path d="M10.8 10.8 14 14" />
+              </svg>
+              <span>Search</span>
+            </a>
+          )}
           {actionLinks.map((link) => (
             <a href={link.href} class:list={[activeFor(link.href) ? "active" : null, link.primary ? "primary-action" : null]} aria-current={activeFor(link.href) ? "page" : undefined}>{link.label}</a>
           ))}
@@ -116,19 +154,19 @@ function activeFor(href: string): boolean {
           <strong>{latest.type.replaceAll("_", " ")}</strong>
           <span>{latestName}: {dedupedEventSummary(latest.summary, latestName)}</span>
         </a>
-        <span class="latest-age">{latestAge}</span>
+        <time class="latest-age" datetime={latest.date} title={latest.date}>{latestAge}</time>
       </aside>
     ) : null}
     <div class="beta-bar">
       <strong>Public beta.</strong>
       <span>Coverage is source-backed and intentionally scoped. Rankings are metadata views, not universal quality claims.</span>
-      <a href="/about#beta">Read the data policy</a>
+      <a href={`${siteBase}/about#beta`}>Read the data policy</a>
     </div>
     <main>
       <slot />
     </main>
     <footer>
-      <p>Public data. <a href="/providers">Providers</a> · <a href="/categories">Categories</a> · <a href="/picker">Picker</a> · <a href="/compare">Compare</a> · <a href="/timeline">Timeline</a> · <a href="/llms.txt" data-agent-endpoint="llms.txt">/llms.txt</a> · <a href="/dump/all.json" data-agent-endpoint="dump">/dump/all.json</a> · <a href="/feed.xml" data-agent-endpoint="rss">RSS</a> · <a href="/atom.xml" data-agent-endpoint="atom">Atom</a></p>
+      <p>Public data. <a href={`${siteBase}/search`}>Search</a> · <a href={`${siteBase}/providers`}>Providers</a> · <a href={`${siteBase}/categories`}>Categories</a> · <a href={`${siteBase}/picker`}>Picker</a> · <a href={`${siteBase}/compare`}>Compare</a> · <a href={`${siteBase}/timeline`}>Timeline</a> · <a href={`${siteBase}/llms.txt`} data-agent-endpoint="llms.txt">/llms.txt</a> · <a href={`${siteBase}/dump/all.json`} data-agent-endpoint="dump">/dump/all.json</a> · <a href={`${siteBase}/feed.xml`} data-agent-endpoint="rss">RSS</a> · <a href={`${siteBase}/atom.xml`} data-agent-endpoint="atom">Atom</a></p>
       <p class="build-time">Built {buildTime} UTC.</p>
     </footer>
     <style is:global>
@@ -149,37 +187,48 @@ function activeFor(href: string): boolean {
         --accent-soft: #dff3ee;
         --blue: #2859d8;
         --shadow: 0 16px 40px rgba(24, 32, 47, 0.08);
+        --container: 1280px;
       }
       * { box-sizing: border-box; }
       body { margin: 0; min-width: 320px; }
-      main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-      .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
-      .site-nav { min-height: 64px; display: flex; align-items: center; gap: 1.25rem; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+      main { max-width: var(--container); margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+      .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+      .site-nav { min-height: 62px; display: flex; align-items: center; gap: 0.9rem; max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
       .site-header a { text-decoration: none; color: inherit; }
-      .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 750; letter-spacing: 0; white-space: nowrap; }
-      .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: var(--accent); color: #fff; font-size: 0.8rem; line-height: 1; }
-      .brand-text { font-size: 1rem; }
-      .nav-links, .nav-actions { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
-      .nav-links { flex: 1; }
-      .nav-links a, .nav-actions a { color: var(--muted); font-size: 0.92rem; padding: 0.42rem 0.62rem; border-radius: 6px; }
-      .nav-links a:hover, .nav-actions a:hover { color: var(--text); background: var(--surface-soft); }
-      .nav-links a.active, .nav-actions a.active { color: var(--text); background: var(--surface-soft); font-weight: 700; }
-      .nav-actions a.primary-action { color: var(--accent-strong); background: var(--accent-soft); font-weight: 650; }
-      .nav-actions a.primary-action.active { background: #ccebe4; }
-      .latest-bar { max-width: 1180px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; gap: 0.75rem; align-items: center; font-size: 0.9rem; color: var(--muted); border-bottom: 1px solid var(--line); }
-      .latest-label { color: var(--accent-strong); background: var(--accent-soft); border: 1px solid #bfe5dd; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; white-space: nowrap; }
+      .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 750; letter-spacing: 0; white-space: nowrap; flex-shrink: 0; }
+      .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: #fff; font-size: 0.78rem; line-height: 1; }
+      .brand-text { font-size: 0.98rem; }
+      .nav-links { display: flex; align-items: center; gap: 0.1rem; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+      .nav-links a, .nav-actions > a { color: var(--muted); font-size: 0.88rem; padding: 0.38rem 0.5rem; border-radius: 6px; white-space: nowrap; }
+      .nav-links a:hover, .nav-actions > a:hover { color: var(--text); background: var(--surface-soft); }
+      .nav-links a.active, .nav-actions > a.active { color: var(--text); background: var(--surface-soft); font-weight: 700; }
+      .nav-actions > a.primary-action { color: var(--accent-strong); background: var(--accent-soft); font-weight: 650; padding: 0.38rem 0.68rem; }
+      .nav-actions > a.primary-action.active { background: #ccebe4; }
+      .nav-search { position: relative; display: inline-flex; align-items: center; width: 176px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); transition: width 0.16s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+      .nav-search:focus-within { width: 224px; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 107, 95, 0.12); }
+      .nav-search-icon { display: inline-flex; align-items: center; justify-content: center; padding: 0 0.35rem 0 0.55rem; color: var(--muted); flex-shrink: 0; }
+      .nav-search-icon:hover { color: var(--text); }
+      .nav-search input { width: 100%; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; padding: 0 0.25rem; outline: none; }
+      .nav-search input::placeholder { color: #7a8599; }
+      .nav-search-kbd { margin-right: 0.42rem; padding: 0.08rem 0.34rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.2; flex-shrink: 0; pointer-events: none; }
+      .nav-search:focus-within .nav-search-kbd { opacity: 0; }
+      .nav-search-pill { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text); background: var(--surface-soft); font-weight: 700; }
+      .latest-bar { max-width: var(--container); margin: 0 auto; padding: 0.65rem 1.5rem; display: flex; gap: 0.75rem; align-items: center; font-size: 0.89rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+      .latest-label { color: var(--accent-strong); background: var(--accent-soft); border: 1px solid #bfe5dd; padding: 0.18rem 0.52rem; border-radius: 999px; font-weight: 700; font-size: 0.71rem; text-transform: uppercase; white-space: nowrap; }
       .latest-link { text-decoration: none; color: var(--text); display: flex; gap: 0.45rem; align-items: baseline; flex: 1; min-width: 0; overflow: hidden; }
       .latest-link span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .latest-link:hover { color: var(--accent-strong); }
       .latest-link strong { color: var(--accent-strong); white-space: nowrap; }
       .latest-age { color: #525d72; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .beta-bar { max-width: 1180px; margin: 0 auto; padding: 0.62rem 1.5rem; display: flex; gap: 0.65rem; align-items: center; color: #4f5a6d; font-size: 0.88rem; border-bottom: 1px solid var(--line); }
+      .beta-bar { max-width: var(--container); margin: 0 auto; padding: 0.58rem 1.5rem; display: flex; gap: 0.65rem; align-items: center; color: #4f5a6d; font-size: 0.87rem; border-bottom: 1px solid var(--line); }
       .beta-bar strong { color: var(--text); white-space: nowrap; }
       .beta-bar span { flex: 1; min-width: 0; }
       .beta-bar a { color: var(--accent-strong); font-weight: 700; white-space: nowrap; }
-      footer { max-width: 1180px; margin: 1rem auto 0; padding: 1.25rem 1.5rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+      footer { max-width: var(--container); margin: 1.5rem auto 0; padding: 1.25rem 1.5rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
       footer p { margin: 0.3rem 0; }
-      footer .build-time { color: #8791a2; font-size: 0.82rem; }
+      footer .build-time { color: #8791a2; font-size: 0.81rem; }
       a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
       h1, h2, h3 { line-height: 1.12; letter-spacing: 0; color: var(--text); }
       h1 { font-size: clamp(2.15rem, 4.6vw, 3.8rem); margin: 0; }
@@ -196,24 +245,32 @@ function activeFor(href: string): boolean {
       .button:hover { border-color: #b8c2d1; background: #f8fafc; }
       .button.primary:hover { background: #2b3445; color: #fff; }
       table { max-width: 100%; }
+      @media (max-width: 980px) {
+        .site-nav { flex-wrap: wrap; row-gap: 0.45rem; padding: 0.65rem 1rem; }
+        .nav-links { order: 3; flex-basis: 100%; padding-bottom: 0.15rem; }
+        .nav-actions { margin-left: auto; }
+        .nav-search { width: 160px; }
+        .nav-search:focus-within { width: 196px; }
+      }
       @media (max-width: 760px) {
         main { padding: 1.25rem 1rem 2rem; }
-        .site-nav { min-height: auto; align-items: flex-start; flex-direction: column; gap: 0.7rem; padding: 0.85rem 1rem; }
-        .nav-links, .nav-actions { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.15rem; }
-        .nav-links a, .nav-actions a { white-space: nowrap; }
-        .latest-bar { padding: 0.7rem 1rem; align-items: flex-start; }
+        .nav-search { width: 138px; }
+        .nav-search:focus-within { width: 168px; }
+        .nav-search-kbd { display: none; }
+        .latest-bar { padding: 0.65rem 1rem; align-items: flex-start; }
         .latest-link { display: block; }
         .latest-link span { display: block; white-space: normal; }
         .latest-age { display: none; }
-        .beta-bar { padding: 0.62rem 1rem; align-items: flex-start; flex-direction: column; gap: 0.2rem; }
+        .beta-bar { padding: 0.58rem 1rem; align-items: flex-start; flex-direction: column; gap: 0.2rem; }
         .beta-bar a { white-space: normal; }
       }
     </style>
     <script>
-      // Privacy-first, agent-aware analytics. No-op unless PUBLIC_ANALYTICS_ENDPOINT
-      // is set; honors DNT + an opt-out flag. See src/lib/analytics.ts.
+      // Privacy-first, agent-aware analytics + global header search shortcuts.
       import { initAnalytics } from "../lib/analytics-client.ts";
+      import { initHeaderSearch } from "../lib/header-search.ts";
       initAnalytics();
+      initHeaderSearch();
     </script>
   </body>
 </html>

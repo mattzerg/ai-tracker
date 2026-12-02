@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__stemdeckapp_stemdeck",
+  "owner": "stemdeckapp",
+  "name": "stemdeck",
+  "full_name": "stemdeckapp/stemdeck",
+  "description": "Stemdeck is an modern stem extraction platform for musicians,producers and hobbyists, designed to isolate vocals, drums, bass, piano and guitar  for practice, transcription, remixing, and creative audio workflows through a modern and interactive interface",
+  "category": "workflow-automation",
+  "language": "JavaScript",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 4702,
+  "forks": 407,
+  "open_issues": 17,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/stemdeckapp/stemdeck",
+  "package_urls": [],
+  "created_at": "2026-05-03",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/stemdeckapp/stemdeck"
+  ]
+}

@@ -14,6 +14,9 @@
 export const EVENTS = [
   "page_view",
   "search_query",
+  "search_result_click",
+  "search_filter_change",
+  "search_zero_recovery",
   "picker_recommend",
   "compare_view",
   "entity_view",

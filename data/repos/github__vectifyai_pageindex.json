@@ -8,9 +8,9 @@
   "category": "agent-framework",
   "language": "Python",
   "license": "MIT License",
-  "stars": 32484,
-  "forks": 2803,
-  "open_issues": 175,
+  "stars": 35785,
+  "forks": 3152,
+  "open_issues": 108,
   "topics": [
     "agentic-ai",
     "agents",
@@ -29,7 +29,7 @@
   "repo_url": "https://github.com/VectifyAI/PageIndex",
   "package_urls": [],
   "created_at": "2025-04-01",
-  "pushed_at": "2026-06-02",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "agentic-ai",

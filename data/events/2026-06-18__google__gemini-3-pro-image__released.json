@@ -1,0 +1,8 @@
+{
+  "date": "2026-06-18",
+  "entity": "google__gemini-3-pro-image",
+  "type": "released",
+  "summary": "Nano Banana Pro (Gemini 3 Pro Image) released by google. 131,072-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-3-pro-image",
+  "submitted_by": "ingest-bot"
+}

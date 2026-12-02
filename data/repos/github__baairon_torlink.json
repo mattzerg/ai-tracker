@@ -1,0 +1,41 @@
+{
+  "kind": "repo",
+  "id": "github__baairon_torlink",
+  "owner": "baairon",
+  "name": "torlink",
+  "full_name": "baairon/torlink",
+  "description": "\ud83d\udc7e A sleek, zero-setup torrent finder and downloader that lives right in your terminal.",
+  "category": "other",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 6705,
+  "forks": 442,
+  "open_issues": 12,
+  "topics": [
+    "crossplatform",
+    "downloader",
+    "magnet-links",
+    "p2p",
+    "torrent",
+    "torrent-client",
+    "zero-configuration"
+  ],
+  "homepage": "https://torlink.bairon.dev",
+  "repo_url": "https://github.com/baairon/torlink",
+  "package_urls": [],
+  "created_at": "2026-06-25",
+  "pushed_at": "2026-11-16",
+  "archived": false,
+  "tags": [
+    "crossplatform",
+    "downloader",
+    "magnet-links",
+    "p2p",
+    "torrent",
+    "torrent-client",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/baairon/torlink"
+  ]
+}

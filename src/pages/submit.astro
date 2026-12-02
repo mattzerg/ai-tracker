@@ -151,7 +151,7 @@ const repoCategories = Array.from(new Set([...loadRepos().map((r) => r.category)
 
     <div class="row">
       <label for="contact">Your contact (optional, for follow-up only)</label>
-      <input type="email" id="contact" name="contact" placeholder="you@example.com" />
+      <input type="email" id="contact" name="contact" autocomplete="email" />
     </div>
 
     {turnstileSiteKey ? (

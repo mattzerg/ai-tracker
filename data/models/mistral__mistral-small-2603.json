@@ -1,0 +1,31 @@
+{
+  "kind": "model",
+  "id": "mistral__mistral-small-2603",
+  "name": "Mistral Small 4",
+  "provider": "mistral",
+  "released": "2026-03-16",
+  "context_window": 262144,
+  "output_window": 209715,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "apache-2.0",
+  "pricing": {
+    "input_per_mtok": 0.15,
+    "output_per_mtok": 0.6,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://docs.mistral.ai/getting-started/models/models_overview/",
+    "card": "https://openrouter.ai/models/mistralai/mistral-small-2603"
+  },
+  "tags": [
+    "fast",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/mistralai/mistral-small-2603"
+  ],
+  "status": "ga"
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "model",
+  "id": "google__gemini-3.5-flash-lite",
+  "name": "Gemini 3.5 Flash Lite",
+  "provider": "google",
+  "released": "2026-07-21",
+  "context_window": 1048576,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "audio",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.3,
+    "output_per_mtok": 2.5,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-3.5-flash-lite"
+  },
+  "tags": [
+    "fast",
+    "long-context",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-3.5-flash-lite",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/gemini-3.5-flash-lite"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "arena_elo": 1418,
+    "humaneval": 0.836,
+    "math": 0.789,
+    "mmlu": 0.812,
+    "quality_index": 0.79,
+    "swe_bench_pro": 0.542
+  }
+}

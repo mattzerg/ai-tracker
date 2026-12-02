@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 ---
 <Base
@@ -10,7 +11,7 @@ import Base from "../../layouts/Base.astro";
 
   <ul class="guide-list">
     <li class="guide-card">
-      <a href="/guides/quickstart" class="card-link">
+      <a href={`${siteBase}/guides/quickstart`} class="card-link">
         <h2>Quickstart per provider</h2>
         <p>60-second per-provider quickstarts: get a key, make your first request in curl, Python, Node. Covers Anthropic, OpenAI, Google, Mistral, Meta (via OpenRouter).</p>
       </a>
@@ -18,7 +19,7 @@ import Base from "../../layouts/Base.astro";
   </ul>
 
   <p class="muted small">
-    More guides planned: deploy recipes (LangGraph + Claude on Vercel, Anything-LLM on Fly), model-selection decision trees (companion to <a href="/picker">/picker</a>), provider-migration walkthroughs.
+    More guides planned: deploy recipes (LangGraph + Claude on Vercel, Anything-LLM on Fly), model-selection decision trees (companion to <a href={`${siteBase}/picker`}>/picker</a>), provider-migration walkthroughs.
   </p>
 
   <style>

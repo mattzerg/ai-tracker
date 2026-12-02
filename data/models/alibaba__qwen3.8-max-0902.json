@@ -1,0 +1,32 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.8-max-0902",
+  "name": "Qwen3.8 Max (0902)",
+  "provider": "alibaba",
+  "released": "2026-09-03",
+  "context_window": 1000000,
+  "output_window": 131072,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 6.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.8-max-0902"
+  },
+  "tags": [
+    "frontier",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.8-max-0902"
+  ],
+  "status": "ga"
+}

@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import ProviderMark from "../components/ProviderMark.astro";
 import { loadConcordSummary, loadModels } from "../lib/data.ts";
@@ -33,7 +34,7 @@ const rows = (summary?.models ?? [])
         plays WHEN OTHER MODELS ARE OPPOSING IT.
       </p>
       <p class="muted small">
-        {summary.matches_total} matches · {summary.models.length} models · rule version {summary.rule_version} · machine-readable: <a href="/concord.json">/concord.json</a>
+        {summary.matches_total} matches · {summary.models.length} models · rule version {summary.rule_version} · machine-readable: <a href={`${siteBase}/concord.json`}>/concord.json</a>
       </p>
 
       <div class="legend">
@@ -58,7 +59,7 @@ const rows = (summary?.models ?? [])
           {rows.map((r) => {
             const provider = providerOf(r.tracker_model_id);
             const trustedN = r.matches_played >= 5;
-            const linkHref = r.tracker_model_id ? `/models/${r.tracker_model_id}` : null;
+            const linkHref = r.tracker_model_id ? `${siteBase}/models/${r.tracker_model_id}` : null;
             return (
               <tr class:list={[!trustedN && "low-n"]}>
                 <td>
@@ -100,7 +101,7 @@ const rows = (summary?.models ?? [])
       </ul>
     </>
   ) : (
-    <p><em>No Concord summary file present (data/concord-summary.json). Run <code>pnpm tsx scripts/aggregate-concord-scores.ts</code> to generate.</em></p>
+    <p><em>No public Concord results are available.</em></p>
   )}
 
   <style>

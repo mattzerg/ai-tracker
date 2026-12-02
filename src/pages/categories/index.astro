@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadTools } from "../../lib/data.ts";
 
@@ -48,7 +49,7 @@ rows.sort((a, b) => b.toolCount - a.toolCount);
     <tbody>
       {rows.map((r) => (
         <tr>
-          <td><a href={`/categories/${r.name}`}>{r.name}</a></td>
+          <td><a href={`${siteBase}/categories/${r.name}`}>{r.name}</a></td>
           <td class="num">{r.toolCount}</td>
           <td class="num">{r.ossCount}</td>
           <td class="num">{r.freeTierCount}</td>

@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadModels, loadTools } from "../../lib/data.ts";
 
@@ -35,7 +36,7 @@ const freeCount = tools.filter((t) => t.free_tier).length;
 const vendors = new Set(tools.map((t) => t.vendor));
 ---
 <Base title={`${category} — ai-tracker`} description={`All ${category} AI tools tracked, with OSS share, free-tier availability, and underlying model adoption.`}>
-  <p><a href="/categories">← Categories</a></p>
+  <p><a href={`${siteBase}/categories`}>← Categories</a></p>
   <h1>{category}</h1>
   <p>
     {tools.length} tool{tools.length === 1 ? "" : "s"} · {vendors.size} vendor{vendors.size === 1 ? "" : "s"}
@@ -46,7 +47,7 @@ const vendors = new Set(tools.map((t) => t.vendor));
   <ul>
     {tools.map((t) => (
       <li>
-        <a href={`/tools/${t.id}`}>{t.name}</a> · {t.vendor}
+        <a href={`${siteBase}/tools/${t.id}`}>{t.name}</a> · {t.vendor}
         {t.oss ? " · OSS" : ""}{t.free_tier ? " · free tier" : ""}
       </li>
     ))}
@@ -58,7 +59,7 @@ const vendors = new Set(tools.map((t) => t.vendor));
       <ol>
         {topModels.map((x) => (
           <li>
-            <a href={`/models/${x.model!.id}`}>{x.model!.name}</a>
+            <a href={`${siteBase}/models/${x.model!.id}`}>{x.model!.name}</a>
             <span class="muted"> · {x.model!.provider} · {x.count} tool{x.count === 1 ? "" : "s"}</span>
           </li>
         ))}

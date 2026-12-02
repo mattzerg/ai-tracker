@@ -1,12 +1,7 @@
 import type { APIRoute } from "astro";
 import { entityById, loadSignalsIndex } from "../lib/data.ts";
 
-// Public reference-signal index. Machine-readable surface for the signals layer
-// (data/signals/index.json): per-entity signal score, per-type mention counts,
-// and the public-safe mentions themselves. Privacy contract is enforced by the
-// local miner (scripts/signals/) — this endpoint publishes the file verbatim,
-// enriched with the tracked entity's display name/kind where the id resolves.
-//
+// Publish the projected signals for pinned catalog entities, with their public names and kinds.
 // Shape:
 //   { schema_version, generated_at,
 //     entities: { <id>: { signal_score, counts, mentions, updated_at,

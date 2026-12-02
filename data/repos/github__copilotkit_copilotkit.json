@@ -8,9 +8,9 @@
   "category": "agent-framework",
   "language": "TypeScript",
   "license": "MIT License",
-  "stars": 31913,
-  "forks": 4120,
-  "open_issues": 526,
+  "stars": 37443,
+  "forks": 4645,
+  "open_issues": 281,
   "topics": [
     "agent",
     "agent-native",
@@ -37,7 +37,7 @@
   "repo_url": "https://github.com/CopilotKit/CopilotKit",
   "package_urls": [],
   "created_at": "2023-06-19",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "ai-agent",

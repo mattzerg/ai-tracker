@@ -8,9 +8,9 @@
   "category": "vector-db",
   "language": "Rust",
   "license": "Apache License 2.0",
-  "stars": 31764,
-  "forks": 2315,
-  "open_issues": 566,
+  "stars": 34724,
+  "forks": 2688,
+  "open_issues": 741,
   "topics": [
     "ai-search",
     "ai-search-engine",
@@ -37,7 +37,7 @@
   "repo_url": "https://github.com/qdrant/qdrant",
   "package_urls": [],
   "created_at": "2020-05-30",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-21",
   "archived": false,
   "tags": [
     "vector-database",

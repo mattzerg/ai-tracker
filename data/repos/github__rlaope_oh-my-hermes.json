@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__rlaope_oh-my-hermes",
+  "owner": "rlaope",
+  "name": "oh-my-hermes",
+  "full_name": "rlaope/oh-my-hermes",
+  "description": "⚚ The ultrawork agent with AI coworkers wired into you",
+  "category": "agent-framework",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 5708,
+  "forks": 466,
+  "open_issues": 12,
+  "topics": [
+    "agent",
+    "ai",
+    "ai-agent",
+    "ai-tools",
+    "claude-code",
+    "codex",
+    "hermes-agent",
+    "hermes-skill",
+    "skills"
+  ],
+  "homepage": "https://omher.app/",
+  "repo_url": "https://github.com/rlaope/oh-my-hermes",
+  "package_urls": [],
+  "created_at": "2026-06-03",
+  "pushed_at": "2026-11-16",
+  "archived": false,
+  "tags": [
+    "agent",
+    "ai",
+    "ai-agent",
+    "ai-tools",
+    "claude-code",
+    "codex",
+    "hermes-agent",
+    "hermes-skill",
+    "skills"
+  ],
+  "sources": [
+    "https://github.com/rlaope/oh-my-hermes"
+  ]
+}

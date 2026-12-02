@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__cassini-research_juno",
+  "owner": "Cassini-Research",
+  "name": "Juno",
+  "full_name": "Cassini-Research/Juno",
+  "description": "Juno is a private Mac voice layer for writing, rewriting, and taking actions.",
+  "category": "ui",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 69,
+  "forks": 8,
+  "open_issues": 72,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/Cassini-Research/Juno",
+  "package_urls": [],
+  "created_at": "2026-05-27",
+  "pushed_at": "2026-10-13",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/Cassini-Research/Juno"
+  ]
+}

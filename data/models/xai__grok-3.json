@@ -24,10 +24,10 @@
   ],
   "status": "retired",
   "benchmarks": {
-    "mmlu": 0.892,
+    "arena_elo": 1330,
     "humaneval": 0.889,
     "math": 0.847,
-    "arena_elo": 1330,
+    "mmlu": 0.892,
     "quality_index": 0.87
   }
 }

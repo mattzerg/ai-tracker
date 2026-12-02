@@ -27,11 +27,7 @@
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://qwenlm.github.io/",
-    "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://help.aliyun.com/zh/dashscope/developer-reference/api-details"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "quality_index": 0.82
-  }
+  "status": "ga"
 }

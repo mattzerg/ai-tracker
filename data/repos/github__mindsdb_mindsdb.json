@@ -6,10 +6,11 @@
   "full_name": "mindsdb/mindsdb",
   "description": "AI Data Vault - A query engine for AI Agents to securely query data from any datasource",
   "category": "other",
-  "language": "Python",
-  "license": "Other",
-  "stars": 39231,
-  "forks": 6211,
+  "language": "Makefile",
+  "license": "MIT License",
+  "stars": 39760,
+  "forks": 6243,
+  "open_issues": 6,
   "topics": [
     "rag",
     "agents",
@@ -24,13 +25,24 @@
     "mcp",
     "mssql",
     "mysql",
-    "postgresql"
+    "postgresql",
+    "anton",
+    "claude",
+    "claude-cowork",
+    "codex",
+    "cowork",
+    "deepseek",
+    "glm",
+    "hermes",
+    "hermes-agent",
+    "kimi",
+    "mindsdb"
   ],
   "homepage": "https://mindsdb.com",
   "repo_url": "https://github.com/mindsdb/mindsdb",
   "package_urls": [],
   "created_at": "2018-08-02",
-  "pushed_at": "2026-06-02",
+  "pushed_at": "2026-09-16",
   "archived": false,
   "tags": [
     "rag",
@@ -47,11 +59,23 @@
     "mcp",
     "mssql",
     "mysql",
-    "postgresql"
+    "postgresql",
+    "anton",
+    "claude",
+    "claude-cowork",
+    "codex",
+    "cowork",
+    "deepseek",
+    "glm",
+    "hermes",
+    "hermes-agent",
+    "kimi",
+    "mindsdb",
+    "makefile"
   ],
   "sources": [
     "https://github.com/mindsdb/mindsdb",
-    "https://github.com/mindsdb/minds-platform"
-  ],
-  "open_issues": 90
+    "https://github.com/mindsdb/minds-platform",
+    "https://github.com/mindsdb/mindshub"
+  ]
 }

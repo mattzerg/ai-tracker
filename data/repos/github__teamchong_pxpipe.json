@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__teamchong_pxpipe",
+  "owner": "teamchong",
+  "name": "pxpipe",
+  "full_name": "teamchong/pxpipe",
+  "description": "cut Claude Code token usage by rendering text context as images",
+  "category": "coding-agent",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 8039,
+  "forks": 696,
+  "open_issues": 54,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/teamchong/pxpipe",
+  "package_urls": [],
+  "created_at": "2026-05-20",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/teamchong/pxpipe"
+  ]
+}

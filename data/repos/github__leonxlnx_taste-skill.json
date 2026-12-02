@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__leonxlnx_taste-skill",
+  "owner": "Leonxlnx",
+  "name": "taste-skill",
+  "full_name": "Leonxlnx/taste-skill",
+  "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+  "category": "browser-automation",
+  "language": "JavaScript",
+  "license": "MIT License",
+  "stars": 124135,
+  "forks": 8401,
+  "open_issues": 41,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "anti-slop",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-system",
+    "frontend",
+    "landing-page",
+    "ui-design",
+    "web-design"
+  ],
+  "homepage": "https://tasteskill.dev",
+  "repo_url": "https://github.com/Leonxlnx/taste-skill",
+  "package_urls": [],
+  "created_at": "2026-02-19",
+  "pushed_at": "2026-11-26",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "anti-slop",
+    "claude-code",
+    "codex",
+    "cursor",
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/Leonxlnx/taste-skill"
+  ]
+}

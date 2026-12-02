@@ -1,0 +1,37 @@
+{
+  "kind": "model",
+  "id": "google__gemini-3.7-flash",
+  "name": "Gemini 3.7 Flash",
+  "provider": "google",
+  "released": "2026-08-13",
+  "context_window": 1048576,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "audio",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.75,
+    "output_per_mtok": 3.75,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-3.7-flash"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-3.7-flash",
+    "https://llm-stats.com/models/gemini-3.7-flash"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "frontiercode_1_1_main": 0.436
+  }
+}

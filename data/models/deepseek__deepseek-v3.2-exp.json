@@ -15,10 +15,6 @@
     "output_per_mtok": 0.41,
     "as_of": "2026-05-10"
   },
-  "benchmarks": {
-    "aime_2025": 0.893,
-    "quality_index": 0.86
-  },
   "links": {
     "homepage": "https://deepseek.com",
     "docs": "https://api-docs.deepseek.com/quick_start/pricing"
@@ -31,7 +27,15 @@
     "https://openrouter.ai/api/v1/models",
     "https://api-docs.deepseek.com/quick_start/pricing",
     "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://llm-stats.com/models/deepseek-v3.2-exp"
   ],
-  "status": "ga"
+  "status": "ga",
+  "benchmarks": {
+    "aime_2025": 0.893,
+    "gpqa_diamond": 0.799,
+    "humanitys_last_exam_no_tools": 0.198,
+    "mmlu_pro": 0.85,
+    "swe_bench_verified": 0.678,
+    "terminal_bench": 0.377
+  }
 }

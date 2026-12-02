@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { loadModels } from "../lib/data.ts";
 import { htmlSafeJson } from "../lib/html.ts";
@@ -115,10 +116,10 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         <tr>
           <th>Model</th>
           <th>Fit</th>
-          <th>Context</th>
-          <th>$/M in</th>
-          <th>$/M out</th>
-          <th>Monthly est.</th>
+          <th class="num">Context</th>
+          <th class="num">$/M in</th>
+          <th class="num">$/M out</th>
+          <th class="num">Monthly est.</th>
         </tr>
       </thead>
       <tbody id="results-body"></tbody>
@@ -147,17 +148,19 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
     .results-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 1rem 0; }
     .results-head .eyebrow { margin-bottom: 0.35rem; }
     #result-count { color: var(--muted); font-weight: 700; white-space: nowrap; }
-    .table-shell { overflow: auto; }
+    .table-shell { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.results { width: 100%; border-collapse: collapse; min-width: 820px; }
-    .results th, .results td { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #edf0f5; vertical-align: top; }
-    .results th { color: #445066; background: #f8fafc; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .results td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .model-cell a { color: var(--text); font-weight: 800; text-decoration: none; }
-    .model-cell a:hover { color: var(--blue); }
-    .model-cell span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.86rem; }
-    .fit { display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 280px; }
-    .pill { display: inline-flex; align-items: center; padding: 0.14rem 0.42rem; border-radius: 999px; background: var(--surface-soft); color: #445066; font-size: 0.76rem; font-weight: 700; }
-    .pill.good { background: var(--accent-soft); color: var(--accent-strong); }
+    .results th, #results-body :global(td) { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #edf0f5; vertical-align: top; }
+    .results th { color: #445066; background: #f8fafc; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .results th.num, #results-body :global(td.num) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #results-body :global(tr:last-child td) { border-bottom: none; }
+    #results-body :global(tr:hover td) { background: #f8fafc; }
+    #results-body :global(.model-cell a) { color: var(--text); font-weight: 750; text-decoration: none; }
+    #results-body :global(.model-cell a:hover) { color: var(--accent); text-decoration: underline; }
+    #results-body :global(.model-cell span) { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.84rem; }
+    #results-body :global(.fit) { display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 280px; }
+    #results-body :global(.pill) { display: inline-flex; align-items: center; padding: 0.14rem 0.46rem; border-radius: 999px; background: var(--surface-soft); color: #445066; font-size: 0.76rem; font-weight: 700; }
+    #results-body :global(.pill.good) { background: var(--accent-soft); color: var(--accent-strong); }
     #empty { padding: 1rem; margin: 0; }
     @media (max-width: 900px) {
       .picker-layout { grid-template-columns: 1fr; }
@@ -169,7 +172,7 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
     }
   </style>
 
-  <script is:inline>
+  <script is:inline define:vars={{ siteBase }}>
     (() => {
       const models = JSON.parse(document.getElementById("models-data").textContent);
       const $ = (id) => document.getElementById(id);
@@ -302,7 +305,7 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         els.body.innerHTML = rows.map(({ model: m, cost, score }) => `
           <tr>
             <td class="model-cell">
-              <a href="/models/${m.id}">${esc(m.name)}</a>
+              <a href="${siteBase}/models/${m.id}">${esc(m.name)}</a>
               <span>${esc(m.provider)} · ${esc(m.released || "release n/a")} · pricing ${esc(m.pricing.as_of)}</span>
             </td>
             <td><div class="fit">${fitPills(m, score) || `<span class="pill">priced</span>`}</div></td>

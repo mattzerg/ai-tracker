@@ -18,7 +18,7 @@ interface GhRepo {
   url: string;
 }
 
-interface GhApiRepo {
+export interface GhApiRepo {
   archived: boolean;
   created_at: string;
   description: string | null;
@@ -153,7 +153,7 @@ function toRepo(repo: GhRepo, topic: string): Repo {
   };
 }
 
-function toRepoFromApi(repo: GhApiRepo, existing: Repo): Repo {
+export function toRepoFromApi(repo: GhApiRepo, existing: Repo): Repo {
   const [owner, name] = repo.full_name.split("/");
   const homepage = repo.homepage && repo.homepage.startsWith("http") ? repo.homepage : existing.homepage;
   const language = repo.language || existing.language || null;
@@ -184,7 +184,7 @@ function toRepoFromApi(repo: GhApiRepo, existing: Repo): Repo {
   };
 }
 
-function fetchRepo(fullName: string): GhApiRepo {
+export function fetchRepo(fullName: string): GhApiRepo {
   const raw = execFileSync("gh", ["api", `repos/${fullName}`], { encoding: "utf8" });
   return JSON.parse(raw) as GhApiRepo;
 }

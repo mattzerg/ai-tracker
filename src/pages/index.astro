@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { dedupedEventSummary, entityById, loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
 import { catalogFreshness } from "../lib/freshness.ts";
@@ -36,9 +37,9 @@ function entityPath(id: string): string {
     console.warn(`event references unknown entity: ${id}`);
     return `#${id}`;
   }
-  if (e.kind === "model") return `/models/${id}`;
-  if (e.kind === "tool") return `/tools/${id}`;
-  return `/repos/${id}`;
+  if (e.kind === "model") return `${siteBase}/models/${id}`;
+  if (e.kind === "tool") return `${siteBase}/tools/${id}`;
+  return `${siteBase}/repos/${id}`;
 }
 
 function eventTypeLabel(type: string): string {
@@ -55,30 +56,30 @@ function eventTypeLabel(type: string): string {
         without scraping HTML. Every model, tool, and repo ships with JSON and Markdown twins;
         every release, price change, and deprecation lands in one source-backed changelog.
       </p>
-      <p class="trust-strip">Public beta · maintained by Zerg AI, open to community submissions · free · no signup · open data · <a href="/about">how this is run</a></p>
+      <p class="trust-strip">Public beta · maintained by Zerg AI, open to community submissions · free · no signup · open data · <a href={`${siteBase}/about`}>how this is run</a></p>
       <div class="button-row">
-        <a href="/changes" class="button primary">See changes</a>
-        <a href="/models" class="button">Browse models</a>
-        <a href="/tools" class="button">Browse tools</a>
-        <a href="/repos" class="button">Track repos</a>
-        <a href="/llms.txt" class="button">For agents</a>
+        <a href={`${siteBase}/changes`} class="button primary">See changes</a>
+        <a href={`${siteBase}/models`} class="button">Browse models</a>
+        <a href={`${siteBase}/tools`} class="button">Browse tools</a>
+        <a href={`${siteBase}/repos`} class="button">Track repos</a>
+        <a href={`${siteBase}/llms.txt`} class="button">For agents</a>
       </div>
     </div>
     <div class="hero-panel panel" aria-label="Tracker coverage">
       <div class="stat-grid">
-        <a href="/models" class="stat">
+        <a href={`${siteBase}/models`} class="stat">
           <strong>{models.length}</strong>
           <span>models</span>
         </a>
-        <a href="/tools" class="stat">
+        <a href={`${siteBase}/tools`} class="stat">
           <strong>{tools.length}</strong>
           <span>tools</span>
         </a>
-        <a href="/repos" class="stat">
+        <a href={`${siteBase}/repos`} class="stat">
           <strong>{repos.length}</strong>
           <span>repos</span>
         </a>
-        <a href="/changes" class="stat">
+        <a href={`${siteBase}/changes`} class="stat">
           <strong>{allEvents.length}</strong>
           <span>events</span>
         </a>
@@ -86,11 +87,11 @@ function eventTypeLabel(type: string): string {
       <div class="surface-links">
         <span>{providerCount} model providers, {categoryCount} tool categories, {repoCategoryCount} repo categories</span>
         <span>{freshness.label} from {freshness.source}</span>
-        <a href="/providers">providers</a>
-        <a href="/categories">categories</a>
-        <a href="/api/search.json">search.json</a>
-        <a href="/dump/all.json">all.json</a>
-        <a href="/sitemap-agents.xml">sitemap</a>
+        <a href={`${siteBase}/providers`}>providers</a>
+        <a href={`${siteBase}/categories`}>categories</a>
+        <a href={`${siteBase}/api/search.json`}>search.json</a>
+        <a href={`${siteBase}/dump/all.json`}>all.json</a>
+        <a href={`${siteBase}/sitemap-agents.xml`}>sitemap</a>
       </div>
     </div>
   </section>
@@ -101,7 +102,7 @@ function eventTypeLabel(type: string): string {
       <h2>Useful cuts through the catalog</h2>
       <p class="section-note">These are sortable metadata views from tracked pricing, context windows, and tool links. They are not benchmark rankings.</p>
     </div>
-    <a href="/compare">Compare models</a>
+    <a href={`${siteBase}/compare`}>Compare models</a>
   </section>
 
   <section class="highlights" aria-label="Model highlights">
@@ -110,8 +111,8 @@ function eventTypeLabel(type: string): string {
       <ol>
         {cheapestInput.map((m) => (
           <li>
-            <a href={`/models/${m.id}`}>{m.name}</a>
-            <span>${m.pricing!.input_per_mtok}/M</span>
+            <a href={`${siteBase}/models/${m.id}`}>{m.name}</a>
+            <span>${m.pricing!.input_per_mtok} / 1M input tokens</span>
           </li>
         ))}
       </ol>
@@ -121,7 +122,7 @@ function eventTypeLabel(type: string): string {
       <ol>
         {longestContext.map((m) => (
           <li>
-            <a href={`/models/${m.id}`}>{m.name}</a>
+            <a href={`${siteBase}/models/${m.id}`}>{m.name}</a>
             <span>{m.context_window!.toLocaleString()} tok</span>
           </li>
         ))}
@@ -132,7 +133,7 @@ function eventTypeLabel(type: string): string {
       <ol>
         {mostUsed.map((x) => (
           <li>
-            <a href={`/models/${x.model.id}`}>{x.model.name}</a>
+            <a href={`${siteBase}/models/${x.model.id}`}>{x.model.name}</a>
             <span>{x.count} tools</span>
           </li>
         ))}
@@ -146,7 +147,7 @@ function eventTypeLabel(type: string): string {
         <p class="eyebrow">Changelog</p>
         <h2>Latest tracked events</h2>
       </div>
-      <a href="/changes">Changes by week</a>
+      <a href={`${siteBase}/changes`}>Changes by week</a>
     </div>
   {events.length === 0 ? (
     <p><em>No events yet - repo just bootstrapped.</em></p>

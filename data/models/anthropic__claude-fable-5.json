@@ -1,0 +1,56 @@
+{
+  "kind": "model",
+  "id": "anthropic__claude-fable-5",
+  "name": "Claude Fable 5",
+  "provider": "anthropic",
+  "released": "2026-06-09",
+  "context_window": 1000000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 10,
+    "output_per_mtok": 50,
+    "as_of": "2026-06-10"
+  },
+  "links": {
+    "homepage": "https://www.anthropic.com/claude",
+    "docs": "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5",
+    "card": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+  },
+  "tags": [
+    "frontier",
+    "long-context",
+    "reasoning",
+    "agentic-coding"
+  ],
+  "sources": [
+    "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5",
+    "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
+    "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "https://openrouter.ai/api/v1/models",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/claude-fable-5"
+  ],
+  "status": "ga",
+  "token_multiplier": 1.3,
+  "refusal_risk": [
+    "cyber",
+    "bio"
+  ],
+  "benchmarks": {
+    "arena_elo": 1525,
+    "frontiercode_1_1_main": 0.535,
+    "humaneval": 0.98,
+    "humanitys_last_exam_no_tools": 0.645,
+    "math": 0.95,
+    "mmlu": 0.92,
+    "quality_index": 0.99,
+    "swe_bench_pro": 0.8,
+    "swe_bench_verified": 0.95,
+    "terminal_bench_4_0": 0.445
+  }
+}

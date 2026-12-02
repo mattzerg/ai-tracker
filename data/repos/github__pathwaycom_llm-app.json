@@ -8,9 +8,9 @@
   "category": "rag",
   "language": "Jupyter Notebook",
   "license": "MIT License",
-  "stars": 59466,
-  "forks": 1429,
-  "open_issues": 10,
+  "stars": 58913,
+  "forks": 1499,
+  "open_issues": 8,
   "topics": [
     "chatbot",
     "hugging-face",
@@ -32,7 +32,7 @@
   "repo_url": "https://github.com/pathwaycom/llm-app",
   "package_urls": [],
   "created_at": "2023-07-19",
-  "pushed_at": "2026-01-07",
+  "pushed_at": "2026-07-05",
   "archived": false,
   "tags": [
     "rag",

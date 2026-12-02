@@ -8,9 +8,9 @@
   "category": "rag",
   "language": "JavaScript",
   "license": "MIT License",
-  "stars": 60965,
-  "forks": 6621,
-  "open_issues": 318,
+  "stars": 66286,
+  "forks": 7378,
+  "open_issues": 331,
   "topics": [
     "ai-agents",
     "custom-ai-agents",
@@ -37,13 +37,18 @@
     "image-classification",
     "local-ai",
     "local-first",
-    "open-claw"
+    "open-claw",
+    "agent-computer",
+    "agent-orchestration",
+    "agentic-workflow",
+    "computer-use",
+    "self-hosted-ai"
   ],
   "homepage": "https://anythingllm.com",
   "repo_url": "https://github.com/Mintplex-Labs/anything-llm",
   "package_urls": [],
   "created_at": "2023-06-04",
-  "pushed_at": "2026-06-03",
+  "pushed_at": "2026-09-19",
   "archived": false,
   "tags": [
     "rag",
@@ -72,7 +77,12 @@
     "image-classification",
     "local-ai",
     "local-first",
-    "open-claw"
+    "open-claw",
+    "agent-computer",
+    "agent-orchestration",
+    "agentic-workflow",
+    "computer-use",
+    "self-hosted-ai"
   ],
   "sources": [
     "https://github.com/Mintplex-Labs/anything-llm"

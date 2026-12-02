@@ -1,0 +1,44 @@
+{
+  "kind": "repo",
+  "id": "github__juliusbrussee_caveman",
+  "owner": "JuliusBrussee",
+  "name": "caveman",
+  "full_name": "JuliusBrussee/caveman",
+  "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+  "category": "coding-agent",
+  "language": "Go",
+  "license": "Apache License 2.0",
+  "stars": 124223,
+  "forks": 7281,
+  "open_issues": 135,
+  "topics": [
+    "ai",
+    "anthropic",
+    "caveman",
+    "claude",
+    "claude-code",
+    "llm",
+    "meme",
+    "prompt-engineering",
+    "skill",
+    "tokens"
+  ],
+  "homepage": "https://docs.caveman.so/caveman",
+  "repo_url": "https://github.com/JuliusBrussee/caveman",
+  "package_urls": [],
+  "created_at": "2026-04-04",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "anthropic",
+    "caveman",
+    "claude",
+    "claude-code",
+    "llm",
+    "go"
+  ],
+  "sources": [
+    "https://github.com/JuliusBrussee/caveman"
+  ]
+}

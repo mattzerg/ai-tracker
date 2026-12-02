@@ -50,7 +50,15 @@ export const toolSchema = z.object({
   oss: z.boolean(),
   oss_repo: url.optional(),
   pricing_tiers: z.array(toolPricingTierSchema).default([]),
-  free_tier: z.boolean(),
+  free_tier: z.boolean().nullable(),
+  pricing_notes: z.string().optional(),
+  license: z
+    .object({
+      name: z.string().min(1),
+      notes: z.string().optional(),
+      source: url.optional(),
+    })
+    .optional(),
   modalities: z
     .array(z.enum(["text", "vision", "audio", "video", "image", "code"]))
     .default(["text"]),
@@ -62,7 +70,8 @@ export const toolSchema = z.object({
   }),
   tags: z.array(z.string()).default([]),
   sources: z.array(url).min(1),
-  status: z.enum(["beta", "ga", "deprecated", "shut-down"]).default("ga"),
+  status: z.enum(["beta", "ga", "deprecated", "shut-down"]).nullable().default("ga"),
+  status_notes: z.string().optional(),
   signals: signalsSchema.optional(),
 });
 

@@ -1,0 +1,8 @@
+{
+  "date": "2026-02-16",
+  "entity": "alibaba__qwen3.5-plus-20260215",
+  "type": "released",
+  "summary": "Qwen3.5 Plus (2026-02-15) released by alibaba. 1,000,000-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3.5-plus-02-15",
+  "submitted_by": "ingest-bot"
+}

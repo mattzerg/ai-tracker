@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { loadModels } from "../lib/data.ts";
 import type { Model } from "../../schemas/index.ts";
@@ -127,7 +128,7 @@ const providers = Array.from(new Set(plotted.map((p) => p.model.provider))).sort
 
       <!-- dots -->
       {plotted.map((p) => (
-        <a href={`/models/${p.model.id}`}>
+        <a href={`${siteBase}/models/${p.model.id}`}>
           <circle
             cx={xScale(p.x)}
             cy={yScale(p.y)}
@@ -153,30 +154,38 @@ const providers = Array.from(new Set(plotted.map((p) => p.model.provider))).sort
     </div>
   </div>
 
-  <h2>How to read the plot</h2>
-  <ul>
-    <li><strong>Lower-left dots are cheapest with smallest context</strong> — fine for narrow tasks where neither price nor context window matters.</li>
-    <li><strong>Lower-right dots are the cheap long-context tier</strong> — most-shipped recently (Gemini Flash-Lite, GPT-5.5 nano).</li>
-    <li><strong>Upper-right is the frontier tier</strong> — premium pricing AND huge context (Claude Opus 4.7, GPT-5.5 Pro). Pick here when you need both reasoning depth and document scale.</li>
-    <li><strong>Upper-left is the historical "good but small" zone</strong> — small context window at modest price, mostly older models.</li>
-  </ul>
+  <section class="read-guide">
+    <h2>How to read the plot</h2>
+    <ul>
+      <li><strong>Lower-left — budget, smaller context:</strong> low input price and compact context window; suited for narrow, short-prompt tasks.</li>
+      <li><strong>Upper-left — cheap long-context frontier:</strong> low input price paired with 1M–10M context windows (e.g., Gemini Flash-Lite, Llama 4 Scout).</li>
+      <li><strong>Upper-right — premium frontier tier:</strong> higher input pricing paired with large context windows (e.g., Claude Opus, GPT-5 Pro) when you need both reasoning depth and document scale.</li>
+      <li><strong>Lower-right — high-cost, smaller context:</strong> specialized or earlier-generation models priced high relative to their context window.</li>
+    </ul>
+  </section>
 
   <p class="muted small">
     Limitations: log–log scale compresses big differences. Output pricing not shown. No quality
-    or capability axis. For richer comparison: <a href="/picker">/picker</a> (axis-based
-    decision tool) · <a href="/compare">/compare</a> (side-by-side) ·
-    <a href="/leaderboards">/leaderboards</a> (top-N by single axes).
+    or capability axis. For richer comparison: <a href={`${siteBase}/picker`}>/picker</a> (axis-based
+    decision tool) · <a href={`${siteBase}/compare`}>/compare</a> (side-by-side) ·
+    <a href={`${siteBase}/leaderboards`}>/leaderboards</a> (top-N by single axes).
   </p>
 
   <style>
     .muted { color: var(--muted); }
     .small { font-size: 0.88rem; }
-    .explorer-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+    .explorer-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: 1.5rem 0; }
     .explorer { width: 100%; height: auto; display: block; }
     .explorer circle { cursor: pointer; transition: r 0.12s ease; }
     .explorer circle:hover { r: 9; }
     .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 0.8rem; border-top: 1px solid #eef0f4; margin-top: 0.6rem; font-size: 0.85rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
     .swatch { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.1); }
+    .read-guide { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.5rem 0 1rem; }
+    .read-guide h2 { font-size: 1.15rem; margin: 0 0 0.65rem; }
+    .read-guide ul { margin: 0; display: flex; flex-direction: column; gap: 0.45rem; color: #3d485c; font-size: 0.93rem; }
+    @media (max-width: 640px) {
+      .explorer-wrap { padding: 0.65rem; }
+    }
   </style>
 </Base>

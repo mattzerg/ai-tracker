@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import ProviderMark from "../components/ProviderMark.astro";
 import { dedupedEventSummary, entityById, eventSlug, loadEvents } from "../lib/data.ts";
@@ -49,7 +50,7 @@ const typeGroups = Array.from(byType.entries()).sort((a, b) => b[1].length - a[1
 
 function renderEvent(e: typeof events[number]) {
   const ent = entityById(e.entity);
-  const path = ent?.kind === "tool" ? `/tools/${e.entity}` : ent?.kind === "repo" ? `/repos/${e.entity}` : `/models/${e.entity}`;
+  const path = ent?.kind === "tool" ? `${siteBase}/tools/${e.entity}` : ent?.kind === "repo" ? `${siteBase}/repos/${e.entity}` : `${siteBase}/models/${e.entity}`;
   return { ent, path, slug: eventSlug(e) };
 }
 ---
@@ -57,8 +58,8 @@ function renderEvent(e: typeof events[number]) {
   <h1>News</h1>
   <p>
     Single-screen snapshot of recent AI activity. Different from
-    <a href="/timeline">/timeline</a> (flat chronology) and
-    <a href="/changes">/changes</a> (ISO-week buckets) — this view answers
+    <a href={`${siteBase}/timeline`}>/timeline</a> (flat chronology) and
+    <a href={`${siteBase}/changes`}>/changes</a> (ISO-week buckets) — this view answers
     "what should I tell my team this week?"
   </p>
 
@@ -72,7 +73,7 @@ function renderEvent(e: typeof events[number]) {
             return (
               <li>
                 <strong>{e.type}</strong> · <a href={path}>{ent?.name ?? e.entity}</a>
-                — {dedupedEventSummary(e.summary, ent?.name)} <a href={`/events/${slug}`} class="more">↗</a>
+                — {dedupedEventSummary(e.summary, ent?.name)} <a href={`${siteBase}/events/${slug}`} class="more">↗</a>
               </li>
             );
           })}
@@ -89,11 +90,11 @@ function renderEvent(e: typeof events[number]) {
             return (
               <li>
                 <code>{e.date}</code> · <strong>{e.type}</strong> · <a href={path}>{ent?.name ?? e.entity}</a>
-                — {dedupedEventSummary(e.summary, ent?.name)} <a href={`/events/${slug}`} class="more">↗</a>
+                — {dedupedEventSummary(e.summary, ent?.name)} <a href={`${siteBase}/events/${slug}`} class="more">↗</a>
               </li>
             );
           })}
-          {last7.length > 10 ? <li class="muted">…{last7.length - 10} more — <a href="/timeline">timeline ↗</a></li> : null}
+          {last7.length > 10 ? <li class="muted">…{last7.length - 10} more — <a href={`${siteBase}/timeline`}>timeline ↗</a></li> : null}
         </ul>
       )}
     </section>
@@ -114,7 +115,7 @@ function renderEvent(e: typeof events[number]) {
               return (
                 <li>
                   <code>{e.date}</code> · <a href={path}>{ent?.name ?? e.entity}</a>
-                  <span class="muted"> — {e.type}</span> <a href={`/events/${slug}`} class="more">↗</a>
+                  <span class="muted"> — {e.type}</span> <a href={`${siteBase}/events/${slug}`} class="more">↗</a>
                 </li>
               );
             })}
@@ -137,7 +138,7 @@ function renderEvent(e: typeof events[number]) {
               return (
                 <li>
                   <code>{e.date}</code> · <a href={path}>{ent?.name ?? e.entity}</a> — {dedupedEventSummary(e.summary, ent?.name)}
-                  {" "}<a href={`/events/${slug}`} class="more">↗</a>
+                  {" "}<a href={`${siteBase}/events/${slug}`} class="more">↗</a>
                 </li>
               );
             })}
@@ -150,10 +151,10 @@ function renderEvent(e: typeof events[number]) {
 
   <h2>Last 90 days <span class="count">{last90.length}</span></h2>
   <p class="muted">
-    <a href="/timeline">→ Full timeline ({events.length} events)</a> ·
-    <a href="/changes">→ Changes by week</a> ·
-    <a href="/feed.xml">RSS</a> ·
-    <a href="/atom.xml">Atom</a>
+    <a href={`${siteBase}/timeline`}>→ Full timeline ({events.length} events)</a> ·
+    <a href={`${siteBase}/changes`}>→ Changes by week</a> ·
+    <a href={`${siteBase}/feed.xml`}>RSS</a> ·
+    <a href={`${siteBase}/atom.xml`}>Atom</a>
   </p>
 
   <style>

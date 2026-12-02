@@ -1,0 +1,32 @@
+{
+  "kind": "repo",
+  "id": "github__microsoft_skillopt",
+  "owner": "microsoft",
+  "name": "SkillOpt",
+  "full_name": "microsoft/SkillOpt",
+  "description": "SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts.",
+  "category": "coding-agent",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 19490,
+  "forks": 1858,
+  "open_issues": 104,
+  "topics": [
+    "agent-skills",
+    "self-evolving-agents"
+  ],
+  "homepage": "https://aka.ms/skillopt",
+  "repo_url": "https://github.com/microsoft/SkillOpt",
+  "package_urls": [],
+  "created_at": "2026-05-08",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "self-evolving-agents",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/microsoft/SkillOpt"
+  ]
+}

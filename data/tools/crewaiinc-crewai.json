@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "id": "crewaiinc-crewai",
+  "name": "CrewAI",
+  "vendor": "crewAIInc",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/crewAIInc/crewAI",
+  "pricing_tiers": [
+    {
+      "name": "Self-hosted software",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "No software license fee for uses permitted by the project license; model/API usage and hosting costs are separate. See license terms."
+    }
+  ],
+  "free_tier": null,
+  "pricing_notes": "Self-hosted software fees are separate from hosted plans. Model/API usage, hosting and other infrastructure may cost extra; a hosted free tier is not established by these sources.",
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "modalities": [],
+  "links": {
+    "homepage": "https://crewai.com",
+    "docs": "https://github.com/crewAIInc/crewAI"
+  },
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/crewAIInc/crewAI",
+    "https://raw.githubusercontent.com/crewAIInc/crewAI/main/README.md",
+    "https://raw.githubusercontent.com/crewAIInc/crewAI/main/LICENSE"
+  ],
+  "status": null
+}

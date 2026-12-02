@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-07",
+  "entity": "anthropic__claude-haiku-5-5",
+  "type": "released",
+  "summary": "Claude Haiku 5.5 released by anthropic. 1,000,000-token context.",
+  "source": "https://www.anthropic.com/claude-haiku-5-5",
+  "submitted_by": "ingest-bot"
+}

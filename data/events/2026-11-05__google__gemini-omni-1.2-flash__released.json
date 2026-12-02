@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-05",
+  "entity": "google__gemini-omni-1.2-flash",
+  "type": "released",
+  "summary": "Gemini Omni 1.2 Flash released by google. 131,072-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-omni-1.2-flash",
+  "submitted_by": "ingest-bot"
+}

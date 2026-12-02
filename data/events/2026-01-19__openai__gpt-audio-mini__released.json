@@ -1,0 +1,8 @@
+{
+  "date": "2026-01-19",
+  "entity": "openai__gpt-audio-mini",
+  "type": "released",
+  "summary": "GPT Audio Mini released by openai. 128,000-token context.",
+  "source": "https://openrouter.ai/models/openai/gpt-audio-mini",
+  "submitted_by": "ingest-bot"
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-17",
+  "entity": "openai__gpt-6.2-astra",
+  "type": "released",
+  "summary": "GPT-6.2 Astra released by openai. 1,050,000-token context.",
+  "source": "https://openrouter.ai/models/openai/gpt-6.2-astra",
+  "submitted_by": "ingest-bot"
+}

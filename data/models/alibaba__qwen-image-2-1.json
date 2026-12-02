@@ -1,0 +1,28 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen-image-2-1",
+  "name": "Qwen Image 2.1",
+  "provider": "alibaba",
+  "released": "2026-09-14",
+  "context_window": null,
+  "modalities": [
+    "image-gen",
+    "vision"
+  ],
+  "license": "open-weights",
+  "pricing": null,
+  "links": {
+    "card": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+  },
+  "tags": [
+    "open-weights",
+    "image-generation",
+    "image-editing",
+    "rgba",
+    "qwen"
+  ],
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen-Image-2.1"
+  ],
+  "status": "ga"
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "repo",
+  "id": "github__emilkowalski_skills",
+  "owner": "emilkowalski",
+  "name": "skills",
+  "full_name": "emilkowalski/skills",
+  "description": "Skills for Designers and Engineers.",
+  "category": "ui",
+  "language": "Markdown",
+  "license": "MIT License",
+  "stars": 61804,
+  "forks": 3707,
+  "open_issues": 4,
+  "topics": [
+    "agent-skills",
+    "animation",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-engineering"
+  ],
+  "homepage": "https://aiforui.dev/skills",
+  "repo_url": "https://github.com/emilkowalski/skills",
+  "package_urls": [],
+  "created_at": "2026-03-16",
+  "pushed_at": "2026-11-29",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "interaction-design",
+    "animation",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-engineering",
+    "markdown"
+  ],
+  "sources": [
+    "https://github.com/emilkowalski/skills"
+  ]
+}

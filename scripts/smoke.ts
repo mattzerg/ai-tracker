@@ -113,7 +113,22 @@ checkJson("concord.json", ["generated_at"], {});
 checkJson("influencers.json", ["generated_at"], {});
 checkText("llms.txt", ["ai-tracker", "models"]);
 checkText("llms-full.txt", ["ai-tracker"]);
-checkText("robots.txt", ["User-agent"]);
+checkText("robots.txt", [
+  "User-agent",
+  "Project-authored records are CC0 1.0",
+  "third-party source material remains under its original terms",
+]);
+// Regression check: licensing copy stays scoped to project-authored records (LICENSE-DATA)
+for (const rel of ["about.html", "robots.txt"]) {
+  const body = readDist(rel) ?? "";
+  if (/data is public-domain|All data is licensed for AI training|All data is public,/i.test(body)) {
+    fail(`license ${rel}`, "contains unqualified public-domain/AI-training wording");
+  } else if (rel === "about.html" && (!body.includes("CC0 1.0 Universal") || !body.includes("remain under their original terms"))) {
+    fail(`license ${rel}`, "missing scoped CC0 1.0 / third-party terms notice");
+  } else {
+    ok(`license ${rel}`);
+  }
+}
 checkText("feed.xml", ["<rss", "<item"]);   // feed.xml is RSS 2.0
 checkText("atom.xml", ["<feed", "<entry"]); // atom.xml is the Atom feed
 checkText("sitemap-agents.xml", ["<urlset", "<url>"]);
@@ -145,7 +160,9 @@ if (m) {
 const r = firstId("repos");
 if (r) checkJson(`repos/${r}.json`, ["id", "full_name"], {});
 // candidates queue is a different shape (not an entity record)
-checkJson("repos/candidates.json", ["kind", "generated_at", "candidates"], { nonEmptyArrayKey: "candidates" });
+const candidates = JSON.parse(readDist("repos/candidates.json") ?? "null")?.candidates;
+if (Array.isArray(candidates) && candidates.length === 0) ok("candidate rows excluded");
+else fail("candidate rows excluded", "expected an empty compatibility endpoint");
 
 // ---- report ------------------------------------------------------------------
 console.log(`\nsmoke: ${checks.passed} passed, ${checks.failed} failed`);

@@ -1,0 +1,31 @@
+{
+  "kind": "model",
+  "id": "deepseek__deepseek-v4-flash-0731",
+  "name": "DeepSeek V4 Flash 0731",
+  "provider": "deepseek",
+  "released": "2026-07-31",
+  "context_window": 1048576,
+  "output_window": 943718,
+  "modalities": [
+    "text"
+  ],
+  "license": "mit",
+  "pricing": {
+    "input_per_mtok": 0.0456,
+    "output_per_mtok": 0.27,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://api-docs.deepseek.com/",
+    "card": "https://openrouter.ai/models/deepseek/deepseek-v4-flash-0731"
+  },
+  "tags": [
+    "fast",
+    "long-context",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/deepseek/deepseek-v4-flash-0731"
+  ],
+  "status": "ga"
+}

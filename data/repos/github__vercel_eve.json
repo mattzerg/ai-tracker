@@ -1,0 +1,43 @@
+{
+  "kind": "repo",
+  "id": "github__vercel_eve",
+  "owner": "vercel",
+  "name": "eve",
+  "full_name": "vercel/eve",
+  "description": "The Open Framework for Building Agents",
+  "category": "workflow-automation",
+  "language": "TypeScript",
+  "license": "Apache License 2.0",
+  "stars": 6174,
+  "forks": 696,
+  "open_issues": 1049,
+  "topics": [
+    "agent",
+    "framework",
+    "harness",
+    "javascript",
+    "markdown",
+    "sandbox",
+    "typescript",
+    "vercel",
+    "workflows"
+  ],
+  "homepage": "https://eve.dev",
+  "repo_url": "https://github.com/vercel/eve",
+  "package_urls": [],
+  "created_at": "2026-06-16",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "framework",
+    "harness",
+    "javascript",
+    "markdown",
+    "sandbox",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/vercel/eve"
+  ]
+}

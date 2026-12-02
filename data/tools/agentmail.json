@@ -1,0 +1,29 @@
+{
+  "kind": "tool",
+  "id": "agentmail",
+  "name": "AgentMail",
+  "vendor": "AgentMail",
+  "category": "ops",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://agentmail.to",
+    "docs": "https://docs.agentmail.to"
+  },
+  "tags": [
+    "email",
+    "agent-infra",
+    "api",
+    "inboxes"
+  ],
+  "sources": [
+    "https://docs.agentmail.to"
+  ],
+  "status": "ga"
+}

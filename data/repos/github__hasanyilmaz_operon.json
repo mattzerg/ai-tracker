@@ -1,0 +1,48 @@
+{
+  "kind": "repo",
+  "id": "github__hasanyilmaz_operon",
+  "owner": "hasanyilmaz",
+  "name": "operon",
+  "full_name": "hasanyilmaz/operon",
+  "description": "Task management system for humans and agents in Obsidian.",
+  "category": "rag",
+  "language": "TypeScript",
+  "license": "GNU General Public License v3.0",
+  "stars": 324,
+  "forks": 32,
+  "open_issues": 24,
+  "topics": [
+    "ai-agents",
+    "calendar",
+    "kanban",
+    "local-first",
+    "markdown",
+    "obsidian",
+    "obsidian-plugin",
+    "obsidian-tasks",
+    "operon",
+    "productivity",
+    "project-management",
+    "task-management",
+    "time-tracking",
+    "typescript"
+  ],
+  "homepage": "https://operon.cc",
+  "repo_url": "https://github.com/hasanyilmaz/operon",
+  "package_urls": [],
+  "created_at": "2026-05-19",
+  "pushed_at": "2026-11-26",
+  "archived": false,
+  "tags": [
+    "ai-agents",
+    "calendar",
+    "kanban",
+    "local-first",
+    "markdown",
+    "obsidian",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/hasanyilmaz/operon"
+  ]
+}

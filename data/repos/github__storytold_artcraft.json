@@ -1,0 +1,38 @@
+{
+  "kind": "repo",
+  "id": "github__storytold_artcraft",
+  "owner": "storytold",
+  "name": "artcraft",
+  "full_name": "storytold/artcraft",
+  "description": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
+  "category": "ui",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 42836,
+  "forks": 6571,
+  "open_issues": 837,
+  "topics": [
+    "3d-graphics",
+    "ai",
+    "aivideo",
+    "filmmaking",
+    "imagegeneration"
+  ],
+  "homepage": "https://getartcraft.com",
+  "repo_url": "https://github.com/storytold/artcraft",
+  "package_urls": [],
+  "created_at": "2022-03-31",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "3d-graphics",
+    "ai",
+    "aivideo",
+    "filmmaking",
+    "imagegeneration",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/storytold/artcraft"
+  ]
+}

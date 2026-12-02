@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__frankbria_ralph-claude-code",
+  "owner": "frankbria",
+  "name": "ralph-claude-code",
+  "full_name": "frankbria/ralph-claude-code",
+  "description": "Autonomous AI development loop for Claude Code with intelligent exit detection",
+  "category": "agent-framework",
+  "language": "Shell",
+  "license": "MIT License",
+  "stars": 9734,
+  "forks": 728,
+  "open_issues": 11,
+  "topics": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "ai-development",
+    "ai-development-tools",
+    "claude-code",
+    "claude-code-cli",
+    "development-tools",
+    "development-workflow"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/frankbria/ralph-claude-code",
+  "package_urls": [],
+  "created_at": "2025-08-27",
+  "pushed_at": "2026-11-14",
+  "archived": false,
+  "tags": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "ai-development",
+    "ai-development-tools",
+    "claude-code",
+    "claude-code-cli",
+    "development-tools",
+    "development-workflow"
+  ],
+  "sources": [
+    "https://github.com/frankbria/ralph-claude-code"
+  ]
+}

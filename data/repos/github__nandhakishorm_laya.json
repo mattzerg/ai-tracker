@@ -1,0 +1,47 @@
+{
+  "kind": "repo",
+  "id": "github__nandhakishorm_laya",
+  "owner": "NandhaKishorM",
+  "name": "laya",
+  "full_name": "NandhaKishorM/laya",
+  "description": "Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.",
+  "category": "local-models",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 36105,
+  "forks": 3228,
+  "open_issues": 174,
+  "topics": [
+    "calibration",
+    "classification",
+    "decision-model",
+    "huggingface",
+    "jev",
+    "modernbert",
+    "multilingual",
+    "nlp",
+    "python",
+    "pytorch",
+    "routing",
+    "typed-decisions",
+    "zero-shot"
+  ],
+  "homepage": "https://huggingface.co/convaiinnovations/laya",
+  "repo_url": "https://github.com/NandhaKishorM/laya",
+  "package_urls": [],
+  "created_at": "2026-09-18",
+  "pushed_at": "2026-11-30",
+  "archived": false,
+  "tags": [
+    "calibration",
+    "classification",
+    "decision-model",
+    "huggingface",
+    "jev",
+    "modernbert",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/NandhaKishorM/laya"
+  ]
+}

@@ -24,6 +24,8 @@ function walk(dir: string): string[] {
 
 // Resolve an internal link target to a dist/ file path. Returns null if the
 // link is external/anchor/asset-data and should be skipped.
+const base = (process.env.SITE_BASE_PATH ?? "").replace(/\/+$/, "");
+
 function resolveTarget(href: string): string | null {
   let h = href.trim();
   if (!h || h.startsWith("#") || h.startsWith("mailto:") || h.startsWith("data:")) return null;
@@ -31,6 +33,8 @@ function resolveTarget(href: string): string | null {
   h = h.split("#")[0].split("?")[0];
   if (!h) return null;
   if (!h.startsWith("/")) return null; // relative-to-page links are rare here; skip
+  if (base && h !== base && !h.startsWith(base + "/")) return null;
+  h = h.slice(base.length) || "/";
   const rel = h.replace(/^\/+/, "");
   // Try, in order: exact file, file.html, dir/index.html (covers all build formats)
   for (const cand of [rel, `${rel}.html`, join(rel, "index.html"), `${rel}/index.html`]) {
@@ -60,7 +64,17 @@ for (const file of htmlFiles) {
   const pageRel = file.slice(DIST.length + 1);
   let mm: RegExpExecArray | null;
   while ((mm = hrefRe.exec(body)) !== null) {
-    const href = mm[1];
+    let href = mm[1];
+    if (process.env.SITE_URL && /^https?:/i.test(href)) {
+      const url = new URL(href);
+      if (url.origin === new URL(process.env.SITE_URL).origin) {
+        // Absolute links to the parent site outside the mount (e.g. the
+        // https://zergai.com home link) are not served by this bundle: skip
+        // them. Root-relative links outside the mount still count as broken.
+        if (base && url.pathname !== base && !url.pathname.startsWith(base + "/")) continue;
+        href = url.pathname + url.search;
+      }
+    }
     if (/^https?:|^#|^mailto:|^data:|^\/\//i.test(href.trim())) continue;
     if (!href.trim().startsWith("/")) continue;
     linkCount++;

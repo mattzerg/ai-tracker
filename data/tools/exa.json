@@ -1,0 +1,28 @@
+{
+  "kind": "tool",
+  "id": "exa",
+  "name": "Exa",
+  "vendor": "Exa",
+  "category": "search",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://exa.ai"
+  },
+  "tags": [
+    "neural-search",
+    "web-search",
+    "api",
+    "agents"
+  ],
+  "sources": [
+    "https://exa.ai"
+  ],
+  "status": "ga"
+}

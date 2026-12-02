@@ -1,0 +1,8 @@
+{
+  "date": "2026-02-04",
+  "entity": "alibaba__qwen3-coder-next",
+  "type": "released",
+  "summary": "Qwen3 Coder Next released by alibaba. 262,144-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3-coder-next",
+  "submitted_by": "ingest-bot"
+}

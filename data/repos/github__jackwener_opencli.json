@@ -1,0 +1,41 @@
+{
+  "kind": "repo",
+  "id": "github__jackwener_opencli",
+  "owner": "jackwener",
+  "name": "OpenCLI",
+  "full_name": "jackwener/OpenCLI",
+  "description": "Make Any Website into CLI & Use your logged-in browser by AI agent.",
+  "category": "browser-automation",
+  "language": "JavaScript",
+  "license": "Apache License 2.0",
+  "stars": 31538,
+  "forks": 3087,
+  "open_issues": 369,
+  "topics": [
+    "ai-agent",
+    "ai-agents",
+    "ai-tools",
+    "browser-automation",
+    "browser-use",
+    "cli",
+    "playwright"
+  ],
+  "homepage": "https://opencli.info/",
+  "repo_url": "https://github.com/jackwener/OpenCLI",
+  "package_urls": [],
+  "created_at": "2026-03-14",
+  "pushed_at": "2026-11-07",
+  "archived": false,
+  "tags": [
+    "ai-agent",
+    "ai-agents",
+    "ai-tools",
+    "browser-automation",
+    "browser-use",
+    "cli",
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/jackwener/OpenCLI"
+  ]
+}

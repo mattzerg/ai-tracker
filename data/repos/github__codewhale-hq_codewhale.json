@@ -1,0 +1,52 @@
+{
+  "kind": "repo",
+  "id": "github__codewhale-hq_codewhale",
+  "owner": "codewhale-hq",
+  "name": "Codewhale",
+  "full_name": "codewhale-hq/Codewhale",
+  "description": "Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.",
+  "category": "mcp",
+  "language": "Rust",
+  "license": "MIT License",
+  "stars": 41219,
+  "forks": 3582,
+  "open_issues": 87,
+  "topics": [
+    "agent-client-protocol",
+    "agent-orchestration",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "deepseek",
+    "developer-tools",
+    "llm",
+    "local-llm",
+    "mcp",
+    "multi-agent",
+    "ollama",
+    "open-source",
+    "openai-compatible",
+    "rust",
+    "terminal",
+    "tui"
+  ],
+  "homepage": "https://codewhale.net/",
+  "repo_url": "https://github.com/codewhale-hq/Codewhale",
+  "package_urls": [],
+  "created_at": "2026-01-19",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent-client-protocol",
+    "agent-orchestration",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/codewhale-hq/Codewhale"
+  ]
+}

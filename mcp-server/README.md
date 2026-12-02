@@ -116,4 +116,4 @@ ai-tracker pulls from authoritative provider docs (Anthropic, Google, xAI, Mistr
 
 ## License
 
-Public-domain data. Tool source MIT.
+Project-authored structured records and curated metadata are dedicated under CC0 1.0 Universal (see [LICENSE-DATA](../LICENSE-DATA)); third-party source material remains under its original terms. Tool source MIT.

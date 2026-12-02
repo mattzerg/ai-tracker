@@ -1,0 +1,27 @@
+{
+  "kind": "repo",
+  "id": "github__justvugg_colibri",
+  "owner": "JustVugg",
+  "name": "colibri",
+  "full_name": "JustVugg/colibri",
+  "description": "A hierarchical inference engine for frontier MoE models: hot experts on the GPU (CUDA, Vulkan), warm ones in RAM, cold ones streamed from NVMe. Written in C, runs on the hardware you already own.",
+  "category": "inference",
+  "language": "C",
+  "license": "Apache License 2.0",
+  "stars": 54225,
+  "forks": 6550,
+  "open_issues": 116,
+  "topics": [],
+  "homepage": "https://justvugg.github.io/colibri",
+  "repo_url": "https://github.com/JustVugg/colibri",
+  "package_urls": [],
+  "created_at": "2026-07-01",
+  "pushed_at": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "c"
+  ],
+  "sources": [
+    "https://github.com/JustVugg/colibri"
+  ]
+}

@@ -12,11 +12,19 @@ declare global {
 
 const ENDPOINT = import.meta.env.PUBLIC_ANALYTICS_ENDPOINT as string | undefined;
 
+function isAnalyticsOptedOut(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem("aitr-no-analytics") === "1";
+  } catch {
+    return false;
+  }
+}
+
 function send(event: EventName, props: Record<string, unknown> = {}): void {
   const ctx = {
     endpoint: ENDPOINT,
     doNotTrack: typeof navigator !== "undefined" ? navigator.doNotTrack : null,
-    optedOut: typeof localStorage !== "undefined" && localStorage.getItem("aitr-no-analytics") === "1",
+    optedOut: isAnalyticsOptedOut(),
   };
   if (!analyticsEnabled(ctx)) return;
   const payload = buildEvent(event, location.pathname, props, new Date().toISOString());

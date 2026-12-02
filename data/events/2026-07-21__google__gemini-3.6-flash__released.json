@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-21",
+  "entity": "google__gemini-3.6-flash",
+  "type": "released",
+  "summary": "Gemini 3.6 Flash released by google. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-3.6-flash",
+  "submitted_by": "ingest-bot"
+}

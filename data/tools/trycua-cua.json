@@ -1,0 +1,43 @@
+{
+  "kind": "tool",
+  "id": "trycua-cua",
+  "name": "Cua",
+  "vendor": "trycua",
+  "category": "agent-framework",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "oss_repo": "https://github.com/trycua/cua",
+  "pricing_tiers": [
+    {
+      "name": "Self-hosted software",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "No software license fee for uses permitted by the project license; model/API usage and hosting costs are separate. See license terms."
+    }
+  ],
+  "free_tier": null,
+  "pricing_notes": "Self-hosted software fees are separate from hosted plans. Model/API usage, hosting and other infrastructure may cost extra; a hosted free tier is not established by these sources.",
+  "license": {
+    "name": "Mixed MIT / FSL-1.1-MIT",
+    "notes": "MIT covers the SDK, CLI, Cua Driver and Lume. Cua Spaces and Cua Driver Bench are source-available under FSL-1.1-MIT, which restricts competing commercial products or services; each version gains an MIT license two years after its release. Check component-specific terms.",
+    "source": "https://raw.githubusercontent.com/trycua/cua/main/legal/LICENSING.md"
+  },
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "modalities": [],
+  "links": {
+    "homepage": "https://cua.ai",
+    "docs": "https://github.com/trycua/cua"
+  },
+  "tags": [
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/trycua/cua",
+    "https://raw.githubusercontent.com/trycua/cua/main/README.md",
+    "https://raw.githubusercontent.com/trycua/cua/main/LICENSE.md",
+    "https://raw.githubusercontent.com/trycua/cua/main/legal/LICENSING.md",
+    "https://raw.githubusercontent.com/trycua/cua/main/libs/cua-driver-bench/LICENSE"
+  ],
+  "status": null
+}

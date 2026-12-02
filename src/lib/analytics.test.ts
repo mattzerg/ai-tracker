@@ -49,6 +49,9 @@ describe("buildEvent", () => {
 describe("isKnownEvent", () => {
   it("accepts the taxonomy and rejects unknowns", () => {
     for (const name of EVENTS) expect(isKnownEvent(name)).toBe(true);
+    expect(isKnownEvent("search_result_click")).toBe(true);
+    expect(isKnownEvent("search_filter_change")).toBe(true);
+    expect(isKnownEvent("search_zero_recovery")).toBe(true);
     expect(isKnownEvent("evil_event")).toBe(false);
     expect(isKnownEvent("")).toBe(false);
   });

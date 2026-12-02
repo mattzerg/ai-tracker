@@ -1,3 +1,4 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
 import { eventSlug, loadEvents, loadModels, loadRepoCandidateQueue, loadRepos, loadTools } from "../lib/data.ts";
 
@@ -34,7 +35,7 @@ function urlEntry(loc: string, opts: EntryOpts = {}): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const today = new Date().toISOString().slice(0, 10);
 
   const urls: string[] = [];
@@ -52,9 +53,12 @@ export const GET: APIRoute = ({ site }) => {
   urls.push(urlEntry(`${base}/api/search.json`, { lastmod: today, changefreq: "daily", priority: 0.8 }));
   urls.push(urlEntry(`${base}/picker`, { lastmod: today, changefreq: "weekly", priority: 0.7 }));
   const repoCandidateQueue = loadRepoCandidateQueue();
-  const repoCandidateLastmod = repoCandidateQueue.generated_at.slice(0, 10) || today;
-  urls.push(urlEntry(`${base}/repos/candidates`, { lastmod: repoCandidateLastmod, changefreq: "daily", priority: 0.5 }));
-  urls.push(urlEntry(`${base}/repos/candidates.json`, { lastmod: repoCandidateLastmod, changefreq: "daily", priority: 0.6 }));
+  // Public builds publish no candidate queue, so its two routes are not advertised.
+  if (repoCandidateQueue.source !== "none") {
+    const repoCandidateLastmod = repoCandidateQueue.generated_at.slice(0, 10) || today;
+    urls.push(urlEntry(`${base}/repos/candidates`, { lastmod: repoCandidateLastmod, changefreq: "daily", priority: 0.5 }));
+    urls.push(urlEntry(`${base}/repos/candidates.json`, { lastmod: repoCandidateLastmod, changefreq: "daily", priority: 0.6 }));
+  }
   urls.push(urlEntry(`${base}/og/default.svg`, { lastmod: today, changefreq: "weekly", priority: 0.4 }));
   urls.push(urlEntry(`${base}/og/default.png`, { lastmod: today, changefreq: "weekly", priority: 0.4 }));
 

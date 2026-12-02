@@ -1,0 +1,36 @@
+{
+  "kind": "model",
+  "id": "xai__grok-4.6",
+  "name": "Grok 4.6",
+  "provider": "xai",
+  "released": "2026-08-12",
+  "context_window": 500000,
+  "output_window": 450000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 6.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://docs.x.ai/docs/models",
+    "card": "https://openrouter.ai/models/x-ai/grok-4.6"
+  },
+  "tags": [
+    "general"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/x-ai/grok-4.6",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/grok-4.6"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "quality_index": 0.95,
+    "terminal_bench_4_0": 0.203
+  }
+}

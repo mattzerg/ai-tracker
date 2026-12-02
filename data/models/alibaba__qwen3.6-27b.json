@@ -1,0 +1,39 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.6-27b",
+  "name": "Qwen3.6 27B",
+  "provider": "alibaba",
+  "released": "2026-04-27",
+  "context_window": 262144,
+  "output_window": 81920,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "apache-2.0",
+  "pricing": {
+    "input_per_mtok": 0.32,
+    "output_per_mtok": 3.2,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.6-27b"
+  },
+  "tags": [
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.6-27b",
+    "https://llm-stats.com/models/qwen3.6-27b"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "gpqa_diamond": 0.878,
+    "humanitys_last_exam_no_tools": 0.24,
+    "mmlu_pro": 0.862,
+    "swe_bench_pro": 0.535,
+    "swe_bench_verified": 0.772
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "tool",
+  "id": "enhancv",
+  "name": "Enhancv",
+  "vendor": "Enhancv",
+  "category": "writing",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://enhancv.com"
+  },
+  "tags": [
+    "resume",
+    "ats",
+    "job-search"
+  ],
+  "sources": [
+    "https://enhancv.com"
+  ],
+  "status": "ga"
+}

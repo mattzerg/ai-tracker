@@ -1,0 +1,44 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-5.6-terra",
+  "name": "GPT-5.6 Terra",
+  "provider": "openai",
+  "released": "2026-07-09",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 12.0,
+    "as_of": "2026-12-01"
+  },
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-5.6-terra"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-5.6-terra",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/gpt-5.6-terra"
+  ],
+  "status": "ga",
+  "benchmarks": {
+    "arena_elo": 1489,
+    "frontiercode_1_1_main": 0.413,
+    "gpqa_diamond": 0.929,
+    "humaneval": 0.938,
+    "math": 0.901,
+    "mmlu": 0.894,
+    "quality_index": 0.93,
+    "swe_bench_pro": 0.634,
+    "terminal_bench_4_0": 0.215
+  }
+}

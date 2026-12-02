@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-17",
+  "entity": "deepseek__deepseek-v4.1-flash-1017",
+  "type": "released",
+  "summary": "DeepSeek V4.1 Flash 1017 released by deepseek. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017",
+  "submitted_by": "ingest-bot"
+}

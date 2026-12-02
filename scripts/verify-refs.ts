@@ -1,6 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { eventSchema, modelSchema, repoCandidateQueueSchema, repoSchema, toolSchema } from "../schemas/index.ts";
+import {
+  candidateIntakeQueueSchema,
+  eventSchema,
+  modelSchema,
+  repoCandidateQueueSchema,
+  repoSchema,
+  toolSchema,
+} from "../schemas/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const D = (sub: string) => join(ROOT, "data", sub);
@@ -36,6 +43,12 @@ const repos = loadJson(D("repos")).map(({ file, data }) => {
 const repoCandidateQueues = loadJson(D("repo-candidates")).map(({ file, data }) => {
   const r = repoCandidateQueueSchema.safeParse(data);
   if (!r.success) { fail(`repo-candidates/${file}: ${r.error.message}`); return null; }
+  return { file, ...r.data };
+}).filter((x): x is NonNullable<typeof x> => x != null);
+
+const candidateIntakeQueues = loadJson(D("intake-candidates")).map(({ file, data }) => {
+  const r = candidateIntakeQueueSchema.safeParse(data);
+  if (!r.success) { fail(`intake-candidates/${file}: ${r.error.message}`); return null; }
   return { file, ...r.data };
 }).filter((x): x is NonNullable<typeof x> => x != null);
 
@@ -75,6 +88,21 @@ for (const q of repoCandidateQueues) {
       fail(`repo-candidates/${q.file}: duplicate candidate id ${candidate.id} (also in ${seenCandidates.get(candidate.id)})`);
     }
     seenCandidates.set(candidate.id, q.file);
+  }
+}
+
+const seenIntakeIds = new Map<string, string>();
+const seenIntakeUrls = new Map<string, string>();
+for (const q of candidateIntakeQueues) {
+  for (const candidate of q.candidates) {
+    if (seenIntakeIds.has(candidate.id)) {
+      fail(`intake-candidates/${q.file}: duplicate candidate id ${candidate.id} (also in ${seenIntakeIds.get(candidate.id)})`);
+    }
+    if (seenIntakeUrls.has(candidate.url)) {
+      fail(`intake-candidates/${q.file}: duplicate candidate URL ${candidate.url} (also in ${seenIntakeUrls.get(candidate.url)})`);
+    }
+    seenIntakeIds.set(candidate.id, q.file);
+    seenIntakeUrls.set(candidate.url, q.file);
   }
 }
 
@@ -130,4 +158,5 @@ if (errors > 0) {
   process.exit(1);
 }
 const repoCandidateCount = repoCandidateQueues.reduce((sum, q) => sum + q.candidates.length, 0);
-console.log(`✓ verify-refs: ${models.length} models, ${tools.length} tools, ${repos.length} repos, ${repoCandidateCount} repo candidates, ${events.length} events, all references resolve.`);
+const intakeCandidateCount = candidateIntakeQueues.reduce((sum, q) => sum + q.candidates.length, 0);
+console.log(`✓ verify-refs: ${models.length} models, ${tools.length} tools, ${repos.length} repos, ${repoCandidateCount} repo candidates, ${intakeCandidateCount} typed intake candidates, ${events.length} events, all references resolve.`);
