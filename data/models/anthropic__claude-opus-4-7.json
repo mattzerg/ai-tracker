@@ -14,7 +14,8 @@
   "pricing": {
     "input_per_mtok": 5,
     "output_per_mtok": 25,
-    "as_of": "2026-05-09"
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.5
   },
   "links": {
     "homepage": "https://www.anthropic.com/claude",

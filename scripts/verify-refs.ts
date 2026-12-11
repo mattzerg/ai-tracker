@@ -60,8 +60,14 @@ const events = loadJson(D("events")).map(({ file, data }) => {
 
 const ids = new Set<string>([...models.map((m) => m.id), ...tools.map((t) => t.id), ...repos.map((r) => r.id)]);
 
+const seenEventSlugs = new Map<string, string>();
 for (const e of events) {
   if (!ids.has(e.entity)) fail(`events/${e.file}: entity ${e.entity} not found`);
+  const slug = `${e.date}__${e.entity}__${e.type}`;
+  if (seenEventSlugs.has(slug)) {
+    fail(`events/${e.file}: duplicate event slug ${slug} (also in ${seenEventSlugs.get(slug)}) — Astro/Atom require unique (date, entity, type) slugs`);
+  }
+  seenEventSlugs.set(slug, e.file);
 }
 
 const seen = new Map<string, string>();

@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -6,6 +6,7 @@ import {
   PUBLIC_DIRS,
   PUBLIC_FILES,
   PUBLIC_SHAPES,
+  assertNoPrivateValues,
   droppedKeys,
   isPublicPath,
   project,
@@ -77,8 +78,21 @@ describe("public catalog: record level", () => {
       .filter(entry => entry.isFile())
       .map(entry => join(entry.parentPath, entry.name).slice(data.length + 1));
     const publishable = every.filter(isPublicPath);
+    const nonPublic = every.filter(path => !isPublicPath(path));
     expect(publishable.sort()).toEqual(Object.keys(pinned).sort());
-    expect(every.length).toBeGreaterThan(publishable.length);
+    for (const path of nonPublic) {
+      expect(Object.hasOwn(pinned, path), path).toBe(false);
+      expect(() => publicRecord(data, path)).toThrow(/Unlisted public path/);
+    }
+    // Gate monorepo-only assertion on a maintainer file outside data/ so an accidental leak
+    // of data/intake-candidates or data/repo-candidates into a public export fails loud.
+    const isMaintainerMonorepo = existsSync(resolve(import.meta.dirname, "../../scripts/public-leak-patterns.json"));
+    if (isMaintainerMonorepo) {
+      expect(every.length).toBeGreaterThan(publishable.length);
+    } else {
+      // Sanitized public exports must not ship any non-public data files.
+      expect(nonPublic).toEqual([]);
+    }
   });
 
   it("refuses an Instagram-sourced row even when a reviewer pinned it", () => {
@@ -98,19 +112,56 @@ describe("public catalog: record level", () => {
 
   it("refuses private values in a kept field of a pinned record", () => {
     const base = repo();
-    // Internal marker strings are assembled here so this file, which ships in the
-    // public source tree, never contains one verbatim.
-    const values = [
+    const genericValues = [
       "Seen in self-email mining",
       "notes at /Users/someone/Obsidian/Zerg/idea.md",
       "contact person@example.org for access",
-      "run security " + ["find", "generic", "password"].join("-") + " -s key",
-      "copied from the " + ["repo", "candidates"].join("_") + " queue",
-      "served by http://127.0.0.1:8001 during a trial",
+      "-----BEGIN OPENSSH PRIVATE KEY-----",
     ];
-    for (const description of values) {
+    for (const description of genericValues) {
       const { root, pins } = plant({ [`repos/${base.id}.json`]: { ...base, description } });
       expect(() => publicRecord(root, `repos/${base.id}.json`, pins)).toThrow(/Private value/);
+    }
+
+    // Verify maintainer leak-pattern file loading explicitly even in public checkouts
+    // where scripts/public-leak-patterns.json is omitted.
+    const fakeMaintainerRoot = mkdtempSync(join(tmpdir(), "leak-patterns-"));
+    try {
+      mkdirSync(join(fakeMaintainerRoot, "scripts"), { recursive: true });
+      writeFileSync(
+        join(fakeMaintainerRoot, "scripts/public-leak-patterns.json"),
+        JSON.stringify({
+          _comment: "private marker should be ignored",
+          "keychain cmd": ["find", "generic", "password"].join("-"),
+          "private queue": ["repo", "candidates"].join("_"),
+          "local server": "127" + "\\.0\\.0\\.1",
+        }),
+      );
+      for (const description of [
+        "run security " + ["find", "generic", "password"].join("-") + " -s key",
+        "copied from the " + ["repo", "candidates"].join("_") + " queue",
+        "served by http://127.0.0.1:8001 during a trial",
+      ]) {
+        expect(() => assertNoPrivateValues({ ...base, description }, `repos/${base.id}.json`, fakeMaintainerRoot))
+          .toThrow(/Private value/);
+      }
+      expect(() => assertNoPrivateValues({ ...base, description: "mentions _comment only" }, `repos/${base.id}.json`, fakeMaintainerRoot))
+        .not.toThrow();
+    } finally {
+      rmSync(fakeMaintainerRoot, { recursive: true, force: true });
+    }
+
+    // Also run against the live maintainer pattern list when present (monorepo).
+    const liveLeakPatterns = resolve(import.meta.dirname, "../../scripts/public-leak-patterns.json");
+    if (existsSync(liveLeakPatterns)) {
+      for (const description of [
+        "run security " + ["find", "generic", "password"].join("-") + " -s key",
+        "copied from the " + ["repo", "candidates"].join("_") + " queue",
+        "served by http://127.0.0.1:8001 during a trial",
+      ]) {
+        const { root, pins } = plant({ [`repos/${base.id}.json`]: { ...base, description } });
+        expect(() => publicRecord(root, `repos/${base.id}.json`, pins)).toThrow(/Private value/);
+      }
     }
   });
 

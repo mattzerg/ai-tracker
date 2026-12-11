@@ -5,7 +5,7 @@
   "provider": "google",
   "released": "2026-11-18",
   "context_window": 1048576,
-  "output_window": 943718,
+  "output_window": 65536,
   "modalities": [
     "text",
     "vision",
@@ -14,9 +14,10 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 3.0,
-    "output_per_mtok": 15.0,
-    "as_of": "2026-12-01"
+    "input_per_mtok": 3,
+    "output_per_mtok": 15,
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.15
   },
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
@@ -29,7 +30,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-4-neon",
-    "https://llm-stats.com/models/gemini-4-neon"
+    "https://llm-stats.com/models/gemini-4-neon",
+    "https://ai.google.dev/gemini-api/docs/pricing"
   ],
   "status": "ga",
   "benchmarks": {

@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "entity": "mistral__codestral-2508",
+  "type": "deprecated",
+  "summary": "Codestral 2508 deprecated November 30, 2026 (scheduled EOL December 31, 2026).",
+  "delta": {
+    "field": "status",
+    "from": "ga",
+    "to": "deprecated"
+  },
+  "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+  "submitted_by": "matt"
+}

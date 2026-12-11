@@ -16,7 +16,8 @@
   "pricing": {
     "input_per_mtok": 0.75,
     "output_per_mtok": 3.75,
-    "as_of": "2026-12-01"
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.075
   },
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
@@ -29,7 +30,8 @@
   "sources": [
     "https://openrouter.ai/models/google/gemini-3.6-flash",
     "https://www.swfte.com/ai/leaderboard",
-    "https://llm-stats.com/models/gemini-3.6-flash"
+    "https://llm-stats.com/models/gemini-3.6-flash",
+    "https://ai.google.dev/gemini-api/docs/pricing"
   ],
   "status": "ga",
   "benchmarks": {

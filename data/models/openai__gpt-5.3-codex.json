@@ -14,7 +14,7 @@
   "pricing": {
     "input_per_mtok": 1.75,
     "output_per_mtok": 14,
-    "as_of": "2026-05-09"
+    "as_of": "2026-12-11"
   },
   "links": {
     "homepage": "https://openai.com",
@@ -29,7 +29,7 @@
     "https://platform.openai.com/docs/models",
     "https://openai.com/index/introducing-gpt-5-3-codex/"
   ],
-  "status": "ga",
+  "status": "deprecated",
   "benchmarks": {
     "swe_bench_verified": 0.8,
     "swe_bench_pro": 0.568,

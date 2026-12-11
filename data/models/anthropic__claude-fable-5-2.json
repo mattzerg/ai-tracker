@@ -15,7 +15,7 @@
     "input_per_mtok": 8,
     "output_per_mtok": 40,
     "cached_input_per_mtok": 0.2,
-    "as_of": "2026-12-01"
+    "as_of": "2026-12-11"
   },
   "links": {
     "homepage": "https://www.anthropic.com/claude",
@@ -51,7 +51,7 @@
     "humanitys_last_exam_no_tools": 0.732,
     "humanitys_last_exam_with_tools": 0.742,
     "osworld_2_1_offline_subset": 0.893,
-    "quality_index": 1.0,
+    "quality_index": 1,
     "swe_bench_pro": 0.93,
     "terminal_bench_4_0": 0.676
   }

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-31",
+  "entity": "mistral__mistral-large-2512",
+  "type": "deprecated",
+  "summary": "Mistral Large 3 2512 deprecated October 31, 2026; recommended replacement is Mistral Large 4.",
+  "delta": {
+    "field": "status",
+    "from": "ga",
+    "to": "deprecated"
+  },
+  "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+  "submitted_by": "matt"
+}

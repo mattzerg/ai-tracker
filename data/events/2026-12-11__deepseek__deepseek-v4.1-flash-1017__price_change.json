@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "entity": "deepseek__deepseek-v4.1-flash-1017",
+  "type": "price_change",
+  "summary": "DeepSeek V4.1 Flash 1017: First-party API standard peak pricing recorded at $0.3/M input, $1.2/M output (prev aggregator snapshot $0.02/$0.2; off-peak $0.15/$0.6).",
+  "delta": {
+    "field": "pricing",
+    "from": "$0.02/$0.2 per M",
+    "to": "$0.3/$1.2 per M"
+  },
+  "source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "submitted_by": "matt"
+}

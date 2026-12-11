@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "entity": "google__gemini-3.8-flash",
+  "type": "price_change",
+  "summary": "Gemini 3.8 Flash: First-party Gemini API pricing recorded at $0.75/M input, $3.75/M output (down from OpenRouter snapshot $0.825/$4.125 per M).",
+  "delta": {
+    "field": "pricing",
+    "from": "$0.825/$4.125 per M",
+    "to": "$0.75/$3.75 per M"
+  },
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "submitted_by": "matt"
+}

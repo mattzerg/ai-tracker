@@ -15,7 +15,7 @@
     "input_per_mtok": 10,
     "output_per_mtok": 50,
     "cached_input_per_mtok": 0.25,
-    "as_of": "2026-10-10"
+    "as_of": "2026-12-11"
   },
   "links": {
     "homepage": "https://www.anthropic.com/claude",

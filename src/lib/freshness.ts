@@ -28,10 +28,15 @@ function toneFor(date: string | null): FreshnessInfo["tone"] {
   return daysSince(date) <= 45 ? "fresh" : "stale";
 }
 
+function modelPricingDate(entity: FreshnessSubject): string | null {
+  if (entity.kind !== "model") return null;
+  return entity.pricing?.as_of ?? entity.pricing_tiers_as_of ?? null;
+}
+
 export function latestEntityDate(entity: FreshnessSubject, events: Event[] = []): string | null {
   const released = entity.kind === "repo" ? null : entity.released;
   const dates = [
-    entity.kind === "model" ? entity.pricing?.as_of ?? null : null,
+    modelPricingDate(entity),
     entity.kind === "repo" ? entity.pushed_at ?? null : null,
     released ?? null,
     ...events.map((event) => event.date),
@@ -42,10 +47,10 @@ export function latestEntityDate(entity: FreshnessSubject, events: Event[] = [])
 export function freshnessForEntity(entity: FreshnessSubject, events: Event[] = []): FreshnessInfo {
   const date = latestEntityDate(entity, events);
   let source = "latest tracked source";
-  if (entity.kind === "model" && entity.pricing?.as_of === date) source = "pricing snapshot";
-  if (entity.kind === "repo" && entity.pushed_at === date) source = "GitHub pushed_at";
-  if (events.some((event) => event.date === date)) source = "latest timeline event";
-  if (entity.kind !== "repo" && entity.released === date) source = "release date";
+  if (date && modelPricingDate(entity) === date) source = "pricing snapshot";
+  if (date && entity.kind === "repo" && entity.pushed_at === date) source = "GitHub pushed_at";
+  if (date && events.some((event) => event.date === date)) source = "latest timeline event";
+  if (date && entity.kind !== "repo" && entity.released === date) source = "release date";
   return {
     label: date ? `Checked ${ageLabel(date)}` : "Freshness unknown",
     date,
@@ -57,7 +62,7 @@ export function freshnessForEntity(entity: FreshnessSubject, events: Event[] = [
 export function catalogFreshness(events: Event[], models: Model[], repos: Repo[]): FreshnessInfo {
   const dates = [
     ...events.map((event) => event.date),
-    ...models.map((model) => model.pricing?.as_of ?? null),
+    ...models.map((model) => modelPricingDate(model)),
     ...repos.map((repo) => repo.pushed_at ?? null),
   ].filter((date): date is string => Boolean(date));
   const date = dates.sort().at(-1) ?? null;

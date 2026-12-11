@@ -43,26 +43,58 @@ for (const { file, data: m } of models) {
 
   // status sanity
   if (m.status && !VALID_STATUS.has(m.status)) fail(`${id}: invalid status '${m.status}'`);
+  if (/(?:^|-)preview(?:$|-)/i.test(id) && m.status === "ga") {
+    warn(`${id}: '-preview' id marked status='ga' — verify whether status should be 'preview' or 'retired'`);
+  }
+
+  // window sanity
+  if (typeof m.context_window === "number" && typeof m.output_window === "number" && m.output_window > m.context_window) {
+    fail(`${id}: output_window (${m.output_window}) exceeds context_window (${m.context_window})`);
+  }
 
   // GA models should have a release date (else timeline/recency is wrong)
   if (m.status === "ga" && !m.released) warn(`${id}: GA model missing 'released' date`);
 
   // pricing date sanity (drives the "as of" the picker/compare show)
-  const asOf = m.pricing?.as_of;
-  if (m.pricing && !asOf) fail(`${id}: pricing present but no 'as_of' date`);
-  if (asOf) {
+  if (m.pricing && !m.pricing.as_of) fail(`${id}: pricing present but no 'as_of' date`);
+  if (Array.isArray(m.pricing_tiers) && m.pricing_tiers.length && !m.pricing_tiers_as_of) {
+    fail(`${id}: pricing_tiers present but no 'pricing_tiers_as_of' date`);
+  }
+  for (const [label, asOf] of [
+    ["pricing.as_of", m.pricing?.as_of],
+    ["pricing_tiers_as_of", m.pricing_tiers_as_of],
+  ] as const) {
+    if (!asOf) continue;
     const d = new Date(asOf);
-    if (Number.isNaN(d.getTime())) fail(`${id}: unparseable pricing as_of '${asOf}'`);
+    if (Number.isNaN(d.getTime())) fail(`${id}: unparseable ${label} '${asOf}'`);
     else {
       const ageDays = (TODAY.getTime() - d.getTime()) / 86400000;
-      if (ageDays > 365) warn(`${id}: pricing as_of ${asOf} is ${Math.round(ageDays)}d old — verify`);
-      if (ageDays < -2) fail(`${id}: pricing as_of ${asOf} is in the future`);
+      if (m.status !== "retired" && ageDays > 270) warn(`${id}: ${label} ${asOf} is ${Math.round(ageDays)}d old — verify`);
+      if (ageDays < -2) fail(`${id}: ${label} ${asOf} is in the future`);
     }
   }
-  // negative prices are impossible
-  for (const k of ["input_per_mtok", "output_per_mtok"] as const) {
+  // negative / impossible prices
+  for (const k of ["input_per_mtok", "output_per_mtok", "cached_input_per_mtok"] as const) {
     const v = m.pricing?.[k];
     if (typeof v === "number" && v < 0) fail(`${id}: negative ${k} (${v})`);
+  }
+  if (m.pricing && m.pricing.input_per_mtok === 0 && m.pricing.output_per_mtok === 0) {
+    warn(`${id}: pricing is 0/0 — use null unless genuinely free per token`);
+  }
+  if (
+    typeof m.pricing?.cached_input_per_mtok === "number" &&
+    typeof m.pricing?.input_per_mtok === "number" &&
+    m.pricing.cached_input_per_mtok > m.pricing.input_per_mtok
+  ) {
+    fail(`${id}: cached_input_per_mtok (${m.pricing.cached_input_per_mtok}) exceeds input_per_mtok (${m.pricing.input_per_mtok})`);
+  }
+  if (Array.isArray(m.pricing_tiers)) {
+    for (const [idx, tier] of m.pricing_tiers.entries()) {
+      for (const k of ["input_per_mtok", "output_per_mtok", "cached_input_per_mtok"] as const) {
+        const v = tier?.[k];
+        if (typeof v === "number" && v < 0) fail(`${id}: negative pricing_tiers[${idx}].${k} (${v})`);
+      }
+    }
   }
 
   // benchmark plausibility — the values that feed quality scoring

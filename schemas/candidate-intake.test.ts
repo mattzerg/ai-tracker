@@ -9,6 +9,12 @@ import {
 } from "./candidate-intake.ts";
 
 
+const SELF_EMAIL_OUTPUT_PATH = new URL(
+  "../data/intake-candidates/self-email-miner.json",
+  import.meta.url,
+);
+const HAS_CHECKED_IN_SELF_EMAIL_OUTPUT = existsSync(SELF_EMAIL_OUTPUT_PATH);
+
 describe("candidateIntakeQueueSchema", () => {
   it("preserves semantic ref parameters while dropping known tracking parameters", () => {
     expect(canonicalizeCandidateUrl(
@@ -55,14 +61,48 @@ describe("candidateIntakeQueueSchema", () => {
     }).success).toBe(true);
   });
 
-  it("parses the checked-in self-email importer output", () => {
-    const outputPath = new URL(
-      "../data/intake-candidates/self-email-miner.json",
-      import.meta.url,
-    );
-    expect(existsSync(outputPath), "checked-in importer output is missing").toBe(true);
-    if (!existsSync(outputPath)) return;
-    const output = JSON.parse(readFileSync(outputPath, "utf8"));
+  it("parses a schema-v2 self-email importer queue fixture", () => {
+    const parsed = candidateIntakeQueueSchema.parse({
+      kind: "candidate-intake-queue",
+      schema_version: 2,
+      source: "self-email-miner",
+      generated_at: "2026-07-19T09:00:00Z",
+      candidates: [{
+        id: "self-email-tool-fixture-1234abcd",
+        entity_type: "tool",
+        name: "Fixture Tool",
+        url: "https://example.com/fixture-tool",
+        summary: "Self-email mined tool candidate fixture.",
+        capability: "Validate schema-v2 intake parsing when private queue files are omitted.",
+        environment_use_case: "Keep public-repo unit coverage deterministic.",
+        canonical_match: null,
+        duplicate_check: { outcome: "unique", reason: "No canonical match." },
+        risk: { tier: "low", requested_permissions: [], flags: [] },
+        evaluation: null,
+        catalog_disposition: { state: "pending", reason: "Awaiting triage." },
+        environment_lifecycle: { state: "not-evaluated", reason: "Fixture only." },
+        realized_outcome: null,
+        owner: null,
+        review_date: null,
+        rollback: null,
+        review_history: [],
+        provenance: [{
+          source: { type: "email", id: "work:newsletter:2026-07-19", adapter: "self-email-miner" },
+          captured_at: "2026-07-19T09:00:00Z",
+          evidence: "Official docs link.",
+          evidence_refs: ["https://example.com/fixture-tool"],
+        }],
+      }],
+    });
+
+    expect(parsed.schema_version).toBe(2);
+    const sourceTypes = new Set(parsed.candidates.flatMap((c) => c.provenance.map((p) => p.source.type)));
+    expect(sourceTypes.has("email")).toBe(true);
+  });
+
+  // Private email-mined queues live only in the monorepo and are omitted from public exports.
+  it.runIf(HAS_CHECKED_IN_SELF_EMAIL_OUTPUT)("parses the checked-in self-email importer output", () => {
+    const output = JSON.parse(readFileSync(SELF_EMAIL_OUTPUT_PATH, "utf8"));
 
     const parsed = candidateIntakeQueueSchema.parse(output);
 

@@ -5,15 +5,16 @@
   "provider": "deepseek",
   "released": "2026-08-12",
   "context_window": 1048576,
-  "output_window": 943718,
+  "output_window": 384000,
   "modalities": [
     "text"
   ],
   "license": "mit",
   "pricing": {
-    "input_per_mtok": 0.111,
-    "output_per_mtok": 4.3,
-    "as_of": "2026-12-01"
+    "input_per_mtok": 1.32,
+    "output_per_mtok": 3.96,
+    "cached_input_per_mtok": 0.044,
+    "as_of": "2026-12-11"
   },
   "links": {
     "docs": "https://api-docs.deepseek.com/",
@@ -27,7 +28,8 @@
   "sources": [
     "https://openrouter.ai/models/deepseek/deepseek-v4-pro-0813",
     "https://www.swfte.com/ai/leaderboard",
-    "https://llm-stats.com/models/deepseek-v4-pro-0813"
+    "https://llm-stats.com/models/deepseek-v4-pro-0813",
+    "https://api-docs.deepseek.com/quick_start/pricing"
   ],
   "status": "ga",
   "benchmarks": {

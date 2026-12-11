@@ -32,9 +32,10 @@
     "https://ai.google.dev/gemini-api/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/models",
     "https://ai.google.dev/gemini-api/docs/changelog",
-    "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
+    "https://deepmind.google/models/model-cards/gemini-3-5-flash/",
+    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga",
+  "status": "deprecated",
   "benchmarks": {
     "swe_bench_pro": 0.551,
     "gpqa_diamond": 0.922,

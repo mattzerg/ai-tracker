@@ -19,10 +19,12 @@
   },
   "tags": [
     "long-context",
-    "audio-gen"
+    "audio-gen",
+    "preview"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/lyria-3-clip-preview"
+    "https://openrouter.ai/models/google/lyria-3-clip-preview",
+    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga"
+  "status": "preview"
 }

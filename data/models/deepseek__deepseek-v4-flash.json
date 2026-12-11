@@ -29,7 +29,7 @@
     "https://openrouter.ai/api/v1/models",
     "https://www.swfte.com/ai/leaderboard"
   ],
-  "status": "ga",
+  "status": "retired",
   "benchmarks": {
     "arena_elo": 1441,
     "humaneval": 0.872,

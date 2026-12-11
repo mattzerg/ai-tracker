@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "entity": "deepseek__deepseek-v4-flash-vision-exp",
+  "type": "shut_down",
+  "summary": "DeepSeek V4 Flash Vision Exp retired; requests route to DeepSeek V4.1 Flash (deepseek-flash).",
+  "delta": {
+    "field": "status",
+    "from": "ga",
+    "to": "retired"
+  },
+  "source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "submitted_by": "matt"
+}

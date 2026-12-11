@@ -5,7 +5,7 @@
   "provider": "google",
   "released": "2026-11-12",
   "context_window": 1048576,
-  "output_window": 943718,
+  "output_window": 65536,
   "modalities": [
     "text",
     "vision",
@@ -16,7 +16,8 @@
   "pricing": {
     "input_per_mtok": 1.5,
     "output_per_mtok": 7.5,
-    "as_of": "2026-12-01"
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.075
   },
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
@@ -28,7 +29,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-4-hydrogen",
-    "https://llm-stats.com/models/gemini-4-hydrogen"
+    "https://llm-stats.com/models/gemini-4-hydrogen",
+    "https://ai.google.dev/gemini-api/docs/pricing"
   ],
   "status": "ga",
   "benchmarks": {

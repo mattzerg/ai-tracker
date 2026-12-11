@@ -14,7 +14,7 @@
   "license": "proprietary",
   "pricing": {
     "input_per_mtok": 1.5,
-    "output_per_mtok": 9.0,
+    "output_per_mtok": 9,
     "as_of": "2026-12-01"
   },
   "links": {
@@ -26,7 +26,8 @@
     "multimodal"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
+    "https://openrouter.ai/models/google/gemini-omni-1.1-flash",
+    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga"
+  "status": "deprecated"
 }

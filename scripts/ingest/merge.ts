@@ -18,7 +18,8 @@ function pricingEqualByValues(
   if (!a || !b) return false;
   return (
     a.input_per_mtok === b.input_per_mtok &&
-    a.output_per_mtok === b.output_per_mtok
+    a.output_per_mtok === b.output_per_mtok &&
+    (a.cached_input_per_mtok ?? null) === (b.cached_input_per_mtok ?? null)
   );
 }
 
@@ -48,15 +49,21 @@ export function mergeBenchmarks(
 /** Merge a proposed model into an existing one. Existing curated fields win for supplementary sources. */
 export function mergeModel(existing: Model, proposed: Model, opts: MergeOpts): Model {
   const auth = opts.trust === "authoritative";
+  const pick = <T>(cur: T | undefined, next: T | undefined): T | undefined =>
+    auth ? (next ?? cur) : (cur ?? next);
+  const pricingTiers = pick(existing.pricing_tiers, proposed.pricing_tiers);
+  const pricingTiersAsOf = pick(existing.pricing_tiers_as_of, proposed.pricing_tiers_as_of);
+  const tokenMultiplier = pick(existing.token_multiplier, proposed.token_multiplier);
+  const refusalRisk = pick(existing.refusal_risk, proposed.refusal_risk);
   return {
     ...existing,
     // Name: keep existing curated form; supplementary sources never override.
     name: existing.name,
     // Released: prefer existing if it's already set; supplementary may fill gaps.
     released: existing.released ?? proposed.released,
-    // Context: same — fill if missing.
-    context_window: existing.context_window ?? proposed.context_window,
-    output_window: existing.output_window ?? proposed.output_window,
+    // Context/output windows: authoritative sources may correct stale heuristic values; supplementary fills gaps.
+    context_window: pick(existing.context_window, proposed.context_window) ?? null,
+    output_window: pick(existing.output_window, proposed.output_window) ?? null,
     // Modalities: always union — multiple sources expose different modality info.
     modalities: unionStrings(existing.modalities, proposed.modalities) as Model["modalities"],
     // Pricing: if values match, keep existing as_of (avoid daily churn). Otherwise use proposed if authoritative,
@@ -67,6 +74,10 @@ export function mergeModel(existing: Model, proposed: Model, opts: MergeOpts): M
         : auth
           ? proposed.pricing ?? existing.pricing
           : existing.pricing ?? proposed.pricing,
+    ...(pricingTiers !== undefined ? { pricing_tiers: pricingTiers } : {}),
+    ...(pricingTiersAsOf !== undefined ? { pricing_tiers_as_of: pricingTiersAsOf } : {}),
+    ...(tokenMultiplier !== undefined ? { token_multiplier: tokenMultiplier } : {}),
+    ...(refusalRisk !== undefined ? { refusal_risk: refusalRisk } : {}),
     // License: authoritative sources can correct a stale curated value (e.g. supplementary
     // aggregator marked a proprietary model "open-weights"); supplementary only fills gaps.
     license: auth ? proposed.license ?? existing.license : existing.license ?? proposed.license,

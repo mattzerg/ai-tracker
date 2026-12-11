@@ -70,6 +70,23 @@ describe("mergeModel (authoritative)", () => {
     expect(merged.pricing?.input_per_mtok).toBe(0.5);
     expect(merged.pricing?.as_of).toBe("2026-05-10");
   });
+
+  it("updates pricing when cached_input_per_mtok changes", () => {
+    const proposed: Model = {
+      ...base,
+      pricing: { input_per_mtok: 1, output_per_mtok: 2, cached_input_per_mtok: 0.1, as_of: "2026-12-11" },
+    };
+    const merged = mergeModel(base, proposed, { trust: "authoritative" });
+    expect(merged.pricing?.cached_input_per_mtok).toBe(0.1);
+    expect(merged.pricing?.as_of).toBe("2026-12-11");
+  });
+
+  it("lets authoritative source overwrite heuristic output_window", () => {
+    const curated: Model = { ...base, output_window: 943718 };
+    const proposed: Model = { ...base, output_window: 65536 };
+    expect(mergeModel(curated, proposed, { trust: "supplementary" }).output_window).toBe(943718);
+    expect(mergeModel(curated, proposed, { trust: "authoritative" }).output_window).toBe(65536);
+  });
 });
 
 describe("mergeBenchmarks", () => {

@@ -5,7 +5,7 @@
   "provider": "anthropic",
   "released": "2026-02-17",
   "context_window": 1000000,
-  "output_window": 64000,
+  "output_window": 128000,
   "modalities": [
     "text",
     "vision"
@@ -14,7 +14,8 @@
   "pricing": {
     "input_per_mtok": 3,
     "output_per_mtok": 15,
-    "as_of": "2026-05-09"
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.3
   },
   "links": {
     "homepage": "https://www.anthropic.com/claude",

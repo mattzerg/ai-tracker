@@ -29,9 +29,10 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-3.1-flash-lite-preview",
-    "https://llm-stats.com/models/gemini-3.1-flash-lite-preview"
+    "https://llm-stats.com/models/gemini-3.1-flash-lite-preview",
+    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga",
+  "status": "retired",
   "benchmarks": {
     "gpqa_diamond": 0.869,
     "humanitys_last_exam_no_tools": 0.16

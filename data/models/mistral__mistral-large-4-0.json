@@ -14,7 +14,8 @@
   "pricing": {
     "input_per_mtok": 0.7,
     "output_per_mtok": 2.1,
-    "as_of": "2026-12-01"
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.07
   },
   "links": {
     "docs": "https://docs.mistral.ai/getting-started/models/models_overview/",
@@ -27,7 +28,8 @@
   "sources": [
     "https://openrouter.ai/models/mistralai/mistral-large-4-0",
     "https://www.swfte.com/ai/leaderboard",
-    "https://llm-stats.com/models/mistral-large-4"
+    "https://llm-stats.com/models/mistral-large-4",
+    "https://docs.mistral.ai/getting-started/models/models_overview/"
   ],
   "status": "ga",
   "benchmarks": {

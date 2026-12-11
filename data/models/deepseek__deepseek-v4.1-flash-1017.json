@@ -12,9 +12,10 @@
   ],
   "license": "mit",
   "pricing": {
-    "input_per_mtok": 0.02,
-    "output_per_mtok": 0.2,
-    "as_of": "2026-12-01"
+    "input_per_mtok": 0.3,
+    "output_per_mtok": 1.2,
+    "cached_input_per_mtok": 0.006,
+    "as_of": "2026-12-11"
   },
   "links": {
     "docs": "https://api-docs.deepseek.com/",
@@ -27,7 +28,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017",
-    "https://llm-stats.com/models/deepseek-v4.1-flash-1017"
+    "https://llm-stats.com/models/deepseek-v4.1-flash-1017",
+    "https://api-docs.deepseek.com/quick_start/pricing"
   ],
   "status": "ga",
   "benchmarks": {

@@ -12,9 +12,10 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 5.0,
-    "output_per_mtok": 25.0,
-    "as_of": "2026-12-02"
+    "input_per_mtok": 5,
+    "output_per_mtok": 25,
+    "as_of": "2026-12-11",
+    "cached_input_per_mtok": 0.5
   },
   "links": {
     "docs": "https://docs.anthropic.com/en/docs/about-claude/models/overview",

@@ -32,9 +32,14 @@ function toLicenseFromProvider(provider: string): Model["license"] {
 }
 
 function toEntityId(orId: string): { provider: string; id: string } | null {
-  const [prefix, rest] = orId.split("/");
+  const slash = orId.indexOf("/");
+  if (slash <= 0) return null;
+  const prefix = orId.slice(0, slash);
+  const rest = orId.slice(slash + 1);
   const provider = PROVIDER_PREFIX_TO_PROVIDER[prefix];
-  if (!provider || !rest) return null;
+  // Skip routing/billing variant suffixes (`:batch`, `:tee`, `:free`, `:exacto`, etc.)
+  // so OpenRouter tier aliases never masquerade as distinct models.
+  if (!provider || !rest || rest.includes(":")) return null;
   const cleanRest = rest.replace(/[^a-z0-9._-]/gi, "-").toLowerCase();
   const canonical = canonicalizeId(provider, cleanRest);
   return { provider, id: `${provider}__${canonical}` };
@@ -46,14 +51,25 @@ function stripProviderPrefix(name: string): string {
   return m ? m[1] : name;
 }
 
+function parsePerMtok(raw: string | undefined): { value: number | null; valid: boolean } {
+  if (raw == null || raw === "") return { value: null, valid: true };
+  const n = Number(raw) * 1_000_000;
+  if (!Number.isFinite(n) || n < 0) return { value: null, valid: false };
+  return { value: Math.round(n * 1e6) / 1e6, valid: true };
+}
+
 function toModel(or: OpenRouterModel, now: Date): Model | null {
   const ent = toEntityId(or.id);
   if (!ent) return null;
   const released = or.created ? new Date(or.created * 1000).toISOString().slice(0, 10) : null;
   const ctx = or.context_length ?? or.top_provider?.context_length ?? null;
   const out = or.top_provider?.max_completion_tokens ?? null;
-  const inP = or.pricing?.prompt ? Number(or.pricing.prompt) * 1_000_000 : null;
-  const outP = or.pricing?.completion ? Number(or.pricing.completion) * 1_000_000 : null;
+  const inP = parsePerMtok(or.pricing?.prompt);
+  const outP = parsePerMtok(or.pricing?.completion);
+  // OpenRouter reports 0/0 for non-token-billed models (e.g., per-song audio preview) and negative sentinels (-1)
+  // for dynamic pricing; keep pricing null unless at least one valid side has a positive rate.
+  const hasTokenPricing =
+    inP.valid && outP.valid && ((inP.value ?? 0) > 0 || (outP.value ?? 0) > 0);
   return {
     kind: "model",
     id: ent.id,
@@ -64,14 +80,13 @@ function toModel(or: OpenRouterModel, now: Date): Model | null {
     output_window: out && out > 0 ? out : null,
     modalities: ["text"],
     license: toLicenseFromProvider(ent.provider),
-    pricing:
-      inP != null && outP != null
-        ? { input_per_mtok: inP, output_per_mtok: outP, as_of: now.toISOString().slice(0, 10) }
-        : null,
+    pricing: hasTokenPricing
+      ? { input_per_mtok: inP.value, output_per_mtok: outP.value, as_of: now.toISOString().slice(0, 10) }
+      : null,
     links: {},
     tags: [],
     sources: [ENDPOINT],
-    status: "ga",
+    status: /(?:^|-)preview(?:$|-)/i.test(ent.id) ? "preview" : "ga",
   };
 }
 

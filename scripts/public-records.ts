@@ -95,5 +95,5 @@ if (mode === "--check") {
     }
   }
   save(next);
-  console.log(`\nwrote ${relative(ROOT, PIN_FILE)} (${Object.keys(next).length} pins). Rebuild and rerun verify:public.`);
+  console.log(`\nwrote ${relative(ROOT, PIN_FILE)} (${Object.keys(next).length} pins). Rebuild and rerun \`pnpm public:records\` / \`pnpm verify:health\`.`);
 }

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "entity": "google__gemini-omni-1.1-flash",
+  "type": "deprecated",
+  "summary": "Gemini Omni 1.1 Flash deprecated by Google on December 10, 2026; routes to Gemini Omni 1.2 Flash.",
+  "delta": {
+    "field": "status",
+    "from": "ga",
+    "to": "deprecated"
+  },
+  "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+  "submitted_by": "matt"
+}

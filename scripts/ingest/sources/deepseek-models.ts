@@ -10,15 +10,46 @@ interface DeepSeekRow {
   released: string | null;
   contextWindow: number;
   outputWindow: number | null;
+  modalities?: Model["modalities"];
+  license?: Model["license"];
   inputPerMtok: number;
   outputPerMtok: number;
+  cachedInputPerMtok?: number;
   tags: string[];
   status: Model["status"];
 }
 
-// Pricing as published on api-docs.deepseek.com/quick_start/pricing.
-// All proprietary API endpoints; weight releases tracked separately.
+// Pricing as published on api-docs.deepseek.com/quick_start/pricing (standard/peak rates).
+// DeepSeek V4.1 Flash (deepseek-flash) and V4 Pro 0813 (deepseek-v4-pro) are current GA;
+// earlier deepseek-v4-flash and deepseek-v4-flash-vision-exp snapshots are retired.
 const KNOWN: DeepSeekRow[] = [
+  {
+    apiId: "deepseek-v4.1-flash-1017",
+    name: "DeepSeek V4.1 Flash 1017",
+    released: "2026-10-17",
+    contextWindow: 1_048_576,
+    outputWindow: 384_000,
+    modalities: ["text", "vision"],
+    license: "mit",
+    inputPerMtok: 0.3,
+    outputPerMtok: 1.2,
+    cachedInputPerMtok: 0.006,
+    tags: ["fast", "long-context", "budget"],
+    status: "ga",
+  },
+  {
+    apiId: "deepseek-v4-pro-0813",
+    name: "DeepSeek V4 Pro 0813",
+    released: "2026-08-12",
+    contextWindow: 1_048_576,
+    outputWindow: 384_000,
+    license: "mit",
+    inputPerMtok: 1.32,
+    outputPerMtok: 3.96,
+    cachedInputPerMtok: 0.044,
+    tags: ["frontier", "long-context", "budget"],
+    status: "ga",
+  },
   {
     apiId: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
@@ -28,7 +59,7 @@ const KNOWN: DeepSeekRow[] = [
     inputPerMtok: 0.435,
     outputPerMtok: 0.87,
     tags: ["reasoning", "thinking", "long-context", "discounted"],
-    status: "ga",
+    status: "deprecated",
   },
   {
     apiId: "deepseek-v4-flash",
@@ -39,7 +70,7 @@ const KNOWN: DeepSeekRow[] = [
     inputPerMtok: 0.14,
     outputPerMtok: 0.28,
     tags: ["fast", "cheap", "long-context"],
-    status: "ga",
+    status: "retired",
   },
   {
     apiId: "deepseek-v3.2-exp",
@@ -85,12 +116,13 @@ function toModel(row: DeepSeekRow, now: Date): Model {
     released: row.released,
     context_window: row.contextWindow,
     output_window: row.outputWindow,
-    modalities: ["text"],
-    license: "proprietary",
+    modalities: row.modalities ?? ["text"],
+    license: row.license ?? "proprietary",
     pricing: {
       input_per_mtok: row.inputPerMtok,
       output_per_mtok: row.outputPerMtok,
       as_of: now.toISOString().slice(0, 10),
+      ...(row.cachedInputPerMtok != null ? { cached_input_per_mtok: row.cachedInputPerMtok } : {}),
     },
     links: { homepage: HOMEPAGE, docs: DOCS_URL },
     tags: row.tags,

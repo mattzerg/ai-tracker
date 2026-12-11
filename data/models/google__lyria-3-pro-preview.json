@@ -20,10 +20,12 @@
   "tags": [
     "frontier",
     "long-context",
-    "audio-gen"
+    "audio-gen",
+    "preview"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/lyria-3-pro-preview"
+    "https://openrouter.ai/models/google/lyria-3-pro-preview",
+    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga"
+  "status": "preview"
 }
