@@ -12,16 +12,24 @@
   "forks": 1903,
   "open_issues": 393,
   "topics": [],
-  "homepage": "https://ai.meta.com/research/sam3/",
+  "homepage": "https://ai.meta.com/sam3/",
   "repo_url": "https://github.com/facebookresearch/sam3",
   "package_urls": [],
   "created_at": "2025-07-17",
   "pushed_at": "2026-11-17",
+  "last_verified": "2026-11-17",
   "archived": false,
   "tags": [
     "python"
   ],
   "sources": [
     "https://github.com/facebookresearch/sam3"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 28,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

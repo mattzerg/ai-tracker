@@ -9,8 +9,10 @@
     "google__gemini-3.1-pro",
     "google__gemini-2.5-pro"
   ],
+  "repo_id": "github__google_adk-python",
   "oss": true,
   "oss_repo": "https://github.com/google/adk-python",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -35,5 +37,6 @@
   "sources": [
     "https://github.com/google/adk-python"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

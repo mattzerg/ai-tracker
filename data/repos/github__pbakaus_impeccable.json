@@ -7,9 +7,9 @@
   "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
   "category": "coding-agent",
   "language": "Rust",
-  "license": "Apache License 2.0",
-  "stars": 120294,
-  "forks": 7234,
+  "license": "Apache-2.0",
+  "stars": 122797,
+  "forks": 7495,
   "open_issues": 56,
   "topics": [
     "agent-skills",
@@ -22,7 +22,8 @@
   "repo_url": "https://github.com/pbakaus/impeccable",
   "package_urls": [],
   "created_at": "2025-11-16",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-06",
+  "last_verified": "2026-12-06",
   "archived": false,
   "tags": [
     "agent-skills",
@@ -30,9 +31,17 @@
     "anti-slop",
     "design",
     "slop",
-    "rust"
+    "rust",
+    "skill"
   ],
   "sources": [
     "https://github.com/pbakaus/impeccable"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache-2.0",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

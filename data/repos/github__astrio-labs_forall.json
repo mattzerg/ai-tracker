@@ -4,7 +4,7 @@
   "owner": "astrio-labs",
   "name": "forall",
   "full_name": "astrio-labs/forall",
-  "description": "Forall (\u2200) is a coding harness from Astrio that helps developers build correct software by generating spec-driven code alongside machine-checkable proofs.",
+  "description": "Forall (∀) is a coding harness from Astrio that helps developers build correct software by generating spec-driven code alongside machine-checkable proofs.",
   "category": "agent-framework",
   "language": "Rust",
   "license": "Apache License 2.0",
@@ -24,6 +24,7 @@
   "package_urls": [],
   "created_at": "2025-07-18",
   "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
   "archived": false,
   "tags": [
     "agent-framework",
@@ -35,5 +36,12 @@
   ],
   "sources": [
     "https://github.com/astrio-labs/forall"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

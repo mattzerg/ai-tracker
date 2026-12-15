@@ -593,4 +593,50 @@ describe("ai-tracker Worker", () => {
     expect(putCount).toBe(2);
     expect(Buffer.from(githubPuts.at(-1).content, "base64").toString("utf8")).toContain("existing café\n");
   });
+
+  it("rejects null/non-object JSON bodies and invalid kind/source without crashing (F13)", async () => {
+    const env = makeEnv();
+    const nullSubmit = await worker.fetch(req("/submit", { method: "POST", body: "null" }), env as any);
+    expect(nullSubmit.status).toBe(400);
+    const nullUpvote = await worker.fetch(req("/upvote", { method: "POST", body: "null" }), env as any);
+    expect(nullUpvote.status).toBe(400);
+    const badKind = await worker.fetch(
+      req("/submit", { method: "POST", body: JSON.stringify({ kind: "evil", source: "https://example.com", turnstile: "ok" }) }),
+      env as any,
+    );
+    expect(badKind.status).toBe(400);
+    const badUrl = await worker.fetch(
+      req("/submit", { method: "POST", body: JSON.stringify({ kind: "event", source: "javascript:alert(1)", turnstile: "ok" }) }),
+      env as any,
+    );
+    expect(badUrl.status).toBe(400);
+  });
+
+  it("fails closed on unparsable rate limits, missing ANTHROPIC_MODEL, and malformed moderator verdict (F14/F15)", async () => {
+    const noModel = { ...makeEnv(), ANTHROPIC_MODEL: "" };
+    const r0 = await worker.fetch(req("/submit", { method: "POST", body: "{}" }), noModel as any);
+    expect(r0.status).toBe(500);
+
+    const badLimit = { ...makeEnv(), RATE_LIMIT_PER_DAY: "not-a-number" };
+    const r1 = await worker.fetch(
+      req("/submit", { method: "POST", body: JSON.stringify({ kind: "event", source: "https://example.com", turnstile: "ok" }) }),
+      badLimit as any,
+    );
+    expect(r1.status).toBe(500);
+
+    const env = makeEnv();
+    vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") return Response.json({ success: true });
+      if (url === "https://api.anthropic.com/v1/messages") {
+        return Response.json({ content: [{ text: JSON.stringify({ classification: "bogus", confidence: "high" }) }] });
+      }
+      return Response.json({ error: "unexpected" }, { status: 500 });
+    });
+    const r2 = await worker.fetch(
+      req("/submit", { method: "POST", body: JSON.stringify({ kind: "event", source: "https://example.com", turnstile: "ok" }) }),
+      env as any,
+    );
+    expect(r2.status).toBe(500);
+  });
 });

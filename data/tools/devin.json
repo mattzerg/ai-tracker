@@ -11,20 +11,24 @@
     "openai__gpt-5.5"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Core",
       "monthly_usd": 20,
+      "per_seat": false,
       "notes": "Pay-as-you-go after included credits"
     },
     {
       "name": "Team",
       "monthly_usd": 500,
+      "per_seat": false,
       "notes": "Includes 250 ACU credits"
     },
     {
       "name": "Enterprise",
       "monthly_usd": null,
+      "per_seat": false,
       "notes": "Contact sales"
     }
   ],
@@ -45,5 +49,6 @@
   "sources": [
     "https://devin.ai"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

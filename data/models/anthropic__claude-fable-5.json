@@ -14,9 +14,27 @@
   "pricing": {
     "input_per_mtok": 10,
     "output_per_mtok": 50,
-    "as_of": "2026-12-11",
-    "cached_input_per_mtok": 1
+    "as_of": "2026-06-10"
   },
+  "benchmarks": {
+    "arena_elo": 1525,
+    "frontiercode_1_1_main": 0.535,
+    "humaneval": 0.98,
+    "hle_no_tools": 0.645,
+    "math": 0.95,
+    "mmlu": 0.92,
+    "quality_index": 0.99,
+    "swe_bench_pro": 0.8,
+    "swe_bench_verified": 0.95,
+    "terminal_bench": 0.445
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5",
@@ -41,17 +59,5 @@
   "refusal_risk": [
     "cyber",
     "bio"
-  ],
-  "benchmarks": {
-    "arena_elo": 1525,
-    "frontiercode_1_1_main": 0.535,
-    "humaneval": 0.98,
-    "humanitys_last_exam_no_tools": 0.645,
-    "math": 0.95,
-    "mmlu": 0.92,
-    "quality_index": 0.99,
-    "swe_bench_pro": 0.8,
-    "swe_bench_verified": 0.95,
-    "terminal_bench_4_0": 0.445
-  }
+  ]
 }

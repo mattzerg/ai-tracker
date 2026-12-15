@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__google-gemini_gemini-cli",
+  "registry_name": "google-gemini/gemini-cli",
+  "name": "gemini-cli",
+  "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/google-gemini/gemini-cli",
+  "homepage": "https://geminicli.com",
+  "use_count": 109497,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai",
+    "ai-agents",
+    "cli",
+    "gemini",
+    "gemini-api",
+    "mcp-client",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/google-gemini/gemini-cli"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

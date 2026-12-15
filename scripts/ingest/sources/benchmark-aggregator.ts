@@ -102,10 +102,19 @@ export const benchmarkAggregator: Source = {
       return { source: "benchmark-aggregator", warnings, estimatedCostUsd: 0 };
     }
 
-    // Index swfte rows by canonical key.
+    // Index swfte rows by canonical key, skipping malformed rows without crashing.
     const swfteByCanon = new Map<string, SwfteModel>();
     for (const sm of swfteModels) {
-      const slug = sm.modelId.includes("/") ? sm.modelId.split("/").pop()! : sm.slug;
+      if (!sm || typeof sm !== "object") {
+        warnings.push("skipped malformed swfte row");
+        continue;
+      }
+      const rawId = typeof sm.modelId === "string" && sm.modelId.trim() ? sm.modelId : typeof sm.slug === "string" ? sm.slug : "";
+      if (!rawId) {
+        warnings.push("skipped swfte row missing modelId and slug");
+        continue;
+      }
+      const slug = rawId.includes("/") ? rawId.split("/").pop()! : rawId;
       swfteByCanon.set(canonKey(slug), sm);
     }
 

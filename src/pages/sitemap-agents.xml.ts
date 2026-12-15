@@ -1,6 +1,6 @@
 import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
-import { eventSlug, loadEvents, loadModels, loadRepoCandidateQueue, loadRepos, loadTools } from "../lib/data.ts";
+import { eventSlug, loadEvents, loadMcpServers, loadModels, loadRepoCandidateQueue, loadRepos, loadSkills, loadTools } from "../lib/data.ts";
 
 // Companion sitemap for agent-consumable endpoints: JSON twins, Markdown twins,
 // bulk dumps, OG SVGs, feeds, and the MCP advertisement files. The default
@@ -45,6 +45,7 @@ export const GET: APIRoute = ({ site }) => {
   urls.push(urlEntry(`${base}/dump/all.json`, { lastmod: today, changefreq: "daily", priority: 1.0 }));
   urls.push(urlEntry(`${base}/dump/events-30d.json`, { lastmod: today, changefreq: "daily", priority: 1.0 }));
   urls.push(urlEntry(`${base}/feed.xml`, { lastmod: today, changefreq: "daily", priority: 0.9 }));
+  urls.push(urlEntry(`${base}/changes.rss`, { lastmod: today, changefreq: "weekly", priority: 0.8 }));
   urls.push(urlEntry(`${base}/atom.xml`, { lastmod: today, changefreq: "daily", priority: 0.9 }));
   urls.push(urlEntry(`${base}/llms.txt`, { lastmod: today, changefreq: "daily", priority: 0.9 }));
   urls.push(urlEntry(`${base}/llms-full.txt`, { lastmod: today, changefreq: "daily", priority: 0.8 }));
@@ -82,6 +83,16 @@ export const GET: APIRoute = ({ site }) => {
     const lm = r.pushed_at ?? r.created_at ?? today;
     urls.push(urlEntry(`${base}/repos/${r.id}.json`, { lastmod: lm, changefreq: "weekly", priority: 0.7 }));
     urls.push(urlEntry(`${base}/repos/${r.id}.md`, { lastmod: lm, changefreq: "weekly", priority: 0.6 }));
+  }
+  for (const s of loadMcpServers()) {
+    const lm = s.updated_at ?? today;
+    urls.push(urlEntry(`${base}/mcp/${s.id}.json`, { lastmod: lm, changefreq: "weekly", priority: 0.7 }));
+    urls.push(urlEntry(`${base}/mcp/${s.id}.md`, { lastmod: lm, changefreq: "weekly", priority: 0.6 }));
+  }
+  for (const s of loadSkills()) {
+    const lm = s.updated_at ?? today;
+    urls.push(urlEntry(`${base}/skills/${s.id}.json`, { lastmod: lm, changefreq: "weekly", priority: 0.7 }));
+    urls.push(urlEntry(`${base}/skills/${s.id}.md`, { lastmod: lm, changefreq: "weekly", priority: 0.6 }));
   }
 
   // Event detail pages — append-only, never change after creation. Low changefreq,

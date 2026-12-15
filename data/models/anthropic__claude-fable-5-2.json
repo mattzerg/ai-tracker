@@ -15,8 +15,26 @@
     "input_per_mtok": 8,
     "output_per_mtok": 40,
     "cached_input_per_mtok": 0.2,
-    "as_of": "2026-12-11"
+    "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "aa_briefcase_v1_1": 1785,
+    "chartography_no_tools": 0.734,
+    "gdpval_aa_v2_1": 1831,
+    "hle_no_tools": 0.732,
+    "hle_with_tools": 0.742,
+    "osworld": 0.893,
+    "quality_index": 1,
+    "swe_bench_pro": 0.93,
+    "terminal_bench": 0.676
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
@@ -43,16 +61,5 @@
     "frontier_llm",
     "reasoning_extraction",
     "general_harms"
-  ],
-  "benchmarks": {
-    "aa_briefcase_v1_1": 1785,
-    "chartography_no_tools": 0.734,
-    "gdpval_aa_v2_1": 1831,
-    "humanitys_last_exam_no_tools": 0.732,
-    "humanitys_last_exam_with_tools": 0.742,
-    "osworld_2_1_offline_subset": 0.893,
-    "quality_index": 1,
-    "swe_bench_pro": 0.93,
-    "terminal_bench_4_0": 0.676
-  }
+  ]
 }

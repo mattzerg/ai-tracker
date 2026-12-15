@@ -14,9 +14,22 @@
   "license": "open-weights",
   "pricing": {
     "input_per_mtok": 0.14,
-    "output_per_mtok": 1.0,
+    "output_per_mtok": 1,
     "as_of": "2026-12-02"
   },
+  "benchmarks": {
+    "gpqa_diamond": 0.842,
+    "hle_no_tools": 0.474,
+    "mmlu_pro": 0.853,
+    "swe_bench_verified": 0.692
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://qwenlm.github.io/",
     "card": "https://openrouter.ai/models/qwen/qwen3.5-35b-a3b"
@@ -31,11 +44,5 @@
     "https://openrouter.ai/models/qwen/qwen3.5-35b-a3b",
     "https://llm-stats.com/models/qwen3.5-35b-a3b"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "gpqa_diamond": 0.842,
-    "humanitys_last_exam_no_tools": 0.474,
-    "mmlu_pro": 0.853,
-    "swe_bench_verified": 0.692
-  }
+  "status": "ga"
 }

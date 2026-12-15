@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__bojieli_ai-agent-book",
+  "registry_name": "bojieli/ai-agent-book",
+  "name": "ai-agent-book",
+  "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/bojieli/ai-agent-book",
+  "use_count": 60550,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent",
+    "agent-memory",
+    "ai-agent",
+    "book",
+    "coding-agent",
+    "context-engineering",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/bojieli/ai-agent-book"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

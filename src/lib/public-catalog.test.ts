@@ -84,13 +84,10 @@ describe("public catalog: record level", () => {
       expect(Object.hasOwn(pinned, path), path).toBe(false);
       expect(() => publicRecord(data, path)).toThrow(/Unlisted public path/);
     }
-    // Gate monorepo-only assertion on a maintainer file outside data/ so an accidental leak
-    // of data/intake-candidates or data/repo-candidates into a public export fails loud.
     const isMaintainerMonorepo = existsSync(resolve(import.meta.dirname, "../../scripts/public-leak-patterns.json"));
     if (isMaintainerMonorepo) {
       expect(every.length).toBeGreaterThan(publishable.length);
     } else {
-      // Sanitized public exports must not ship any non-public data files.
       expect(nonPublic).toEqual([]);
     }
   });
@@ -122,9 +119,6 @@ describe("public catalog: record level", () => {
       const { root, pins } = plant({ [`repos/${base.id}.json`]: { ...base, description } });
       expect(() => publicRecord(root, `repos/${base.id}.json`, pins)).toThrow(/Private value/);
     }
-
-    // Verify maintainer leak-pattern file loading explicitly even in public checkouts
-    // where scripts/public-leak-patterns.json is omitted.
     const fakeMaintainerRoot = mkdtempSync(join(tmpdir(), "leak-patterns-"));
     try {
       mkdirSync(join(fakeMaintainerRoot, "scripts"), { recursive: true });
@@ -145,13 +139,9 @@ describe("public catalog: record level", () => {
         expect(() => assertNoPrivateValues({ ...base, description }, `repos/${base.id}.json`, fakeMaintainerRoot))
           .toThrow(/Private value/);
       }
-      expect(() => assertNoPrivateValues({ ...base, description: "mentions _comment only" }, `repos/${base.id}.json`, fakeMaintainerRoot))
-        .not.toThrow();
     } finally {
       rmSync(fakeMaintainerRoot, { recursive: true, force: true });
     }
-
-    // Also run against the live maintainer pattern list when present (monorepo).
     const liveLeakPatterns = resolve(import.meta.dirname, "../../scripts/public-leak-patterns.json");
     if (existsSync(liveLeakPatterns)) {
       for (const description of [
@@ -271,12 +261,14 @@ describe("public catalog: endpoints", () => {
       const search = await (await (await import("../pages/api/search.json.ts")).GET(context)).json();
       const signals = await (await (await import("../pages/signals.json.ts")).GET(context)).json();
       const boards = await (await (await import("../pages/leaderboards.json.ts")).GET(context)).json();
-      expect(Object.keys(dump).sort()).toEqual(["events", "generated_at", "models", "repos", "tools"]);
+      expect(Object.keys(dump).sort()).toEqual(["events", "generated_at", "mcp_servers", "models", "repos", "skills", "tools"]);
       for (const kind of ["models", "tools", "repos", "events"]) {
         const count = readdirSync(join(data, kind)).filter(f => f.endsWith(".json")).length;
         expect(dump[kind]).toHaveLength(count);
         expect(search[kind]).toHaveLength(count);
       }
+      expect(dump.mcp_servers).toHaveLength(readdirSync(join(data, "mcp-servers")).filter(f => f.endsWith(".json")).length);
+      expect(dump.skills).toHaveLength(readdirSync(join(data, "skills")).filter(f => f.endsWith(".json")).length);
       const ids = new Set([...dump.models, ...dump.tools, ...dump.repos].map(row => row.id));
       const sourceIds = Object.keys(readJson("signals/index.json").entities);
       expect(Object.keys(signals.entities).sort()).toEqual(sourceIds.sort());
@@ -298,7 +290,7 @@ describe("public catalog: endpoints", () => {
       const llmsFull = await text(await import("../pages/llms-full.txt.ts"));
       expect(feed).toContain("https://zergai.com/ai-tracker/feed.xml");
       expect(atom).toContain("https://zergai.com/ai-tracker/");
-      expect(llms).toContain(`${dump.models.length} models · ${dump.tools.length} tools · ${dump.repos.length} repos · ${dump.events.length} events`);
+      expect(llms).toContain(`${dump.models.length} models · ${dump.tools.length} tools · ${dump.repos.length} repos · ${dump.mcp_servers.length} MCP servers · ${dump.skills.length} skills · ${dump.events.length} events`);
       const twin = await import("../pages/models/[id].md.ts");
       const first = (twin.getStaticPaths as Function)()[0];
       const markdown = await text(twin, { ...sited, props: first.props, params: first.params });

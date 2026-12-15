@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__headroomlabs-ai_headroom",
+  "registry_name": "headroomlabs-ai/headroom",
+  "name": "headroom",
+  "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/headroomlabs-ai/headroom",
+  "homepage": "https://docs.headroomlabs.ai/docs",
+  "use_count": 81270,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent",
+    "ai",
+    "anthropic",
+    "claude-code",
+    "compression",
+    "context-engineering",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/headroomlabs-ai/headroom"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -15,6 +15,20 @@
     "output_per_mtok": 0.41,
     "as_of": "2026-05-10"
   },
+  "benchmarks": {
+    "aime_2025": 0.893,
+    "gpqa_diamond": 0.799,
+    "hle_no_tools": 0.198,
+    "mmlu_pro": 0.85,
+    "swe_bench_verified": 0.678,
+    "terminal_bench": 0.377
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://deepseek.com",
     "docs": "https://api-docs.deepseek.com/quick_start/pricing"
@@ -29,13 +43,5 @@
     "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
     "https://llm-stats.com/models/deepseek-v3.2-exp"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "aime_2025": 0.893,
-    "gpqa_diamond": 0.799,
-    "humanitys_last_exam_no_tools": 0.198,
-    "mmlu_pro": 0.85,
-    "swe_bench_verified": 0.678,
-    "terminal_bench": 0.377
-  }
+  "status": "ga"
 }

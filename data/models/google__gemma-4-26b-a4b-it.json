@@ -17,6 +17,18 @@
     "output_per_mtok": 0.255,
     "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "gpqa_diamond": 0.823,
+    "hle_no_tools": 0.172,
+    "mmlu_pro": 0.826
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemma-4-26b-a4b-it"
@@ -28,10 +40,5 @@
     "https://openrouter.ai/models/google/gemma-4-26b-a4b-it",
     "https://llm-stats.com/models/gemma-4-26b-a4b-it"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "gpqa_diamond": 0.823,
-    "humanitys_last_exam_no_tools": 0.172,
-    "mmlu_pro": 0.826
-  }
+  "status": "ga"
 }

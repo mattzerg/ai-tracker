@@ -13,8 +13,18 @@
   "pricing": {
     "input_per_mtok": 2.5,
     "output_per_mtok": 10,
-    "as_of": "2026-12-11"
+    "as_of": "2026-05-10"
   },
+  "benchmarks": {
+    "aime_2025": 0.9,
+    "mmlu": 0.855,
+    "mmlu_pro": 0.712
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://cohere.com",
     "docs": "https://docs.cohere.com/docs/models"
@@ -30,10 +40,5 @@
     "https://cohere.com/research/papers/command-a-technical-report.pdf",
     "https://llm-stats.com/models/command-a"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "aime_2025": 0.9,
-    "mmlu": 0.855,
-    "mmlu_pro": 0.712
-  }
+  "status": "ga"
 }

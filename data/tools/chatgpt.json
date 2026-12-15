@@ -12,10 +12,12 @@
     "openai__gpt-5.4-mini"
   ],
   "oss": false,
+  "last_verified": "2022-11-30",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Plus",
@@ -35,6 +37,7 @@
     {
       "name": "Enterprise",
       "monthly_usd": null,
+      "per_seat": false,
       "notes": "Contact sales"
     }
   ],
@@ -57,5 +60,6 @@
     "https://chatgpt.com",
     "https://openai.com/index/chatgpt/"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2026-06-16",
   "pushed_at": "2026-11-20",
+  "last_verified": "2026-11-20",
   "archived": false,
   "tags": [
     "python"
   ],
   "sources": [
     "https://github.com/google-research/tabfm"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 25,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

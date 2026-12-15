@@ -4,7 +4,7 @@
   "owner": "ruvnet",
   "name": "RuView",
   "full_name": "ruvnet/RuView",
-  "description": "\u03c0 RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection \u2014 all without a single pixel of video.",
+  "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
   "category": "mcp",
   "language": "Rust",
   "license": "MIT License",
@@ -37,6 +37,7 @@
   "package_urls": [],
   "created_at": "2025-06-07",
   "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
   "archived": false,
   "tags": [
     "claude",
@@ -49,5 +50,12 @@
   ],
   "sources": [
     "https://github.com/ruvnet/RuView"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

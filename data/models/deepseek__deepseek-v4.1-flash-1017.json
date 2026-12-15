@@ -12,11 +12,21 @@
   ],
   "license": "mit",
   "pricing": {
-    "input_per_mtok": 0.3,
-    "output_per_mtok": 1.2,
-    "cached_input_per_mtok": 0.006,
-    "as_of": "2026-12-11"
+    "input_per_mtok": 0.02,
+    "output_per_mtok": 0.2,
+    "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "hle_no_tools": 0.426,
+    "terminal_bench": 0.423
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://api-docs.deepseek.com/",
     "card": "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017"
@@ -28,12 +38,7 @@
   ],
   "sources": [
     "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017",
-    "https://llm-stats.com/models/deepseek-v4.1-flash-1017",
-    "https://api-docs.deepseek.com/quick_start/pricing"
+    "https://llm-stats.com/models/deepseek-v4.1-flash-1017"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "humanitys_last_exam_no_tools": 0.426,
-    "terminal_bench_4_0": 0.423
-  }
+  "status": "ga"
 }

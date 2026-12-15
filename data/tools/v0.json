@@ -10,10 +10,12 @@
     "openai__gpt-5.5"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Premium",
@@ -28,6 +30,7 @@
     {
       "name": "Enterprise",
       "monthly_usd": null,
+      "per_seat": false,
       "notes": "Contact sales"
     }
   ],
@@ -48,5 +51,6 @@
   "sources": [
     "https://v0.app"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

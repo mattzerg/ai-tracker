@@ -15,12 +15,20 @@ function pricingEqualByValues(
   a: Model["pricing"] | undefined | null,
   b: Model["pricing"] | undefined | null,
 ): boolean {
+  if (a === b) return true;
   if (!a || !b) return false;
   return (
     a.input_per_mtok === b.input_per_mtok &&
     a.output_per_mtok === b.output_per_mtok &&
     (a.cached_input_per_mtok ?? null) === (b.cached_input_per_mtok ?? null)
   );
+}
+
+function pricingTiersEqual(
+  a: Model["pricing_tiers"] | undefined,
+  b: Model["pricing_tiers"] | undefined,
+): boolean {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 }
 
 /**
@@ -49,35 +57,49 @@ export function mergeBenchmarks(
 /** Merge a proposed model into an existing one. Existing curated fields win for supplementary sources. */
 export function mergeModel(existing: Model, proposed: Model, opts: MergeOpts): Model {
   const auth = opts.trust === "authoritative";
-  const pick = <T>(cur: T | undefined, next: T | undefined): T | undefined =>
-    auth ? (next ?? cur) : (cur ?? next);
-  const pricingTiers = pick(existing.pricing_tiers, proposed.pricing_tiers);
-  const pricingTiersAsOf = pick(existing.pricing_tiers_as_of, proposed.pricing_tiers_as_of);
-  const tokenMultiplier = pick(existing.token_multiplier, proposed.token_multiplier);
-  const refusalRisk = pick(existing.refusal_risk, proposed.refusal_risk);
-  return {
+  const existingHasTiers = Boolean(existing.pricing_tiers?.length);
+  const proposedHasTiers = Boolean(proposed.pricing_tiers?.length);
+
+  let pricing: Model["pricing"] = existing.pricing;
+  let pricing_tiers = existing.pricing_tiers;
+  let pricing_tiers_as_of = existing.pricing_tiers_as_of;
+
+  if (auth && proposedHasTiers) {
+    pricing = null;
+    if (!pricingTiersEqual(existing.pricing_tiers, proposed.pricing_tiers)) {
+      pricing_tiers = proposed.pricing_tiers;
+      pricing_tiers_as_of = proposed.pricing_tiers_as_of ?? existing.pricing_tiers_as_of;
+    }
+  } else if (auth && proposed.pricing !== undefined && proposed.pricing !== null) {
+    // Authoritative flat pricing replaces existing flat (or tiered) pricing.
+    pricing = pricingEqualByValues(existing.pricing, proposed.pricing) ? existing.pricing : proposed.pricing;
+    pricing_tiers = undefined;
+    pricing_tiers_as_of = undefined;
+  } else if (!auth) {
+    // Supplementary never overwrites tiered pricing with a flat rate (A5) and only fills missing flat pricing.
+    if (existingHasTiers) {
+      pricing = null;
+    } else if (!existing.pricing && proposed.pricing) {
+      pricing = proposed.pricing;
+    } else if (!existing.pricing && !existingHasTiers && proposedHasTiers) {
+      pricing = null;
+      pricing_tiers = proposed.pricing_tiers;
+      pricing_tiers_as_of = proposed.pricing_tiers_as_of;
+    }
+  }
+
+  const merged: Model = {
     ...existing,
     // Name: keep existing curated form; supplementary sources never override.
     name: existing.name,
     // Released: prefer existing if it's already set; supplementary may fill gaps.
     released: existing.released ?? proposed.released,
-    // Context/output windows: authoritative sources may correct stale heuristic values; supplementary fills gaps.
-    context_window: pick(existing.context_window, proposed.context_window) ?? null,
-    output_window: pick(existing.output_window, proposed.output_window) ?? null,
+    // Context: same — fill if missing.
+    context_window: existing.context_window ?? proposed.context_window,
+    output_window: existing.output_window ?? proposed.output_window,
     // Modalities: always union — multiple sources expose different modality info.
     modalities: unionStrings(existing.modalities, proposed.modalities) as Model["modalities"],
-    // Pricing: if values match, keep existing as_of (avoid daily churn). Otherwise use proposed if authoritative,
-    // else only adopt if existing has none.
-    pricing:
-      pricingEqualByValues(existing.pricing, proposed.pricing)
-        ? existing.pricing
-        : auth
-          ? proposed.pricing ?? existing.pricing
-          : existing.pricing ?? proposed.pricing,
-    ...(pricingTiers !== undefined ? { pricing_tiers: pricingTiers } : {}),
-    ...(pricingTiersAsOf !== undefined ? { pricing_tiers_as_of: pricingTiersAsOf } : {}),
-    ...(tokenMultiplier !== undefined ? { token_multiplier: tokenMultiplier } : {}),
-    ...(refusalRisk !== undefined ? { refusal_risk: refusalRisk } : {}),
+    pricing,
     // License: authoritative sources can correct a stale curated value (e.g. supplementary
     // aggregator marked a proprietary model "open-weights"); supplementary only fills gaps.
     license: auth ? proposed.license ?? existing.license : existing.license ?? proposed.license,
@@ -90,12 +112,23 @@ export function mergeModel(existing: Model, proposed: Model, opts: MergeOpts): M
     // Benchmarks: union by key — supplementary fills missing scores, authoritative
     // overwrites. (Previously omitted here, so proposed benchmarks were dropped.)
     benchmarks: mergeBenchmarks(existing.benchmarks, proposed.benchmarks, auth),
-    // Signals: latest-wins. The signals source recomputes the full summary each
-    // run, so a present proposal replaces the prior one; absent proposal keeps existing.
+    performance: proposed.performance ?? existing.performance,
+    capability_flags: existing.capability_flags || proposed.capability_flags
+      ? { ...(existing.capability_flags ?? {}), ...(proposed.capability_flags ?? {}) }
+      : undefined,
+    last_verified: proposed.last_verified ?? existing.last_verified,
     signals: proposed.signals ?? existing.signals,
     // Links: shallow merge (proposed only fills missing keys).
     links: { ...proposed.links, ...existing.links },
   };
+  if (pricing_tiers?.length) {
+    merged.pricing_tiers = pricing_tiers;
+    merged.pricing_tiers_as_of = pricing_tiers_as_of;
+  } else {
+    delete merged.pricing_tiers;
+    delete merged.pricing_tiers_as_of;
+  }
+  return merged;
 }
 
 export function mergeTool(existing: Tool, proposed: Tool, opts: MergeOpts): Tool {
@@ -105,6 +138,11 @@ export function mergeTool(existing: Tool, proposed: Tool, opts: MergeOpts): Tool
     name: existing.name,
     released: existing.released ?? proposed.released,
     built_on_models: unionStrings(existing.built_on_models, proposed.built_on_models),
+    built_on_models_history: proposed.built_on_models_history ?? existing.built_on_models_history,
+    repo_id: existing.repo_id ?? proposed.repo_id,
+    last_verified: proposed.last_verified ?? existing.last_verified,
+    radar_ring: existing.radar_ring ?? proposed.radar_ring,
+    security: proposed.security ?? existing.security,
     pricing_tiers: auth && proposed.pricing_tiers.length ? proposed.pricing_tiers : existing.pricing_tiers,
     free_tier: existing.free_tier,
     modalities: unionStrings(existing.modalities, proposed.modalities) as Tool["modalities"],
@@ -137,6 +175,10 @@ export function mergeRepo(existing: Repo, proposed: Repo, opts: MergeOpts): Repo
     package_urls: unionStrings(existing.package_urls, proposed.package_urls),
     created_at: existing.created_at ?? proposed.created_at,
     pushed_at: proposed.pushed_at ?? existing.pushed_at,
+    last_verified: proposed.last_verified ?? existing.last_verified,
+    tool_id: existing.tool_id ?? proposed.tool_id,
+    radar_ring: existing.radar_ring ?? proposed.radar_ring,
+    security: proposed.security ?? existing.security,
     archived: proposed.archived ?? existing.archived,
     tags: unionStrings(existing.tags, proposed.tags),
     sources: unionStrings(existing.sources, proposed.sources),

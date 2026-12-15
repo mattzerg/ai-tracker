@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { homedir } from "node:os";
 import { loadModels, loadRepos, loadTools } from "../../src/lib/data.ts";
 import { signalsIndexSchema, type Signals } from "../../schemas/index.ts";
-import { buildAliasIndex, extractMentions, githubUrlToRepoId, githubUrlsIn, htmlToText } from "./lib/normalize.ts";
+import { buildAliasIndex, canonicalGithubRepoUrl, extractMentions, githubUrlToRepoId, githubUrlsIn, htmlToText } from "./lib/normalize.ts";
 import { scoreMentions, type RawMention } from "./lib/score.ts";
 
 // Local signal miner. Reads personal/public corpora, normalizes references onto
@@ -66,7 +66,9 @@ function main(): void {
   const addDiscovery = (url: string, source: string) => {
     const id = githubUrlToRepoId(url);
     if (!id || trackedIds.has(id)) return; // already tracked → not a candidate
-    const d = discovery.get(id) ?? { url, repo_id: id, count: 0, sources: new Set<string>() };
+    // Always publish only the canonical repo root URL so private bookmark paths/queries never leak (B1).
+    const safeUrl = canonicalGithubRepoUrl(url) ?? url;
+    const d = discovery.get(id) ?? { url: safeUrl, repo_id: id, count: 0, sources: new Set<string>() };
     d.count++; d.sources.add(source); discovery.set(id, d);
   };
 

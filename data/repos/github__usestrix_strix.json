@@ -38,6 +38,7 @@
   "package_urls": [],
   "created_at": "2025-08-05",
   "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
   "archived": false,
   "tags": [
     "agent-security",
@@ -65,5 +66,12 @@
   ],
   "sources": [
     "https://github.com/usestrix/strix"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

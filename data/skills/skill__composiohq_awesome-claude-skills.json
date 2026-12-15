@@ -1,0 +1,36 @@
+{
+  "kind": "skill",
+  "id": "skill__composiohq_awesome-claude-skills",
+  "name": "awesome-claude-skills",
+  "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+  "category": "agent-skill",
+  "source_repo": "https://github.com/ComposioHQ/awesome-claude-skills",
+  "installs": 81112,
+  "compatible_agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity"
+  ],
+  "license": null,
+  "updated_at": "2026-09-18",
+  "tags": [
+    "skill",
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "automation",
+    "claude",
+    "claude-code"
+  ],
+  "sources": [
+    "https://github.com/ComposioHQ/awesome-claude-skills"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": 88,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -11,15 +11,33 @@ import { isJunkRepo } from "./sources/github-repos.ts";
 // Tuned to lift the tracked-repo count materially while keeping awesome-lists,
 // toy projects, and stale repos out of the published set.
 
+function parseMinStars(raw: string | undefined): number {
+  if (raw == null || raw.trim() === "") return 10_000;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed < 0 || !Number.isInteger(parsed)) {
+    throw new Error(`Invalid AUTO_PROMOTE_MIN_STARS="${raw}": expected a non-negative integer`);
+  }
+  return parsed;
+}
+
+function parsePromoteLimit(raw: string | undefined): number | undefined {
+  if (raw == null || raw.trim() === "") return undefined;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed < 0 || !Number.isInteger(parsed)) {
+    throw new Error(`Invalid AUTO_PROMOTE_LIMIT="${raw}": expected a non-negative integer`);
+  }
+  return parsed;
+}
+
 // Star floor for auto-promotion. Configurable so the bar can be tuned without a
 // code change; defaults conservative (public dataset). 10k keeps the auto-set
 // high-signal and comfortably past the coverage target.
-const MIN_STARS = Number(process.env.AUTO_PROMOTE_MIN_STARS ?? 10_000);
+const MIN_STARS = parseMinStars(process.env.AUTO_PROMOTE_MIN_STARS);
 const MAX_AGE_DAYS = 400; // pushed within ~13 months → actively maintained
 
 // Optional cap: promote only the top-N by stars, queue the rest. Used to prove a
 // small batch before mass production. Unset = no cap.
-const PROMOTE_LIMIT = process.env.AUTO_PROMOTE_LIMIT ? Number(process.env.AUTO_PROMOTE_LIMIT) : undefined;
+const PROMOTE_LIMIT = parsePromoteLimit(process.env.AUTO_PROMOTE_LIMIT);
 
 // Description-corroboration: GitHub topic tags are self-assigned and noisy, so a
 // repo can be returned for an AI topic (e.g. "mcp") while being unrelated infra

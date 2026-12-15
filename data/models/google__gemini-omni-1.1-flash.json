@@ -17,6 +17,10 @@
     "output_per_mtok": 9,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
@@ -26,8 +30,7 @@
     "multimodal"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/gemini-omni-1.1-flash",
-    "https://ai.google.dev/gemini-api/docs/deprecations"
+    "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
   ],
-  "status": "deprecated"
+  "status": "ga"
 }

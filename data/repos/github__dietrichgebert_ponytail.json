@@ -1,0 +1,46 @@
+{
+  "kind": "repo",
+  "id": "github__dietrichgebert_ponytail",
+  "owner": "DietrichGebert",
+  "name": "ponytail",
+  "full_name": "DietrichGebert/ponytail",
+  "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+  "category": "skill",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 205707,
+  "forks": 11858,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor-rules",
+    "developer-tools",
+    "llm",
+    "prompt-engineering",
+    "yagni"
+  ],
+  "homepage": "https://ponytail.dev",
+  "repo_url": "https://github.com/DietrichGebert/ponytail",
+  "package_urls": [],
+  "created_at": "2026-06-12",
+  "pushed_at": "2026-11-22",
+  "last_verified": "2026-11-22",
+  "archived": false,
+  "tags": [
+    "skill",
+    "agent-skills"
+  ],
+  "sources": [
+    "https://github.com/DietrichGebert/ponytail"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 23,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

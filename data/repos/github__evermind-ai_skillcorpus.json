@@ -4,7 +4,7 @@
   "owner": "EverMind-AI",
   "name": "SkillCorpus",
   "full_name": "EverMind-AI/SkillCorpus",
-  "description": "Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora\u2014with retrieval and evaluation tooling included.",
+  "description": "Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora—with retrieval and evaluation tooling included.",
   "category": "rag",
   "language": "Python",
   "license": "Apache License 2.0",
@@ -38,6 +38,7 @@
   "package_urls": [],
   "created_at": "2026-08-11",
   "pushed_at": "2026-11-26",
+  "last_verified": "2026-11-26",
   "archived": false,
   "tags": [
     "agent-memory",
@@ -50,5 +51,12 @@
   ],
   "sources": [
     "https://github.com/EverMind-AI/SkillCorpus"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 19,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

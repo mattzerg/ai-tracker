@@ -8,17 +8,21 @@ import {
   signalsIndexSchema,
   eventSchema,
   influencerListSchema,
+  mcpServerSchema,
   modelSchema,
   repoCandidateQueueSchema,
   repoSchema,
+  skillSchema,
   toolSchema,
   type ConcordSummary,
   type Event,
   type InfluencerList,
+  type McpServer,
   type Model,
   type RepoCandidateQueue,
   type Repo,
   type SignalsIndex,
+  type Skill,
   type Tool,
 } from "../../schemas/index.ts";
 
@@ -55,6 +59,8 @@ function loadJsonDir<T>(dir: string, parse: (raw: unknown, file: string) => T): 
 let _models: Model[] | null = null;
 let _tools: Tool[] | null = null;
 let _repos: Repo[] | null = null;
+let _mcpServers: McpServer[] | null = null;
+let _skills: Skill[] | null = null;
 let _repoCandidateQueue: RepoCandidateQueue | null = null;
 let _events: Event[] | null = null;
 
@@ -169,6 +175,28 @@ export function loadRepoCandidateQueue(): RepoCandidateQueue {
   return queue;
 }
 
+export function loadMcpServers(): McpServer[] {
+  if (CACHE_DATA && _mcpServers) return [..._mcpServers];
+  const servers = loadJsonDir("mcp-servers", (raw, file) => {
+    const r = mcpServerSchema.safeParse(raw);
+    if (!r.success) throw new Error(`mcp-servers/${file}: ${r.error.message}`);
+    return r.data;
+  }).sort((a, b) => (b.use_count ?? -1) - (a.use_count ?? -1) || a.name.localeCompare(b.name));
+  if (CACHE_DATA) _mcpServers = servers;
+  return [...servers];
+}
+
+export function loadSkills(): Skill[] {
+  if (CACHE_DATA && _skills) return [..._skills];
+  const skills = loadJsonDir("skills", (raw, file) => {
+    const r = skillSchema.safeParse(raw);
+    if (!r.success) throw new Error(`skills/${file}: ${r.error.message}`);
+    return r.data;
+  }).sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name));
+  if (CACHE_DATA) _skills = skills;
+  return [...skills];
+}
+
 export function loadEvents(): Event[] {
   if (CACHE_DATA && _events) return [..._events];
   const events = loadJsonDir("events", (raw, file) => {
@@ -188,8 +216,14 @@ export function eventSlug(e: Event): string {
   return `${e.date}__${e.entity}__${e.type}`;
 }
 
-export function entityById(id: string): Model | Tool | Repo | undefined {
-  return loadModels().find((m) => m.id === id) ?? loadTools().find((t) => t.id === id) ?? loadRepos().find((r) => r.id === id);
+export function entityById(id: string): Model | Tool | Repo | McpServer | Skill | undefined {
+  return (
+    loadModels().find((m) => m.id === id) ??
+    loadTools().find((t) => t.id === id) ??
+    loadRepos().find((r) => r.id === id) ??
+    loadMcpServers().find((s) => s.id === id) ??
+    loadSkills().find((sk) => sk.id === id)
+  );
 }
 
 /**

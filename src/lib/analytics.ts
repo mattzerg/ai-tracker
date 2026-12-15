@@ -18,7 +18,9 @@ export const EVENTS = [
   "search_filter_change",
   "search_zero_recovery",
   "picker_recommend",
+  "picker_copy_cli",
   "compare_view",
+  "compare_share_url",
   "entity_view",
   "agent_endpoint_click", // human clicked a JSON / MD / clone / dump link
   "submit_start",

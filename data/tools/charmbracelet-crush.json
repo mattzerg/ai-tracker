@@ -10,8 +10,10 @@
     "openai__gpt-5.4",
     "google__gemini-2.5-pro"
   ],
+  "repo_id": "github__charmbracelet_crush",
   "oss": true,
   "oss_repo": "https://github.com/charmbracelet/crush",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -35,5 +37,6 @@
   "sources": [
     "https://github.com/charmbracelet/crush"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

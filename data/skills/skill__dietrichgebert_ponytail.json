@@ -1,0 +1,34 @@
+{
+  "kind": "skill",
+  "id": "skill__dietrichgebert_ponytail",
+  "name": "ponytail",
+  "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+  "category": "agent-skill",
+  "source_repo": "https://github.com/DietrichGebert/ponytail",
+  "installs": 205707,
+  "compatible_agents": [
+    "claude-code",
+    "cursor"
+  ],
+  "license": "MIT",
+  "updated_at": "2026-11-22",
+  "tags": [
+    "skill",
+    "agent-skills",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor-rules"
+  ],
+  "sources": [
+    "https://github.com/DietrichGebert/ponytail"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 23,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

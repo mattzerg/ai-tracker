@@ -4,7 +4,7 @@
   "name": "Llama 4 Maverick",
   "provider": "meta",
   "released": "2025-04-05",
-  "context_window": 1048576,
+  "context_window": 10000000,
   "output_window": 16384,
   "modalities": [
     "text",
@@ -16,6 +16,16 @@
     "output_per_mtok": 0.6,
     "as_of": "2026-05-11"
   },
+  "benchmarks": {
+    "mmlu_pro": 0.805,
+    "gpqa_diamond": 0.698
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.llama.com",
     "docs": "https://www.llama.com/"
@@ -23,16 +33,12 @@
   "tags": [
     "open-weights",
     "multimodal",
-    "long-context"
+    "very-long-context"
   ],
   "sources": [
     "https://www.llama.com/",
     "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
     "https://openrouter.ai/api/v1/models"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "mmlu_pro": 0.805,
-    "gpqa_diamond": 0.698
-  }
+  "status": "ga"
 }

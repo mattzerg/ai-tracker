@@ -377,7 +377,14 @@ const repoCategories = Array.from(new Set([...loadRepos().map((r) => r.category)
         }
       }
 
-      form.addEventListener("input", refresh);
+      let submitStarted = false;
+      form.addEventListener("input", () => {
+        if (!submitStarted) {
+          submitStarted = true;
+          if (window.aitrack) window.aitrack("submit_start", { kind: kind.value });
+        }
+        refresh();
+      });
       kind.addEventListener("change", refresh);
       refresh();
 

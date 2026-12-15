@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__nvidia_skillspector",
+  "registry_name": "NVIDIA/SkillSpector",
+  "name": "SkillSpector",
+  "description": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/NVIDIA/SkillSpector",
+  "homepage": "https://docs.nvidia.com/skills/scanning-agent-skills",
+  "use_count": 28451,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent-security",
+    "agent-skills",
+    "agentic-ai",
+    "ai-security",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/NVIDIA/SkillSpector"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

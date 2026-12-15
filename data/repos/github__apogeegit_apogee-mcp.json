@@ -1,0 +1,40 @@
+{
+  "kind": "repo",
+  "id": "github__apogeegit_apogee-mcp",
+  "owner": "ApogeeGIT",
+  "name": "apogee-mcp",
+  "full_name": "ApogeeGIT/apogee-mcp",
+  "description": "Bulk-launch and manage ads across many Meta, TikTok and Snapchat ad accounts for agencies.",
+  "category": "mcp",
+  "language": null,
+  "license": null,
+  "stars": null,
+  "forks": null,
+  "topics": [
+    "mcp",
+    "mcp-server"
+  ],
+  "homepage": "https://www.apogee.ad/developers/mcp/",
+  "repo_url": "https://github.com/ApogeeGIT/apogee-mcp",
+  "package_urls": [],
+  "created_at": null,
+  "pushed_at": null,
+  "last_verified": "2026-12-15",
+  "tool_id": "mcp-apogeegit-apogee-mcp",
+  "archived": false,
+  "tags": [
+    "mcp",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/ApogeeGIT/apogee-mcp",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": null,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

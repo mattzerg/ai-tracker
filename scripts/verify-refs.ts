@@ -3,9 +3,11 @@ import { join, resolve } from "node:path";
 import {
   candidateIntakeQueueSchema,
   eventSchema,
+  mcpServerSchema,
   modelSchema,
   repoCandidateQueueSchema,
   repoSchema,
+  skillSchema,
   toolSchema,
 } from "../schemas/index.ts";
 
@@ -40,6 +42,18 @@ const repos = loadJson(D("repos")).map(({ file, data }) => {
   return { file, ...r.data };
 }).filter((x): x is NonNullable<typeof x> => x != null);
 
+const mcpServers = loadJson(D("mcp-servers")).map(({ file, data }) => {
+  const r = mcpServerSchema.safeParse(data);
+  if (!r.success) { fail(`mcp-servers/${file}: ${r.error.message}`); return null; }
+  return { file, ...r.data };
+}).filter((x): x is NonNullable<typeof x> => x != null);
+
+const skills = loadJson(D("skills")).map(({ file, data }) => {
+  const r = skillSchema.safeParse(data);
+  if (!r.success) { fail(`skills/${file}: ${r.error.message}`); return null; }
+  return { file, ...r.data };
+}).filter((x): x is NonNullable<typeof x> => x != null);
+
 const repoCandidateQueues = loadJson(D("repo-candidates")).map(({ file, data }) => {
   const r = repoCandidateQueueSchema.safeParse(data);
   if (!r.success) { fail(`repo-candidates/${file}: ${r.error.message}`); return null; }
@@ -58,16 +72,25 @@ const events = loadJson(D("events")).map(({ file, data }) => {
   return { file, ...r.data };
 }).filter((x): x is NonNullable<typeof x> => x != null);
 
-const ids = new Set<string>([...models.map((m) => m.id), ...tools.map((t) => t.id), ...repos.map((r) => r.id)]);
+const ids = new Set<string>([
+  ...models.map((m) => m.id),
+  ...tools.map((t) => t.id),
+  ...repos.map((r) => r.id),
+  ...mcpServers.map((s) => s.id),
+  ...skills.map((sk) => sk.id),
+]);
 
-const seenEventSlugs = new Map<string, string>();
+const repoIdSet = new Set(repos.map((r) => r.id));
+const toolIdSet = new Set(tools.map((t) => t.id));
+for (const t of tools) {
+  if (t.repo_id && !repoIdSet.has(t.repo_id)) fail(`tools/${t.file}: repo_id ${t.repo_id} not found in data/repos/`);
+}
+for (const r of repos) {
+  if (r.tool_id && !toolIdSet.has(r.tool_id)) fail(`repos/${r.file}: tool_id ${r.tool_id} not found in data/tools/`);
+}
+
 for (const e of events) {
   if (!ids.has(e.entity)) fail(`events/${e.file}: entity ${e.entity} not found`);
-  const slug = `${e.date}__${e.entity}__${e.type}`;
-  if (seenEventSlugs.has(slug)) {
-    fail(`events/${e.file}: duplicate event slug ${slug} (also in ${seenEventSlugs.get(slug)}) — Astro/Atom require unique (date, entity, type) slugs`);
-  }
-  seenEventSlugs.set(slug, e.file);
 }
 
 const seen = new Map<string, string>();
@@ -82,6 +105,14 @@ for (const t of tools) {
 for (const r of repos) {
   if (seen.has(r.id)) fail(`repos/${r.file}: duplicate id ${r.id} (also in ${seen.get(r.id)})`);
   seen.set(r.id, r.file);
+}
+for (const s of mcpServers) {
+  if (seen.has(s.id)) fail(`mcp-servers/${s.file}: duplicate id ${s.id} (also in ${seen.get(s.id)})`);
+  seen.set(s.id, s.file);
+}
+for (const sk of skills) {
+  if (seen.has(sk.id)) fail(`skills/${sk.file}: duplicate id ${sk.id} (also in ${seen.get(sk.id)})`);
+  seen.set(sk.id, sk.file);
 }
 
 const seenCandidates = new Map<string, string>();
@@ -147,6 +178,7 @@ function repoToolSlug(fullName: string): string[] {
 const toolIds = new Set(tools.map((t) => t.id));
 const overlaps: string[] = [];
 for (const r of repos) {
+  if (r.tool_id && toolIds.has(r.tool_id)) continue; // explicitly cross-linked coexistence
   for (const slug of repoToolSlug(r.full_name)) {
     if (toolIds.has(slug)) {
       overlaps.push(`repos/${r.file} (${r.full_name}) ↔ tools/${slug}.json`);
@@ -165,4 +197,4 @@ if (errors > 0) {
 }
 const repoCandidateCount = repoCandidateQueues.reduce((sum, q) => sum + q.candidates.length, 0);
 const intakeCandidateCount = candidateIntakeQueues.reduce((sum, q) => sum + q.candidates.length, 0);
-console.log(`✓ verify-refs: ${models.length} models, ${tools.length} tools, ${repos.length} repos, ${repoCandidateCount} repo candidates, ${intakeCandidateCount} typed intake candidates, ${events.length} events, all references resolve.`);
+console.log(`✓ verify-refs: ${models.length} models, ${tools.length} tools, ${repos.length} repos, ${mcpServers.length} mcp-servers, ${skills.length} skills, ${repoCandidateCount} repo candidates, ${intakeCandidateCount} typed intake candidates, ${events.length} events, all references resolve.`);

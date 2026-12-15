@@ -33,59 +33,81 @@ const prices = models.map((m) => m.pricing?.input_per_mtok).filter((v): v is num
 const ctxs = models.map((m) => m.context_window).filter((v): v is number => v != null);
 const cheapest = prices.length ? Math.min(...prices) : null;
 const longest = ctxs.length ? Math.max(...ctxs) : null;
+const modelById = new Map(models.map((m) => [m.id, m]));
+
+function fmtPrice(v: number | null | undefined): string {
+  if (v == null) return "—";
+  const r = Math.round(v * 1e6) / 1e6;
+  if (r === 0) return "$0";
+  if (r >= 1) return Number.isInteger(r) ? `$${r}` : `$${r.toFixed(2)}`;
+  const s = r.toFixed(4).replace(/0+$/, "");
+  const dec = s.split(".")[1] ?? "";
+  return dec.length < 2 ? `$${r.toFixed(2)}` : `$${s}`;
+}
 ---
 <Base title={`${provider} — ai-tracker`} description={`All ${provider} models tracked by ai-tracker, with pricing, context, and tool adoption.`}>
-  <p><a href={`${siteBase}/providers`}>← Providers</a></p>
-  <h1><ProviderMark provider={provider} size={32} />{provider}</h1>
-  <p>
-    {models.length} model{models.length === 1 ? "" : "s"} · {tools.length} tool{tools.length === 1 ? "" : "s"} built on this provider's models.
-    {cheapest != null ? <> · Cheapest input: <strong>${cheapest}/M</strong></> : null}
+  <p class="back-link"><a href={`${siteBase}/providers`}>← Providers</a></p>
+  <h1 class="prov-heading"><ProviderMark provider={provider} size={32} /><span>{provider}</span></h1>
+  <p class="summary-line">
+    {models.length} model{models.length === 1 ? "" : "s"} · {tools.length} tool{tools.length === 1 ? "" : "s"} built on this provider's models
+    {cheapest != null ? <> · Cheapest input: <strong>{fmtPrice(cheapest)}/M</strong></> : null}
     {longest != null ? <> · Longest context: <strong>{longest.toLocaleString()}</strong></> : null}
   </p>
 
-  <h2>Models</h2>
-  <table class="models">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Released</th>
-        <th>Context</th>
-        <th>$/M in</th>
-        <th>$/M out</th>
-        <th>License</th>
-      </tr>
-    </thead>
-    <tbody>
-      {models.map((m: Model) => (
+  <h2 class="section-head">Models</h2>
+  <div class="table-wrap">
+    <table class="models">
+      <thead>
         <tr>
-          <td><a href={`${siteBase}/models/${m.id}`}>{m.name}</a></td>
-          <td>{m.released ?? "—"}</td>
-          <td class="num">{m.context_window ? m.context_window.toLocaleString() : "—"}</td>
-          <td class="num">{m.pricing?.input_per_mtok ?? "—"}</td>
-          <td class="num">{m.pricing?.output_per_mtok ?? "—"}</td>
-          <td>{m.license}</td>
+          <th>Name</th>
+          <th>Released</th>
+          <th class="num">Context</th>
+          <th class="num">$/M in</th>
+          <th class="num">$/M out</th>
+          <th>License</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {models.map((m: Model) => (
+          <tr>
+            <td class="name-col"><a href={`${siteBase}/models/${m.id}`}>{m.name}</a></td>
+            <td class="rel-col">{m.released ?? "—"}</td>
+            <td class="num">{m.context_window ? m.context_window.toLocaleString() : "—"}</td>
+            <td class="num">{fmtPrice(m.pricing?.input_per_mtok)}</td>
+            <td class="num">{fmtPrice(m.pricing?.output_per_mtok)}</td>
+            <td class="lic-col">{m.license}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   {tools.length > 0 ? (
     <>
-      <h2>Tools built on {provider} models</h2>
-      <ul>
-        {tools.map((t) => <li><a href={`${siteBase}/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}</li>)}
+      <h2 class="section-head">Tools built on {provider} models</h2>
+      <ul class="tool-grid">
+        {tools.map((t) => (
+          <li class="tool-item">
+            <a class="tool-name" href={`${siteBase}/tools/${t.id}`}>{t.name}</a>
+            <span class="tool-meta">{t.vendor} · <span class="cat-pill">{t.category}</span></span>
+          </li>
+        ))}
       </ul>
     </>
   ) : null}
 
   {events.length > 0 ? (
     <>
-      <h2>Recent events</h2>
-      <ul>
+      <h2 class="section-head">Recent events</h2>
+      <ul class="ev-list">
         {events.map((e) => (
-          <li>
-            <code>{e.date}</code> · <strong>{e.type}</strong> ·
-            <a href={`${siteBase}/models/${e.entity}`}>{e.entity}</a> — {e.summary}
+          <li class="ev-row">
+            <code class="ev-date">{e.date}</code>
+            <span class="ev-type" data-type={e.type}>{e.type.replaceAll("_", " ")}</span>
+            <div class="ev-body">
+              <a class="ev-entity" href={`${siteBase}/models/${e.entity}`}>{modelById.get(e.entity)?.name ?? e.entity}</a>
+              <span class="ev-summary">{e.summary}</span>
+            </div>
           </li>
         ))}
       </ul>
@@ -93,9 +115,44 @@ const longest = ctxs.length ? Math.max(...ctxs) : null;
   ) : null}
 
   <style>
-    table.models { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    table.models th, table.models td { padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #eee; }
-    table.models th { background: #f9f9f9; font-weight: 600; }
-    table.models td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .back-link { margin: 0 0 0.75rem; font-size: 0.9rem; }
+    .back-link a { color: var(--muted, #687386); text-decoration: none; font-weight: 600; }
+    .back-link a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .prov-heading { display: flex; align-items: center; gap: 0.2rem; }
+    .summary-line { margin: 0.65rem 0 1.4rem; }
+    .section-head { margin: 1.75rem 0 0.75rem; font-size: 1.35rem; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line, #d8dee8); border-radius: 10px; background: var(--surface, #fff); }
+    table.models { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.91rem; }
+    table.models th, table.models td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    table.models tbody tr:last-child td { border-bottom: none; }
+    table.models tbody tr:hover { background: #f8fafc; }
+    table.models th { background: #f8fafc; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; white-space: nowrap; }
+    table.models th.num, table.models td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.models td.rel-col, table.models td.lic-col { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted, #687386); }
+    table.models td.name-col { white-space: nowrap; }
+    table.models td.name-col a { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    table.models td.name-col a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+    .tool-item { background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 9px; padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .tool-name { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    .tool-name:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .tool-meta { font-size: 0.82rem; color: var(--muted, #687386); }
+    .cat-pill { display: inline-block; background: var(--surface-soft, #f0f3f7); color: #475569; padding: 0.05rem 0.42rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .ev-list { list-style: none; padding: 0; margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; overflow: hidden; }
+    .ev-row { display: grid; grid-template-columns: 6.4rem 6.8rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; padding: 0.65rem 0.95rem; border-bottom: 1px solid #eef2f6; font-size: 0.88rem; }
+    .ev-row:last-child { border-bottom: none; }
+    .ev-date { color: var(--muted, #687386); font-size: 0.83rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ev-type { display: inline-flex; width: fit-content; padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-soft, #f0f3f7); color: #475569; white-space: nowrap; }
+    .ev-type[data-type="released"] { background: var(--accent-soft, #dff3ee); color: var(--accent-strong, #0b4f47); }
+    .ev-type[data-type="price_change"] { background: #fee2e2; color: #b91c1c; }
+    .ev-type[data-type="deprecated"] { background: #fef3c7; color: #92400e; }
+    .ev-body { min-width: 0; }
+    .ev-entity { color: var(--text, #18202f); font-weight: 650; text-decoration: none; margin-right: 0.4rem; }
+    .ev-entity:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .ev-summary { color: #4f5a6d; }
+    @media (max-width: 680px) {
+      .ev-row { grid-template-columns: auto 1fr; row-gap: 0.25rem; }
+      .ev-body { grid-column: 1 / -1; }
+    }
   </style>
 </Base>

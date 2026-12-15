@@ -16,6 +16,13 @@
     "output_per_mtok": 0.6,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://docs.mistral.ai/getting-started/models/models_overview/",
     "card": "https://openrouter.ai/models/mistralai/mistral-small-2603"

@@ -5,7 +5,7 @@
   "provider": "google",
   "released": "2026-11-12",
   "context_window": 1048576,
-  "output_window": 65536,
+  "output_window": 943718,
   "modalities": [
     "text",
     "vision",
@@ -16,9 +16,19 @@
   "pricing": {
     "input_per_mtok": 1.5,
     "output_per_mtok": 7.5,
-    "as_of": "2026-12-11",
-    "cached_input_per_mtok": 0.075
+    "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "chartography_no_tools": 0.666,
+    "osworld": 0.776
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemini-4-hydrogen"
@@ -29,12 +39,7 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-4-hydrogen",
-    "https://llm-stats.com/models/gemini-4-hydrogen",
-    "https://ai.google.dev/gemini-api/docs/pricing"
+    "https://llm-stats.com/models/gemini-4-hydrogen"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "chartography_no_tools": 0.666,
-    "osworld_2_1_offline_subset": 0.776
-  }
+  "status": "ga"
 }

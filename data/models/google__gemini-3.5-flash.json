@@ -18,6 +18,20 @@
     "output_per_mtok": 9,
     "as_of": "2026-06-02"
   },
+  "benchmarks": {
+    "swe_bench_pro": 0.551,
+    "gpqa_diamond": 0.922,
+    "terminal_bench": 0.762,
+    "hle_no_tools": 0.402,
+    "arc_agi_2": 0.721
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://deepmind.google/technologies/gemini/",
     "docs": "https://ai.google.dev/gemini-api/docs/models"
@@ -32,15 +46,7 @@
     "https://ai.google.dev/gemini-api/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/models",
     "https://ai.google.dev/gemini-api/docs/changelog",
-    "https://deepmind.google/models/model-cards/gemini-3-5-flash/",
-    "https://ai.google.dev/gemini-api/docs/deprecations"
+    "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
   ],
-  "status": "deprecated",
-  "benchmarks": {
-    "swe_bench_pro": 0.551,
-    "gpqa_diamond": 0.922,
-    "terminal_bench": 0.762,
-    "hle": 0.402,
-    "arc_agi_2": 0.721
-  }
+  "status": "ga"
 }

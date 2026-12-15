@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__affaan-m_ecc",
+  "registry_name": "affaan-m/ECC",
+  "name": "ECC",
+  "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/affaan-m/ECC",
+  "homepage": "https://ecc.tools",
+  "use_count": 314515,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai-agents",
+    "anthropic",
+    "claude",
+    "claude-code",
+    "developer-tools",
+    "llm",
+    "javascript"
+  ],
+  "sources": [
+    "https://github.com/affaan-m/ECC"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

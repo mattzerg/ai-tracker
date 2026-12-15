@@ -19,7 +19,14 @@ import { openrouter } from "./ingest/sources/openrouter.ts";
 import { benchmarkAggregator } from "./ingest/sources/benchmark-aggregator.ts";
 import { signals } from "./ingest/sources/signals.ts";
 import { xaiModels } from "./ingest/sources/xai-models.ts";
-import type { Event, Model, Repo, Tool } from "../schemas/index.ts";
+import { mcpRegistry } from "./ingest/sources/mcp-registry.ts";
+import { ossInsight } from "./ingest/sources/oss-insight.ts";
+import { lmarenaHf } from "./ingest/sources/lmarena-hf.ts";
+import { skillsEcosystem } from "./ingest/sources/skills-ecosystem.ts";
+import { livebenchSource } from "./ingest/sources/livebench.ts";
+import { swebenchSource } from "./ingest/sources/swebench.ts";
+import { openrouterPerfSource } from "./ingest/sources/openrouter-perf.ts";
+import { eventSchema, modelSchema, repoSchema, toolSchema, type Event, type Model, type Repo, type Tool } from "../schemas/index.ts";
 import type { Source, SourceContext, SourceTrust } from "./ingest/types.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -44,9 +51,25 @@ const SOURCES: Source[] = [
   openrouter,
   githubRepos,
   githubTrending,
+  mcpRegistry,
+  ossInsight,
+  lmarenaHf,
+  livebenchSource,
+  swebenchSource,
+  openrouterPerfSource,
+  skillsEcosystem,
 ];
 
-const MAX_USD = Number(process.env.MAX_INGEST_USD ?? 2);
+function parseMaxUsd(raw: string | undefined): number {
+  if (raw == null || raw.trim() === "") return 2;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`Invalid MAX_INGEST_USD="${raw}": expected a positive finite number`);
+  }
+  return parsed;
+}
+
+const MAX_USD = parseMaxUsd(process.env.MAX_INGEST_USD);
 
 function arg(name: string): boolean {
   return process.argv.includes(`--${name}`);
@@ -92,9 +115,20 @@ async function main() {
   const allWarnings: { source: string; warning: string }[] = [];
   let totalCost = 0;
 
+  const sourceStatuses: Record<string, { status: "ok" | "error"; ms: number; warnings: number; error?: string }> = {};
   for (const src of selectedSources) {
     const t0 = Date.now();
-    const result = await src.run(ctx);
+    let result: Awaited<ReturnType<Source["run"]>>;
+    try {
+      result = await src.run(ctx);
+    } catch (err) {
+      const ms = Date.now() - t0;
+      const msg = err instanceof Error ? err.message : String(err);
+      allWarnings.push({ source: src.id, warning: `source crashed: ${msg}` });
+      sourceStatuses[src.id] = { status: "error", ms, warnings: 1, error: msg };
+      console.warn(`  ! ${src.id} [${src.trust}]: CRASHED (${ms} ms): ${msg}`);
+      continue;
+    }
     const ms = Date.now() - t0;
     const m = result.models?.length ?? 0;
     const t = result.tools?.length ?? 0;
@@ -102,6 +136,7 @@ async function main() {
     const e = result.events?.length ?? 0;
     const cost = result.estimatedCostUsd ?? 0;
     totalCost += cost;
+    sourceStatuses[src.id] = { status: "ok", ms, warnings: result.warnings?.length ?? 0 };
     console.log(`  ${src.id} [${src.trust}]: ${m} models, ${t} tools, ${r} repos, ${e} events, $${cost.toFixed(4)} (${ms} ms)`);
     if (result.models) for (const entry of result.models) proposed.models.push({ entry, trust: src.trust });
     if (result.tools) for (const entry of result.tools) proposed.tools.push({ entry, trust: src.trust });
@@ -122,14 +157,21 @@ async function main() {
   const currentToolById = new Map(currentTools.map((t) => [t.id, t]));
   const currentRepoById = new Map(currentRepos.map((r) => [r.id, r]));
 
-  // Merge each proposed entry against existing (so phantom diffs from supplementary sources collapse).
+  // Merge each proposed entry against existing (so phantom diffs from supplementary sources collapse)
+  // and schema-validate every output before it can reach diff/write.
   const mergedModels: Model[] = [];
   const seenModelIds = new Set<string>();
   for (const { entry, trust } of proposed.models) {
     if (seenModelIds.has(entry.id)) continue;
     seenModelIds.add(entry.id);
     const existing = currentModelById.get(entry.id);
-    mergedModels.push(existing ? mergeModel(existing, entry, { trust }) : entry);
+    const candidate = existing ? mergeModel(existing, entry, { trust }) : entry;
+    const parsed = modelSchema.safeParse(candidate);
+    if (!parsed.success) {
+      allWarnings.push({ source: "schema-gate", warning: `dropped invalid model ${entry.id}: ${parsed.error.issues[0]?.message ?? "invalid"}` });
+      continue;
+    }
+    mergedModels.push(parsed.data);
   }
   const mergedTools: Tool[] = [];
   const seenToolIds = new Set<string>();
@@ -137,7 +179,13 @@ async function main() {
     if (seenToolIds.has(entry.id)) continue;
     seenToolIds.add(entry.id);
     const existing = currentToolById.get(entry.id);
-    mergedTools.push(existing ? mergeTool(existing, entry, { trust }) : entry);
+    const candidate = existing ? mergeTool(existing, entry, { trust }) : entry;
+    const parsed = toolSchema.safeParse(candidate);
+    if (!parsed.success) {
+      allWarnings.push({ source: "schema-gate", warning: `dropped invalid tool ${entry.id}: ${parsed.error.issues[0]?.message ?? "invalid"}` });
+      continue;
+    }
+    mergedTools.push(parsed.data);
   }
   const mergedRepos: Repo[] = [];
   const seenRepoIds = new Set<string>();
@@ -145,7 +193,13 @@ async function main() {
     if (seenRepoIds.has(entry.id)) continue;
     seenRepoIds.add(entry.id);
     const existing = currentRepoById.get(entry.id);
-    mergedRepos.push(existing ? mergeRepo(existing, entry, { trust }) : entry);
+    const candidate = existing ? mergeRepo(existing, entry, { trust }) : entry;
+    const parsed = repoSchema.safeParse(candidate);
+    if (!parsed.success) {
+      allWarnings.push({ source: "schema-gate", warning: `dropped invalid repo ${entry.id}: ${parsed.error.issues[0]?.message ?? "invalid"}` });
+      continue;
+    }
+    mergedRepos.push(parsed.data);
   }
 
   const modelDiff = diffModels(currentModels, mergedModels);
@@ -175,15 +229,18 @@ async function main() {
       if (typeof a !== "number" || typeof b !== "number") continue;
       if (a === b) continue;
       const absDelta = Math.abs(a - b);
-      if (absDelta < 0.01 && Math.abs(absDelta / a) < 0.01) continue;
-      const direction = b > a ? "increased" : "decreased";
-      const pct = Math.abs(((b - a) / a) * 100).toFixed(0);
+      if (a > 0 && absDelta < 0.01 && Math.abs(absDelta / a) < 0.01) continue;
+      if (a === 0 && absDelta < 0.01) continue;
       const tag = field === "input_per_mtok" ? "Input" : "Output";
+      const summary =
+        a === 0
+          ? `${merged.name}: ${tag} price introduced paid pricing from $0/M to $${b}/M.`
+          : `${merged.name}: ${tag} price ${b > a ? "increased" : "decreased"} from $${a}/M to $${b}/M (${Math.abs(((b - a) / a) * 100).toFixed(0)}% change).`;
       synthesizedEvents.push({
         date,
         entity: u.id,
         type: "price_change",
-        summary: `${merged.name}: ${tag} price ${direction} from $${a}/M to $${b}/M (${pct}% change).`,
+        summary,
         delta: { field: `pricing.${field}`, from: a, to: b },
         source,
         submitted_by: "ingest-bot",
@@ -244,7 +301,16 @@ async function main() {
     }
   }
 
-  const allEvents = [...proposed.events, ...synthesizedEvents];
+  const allEventsRaw = [...proposed.events, ...synthesizedEvents];
+  const allEvents: Event[] = [];
+  for (const ev of allEventsRaw) {
+    const parsed = eventSchema.safeParse(ev);
+    if (!parsed.success) {
+      allWarnings.push({ source: "schema-gate", warning: `dropped invalid event for ${ev.entity}: ${parsed.error.issues[0]?.message ?? "invalid"}` });
+      continue;
+    }
+    allEvents.push(parsed.data);
+  }
   if (synthesizedEvents.length) {
     const parts = [
       synthesizedEvents.length - benchEventCount - capEventCount > 0
@@ -274,6 +340,7 @@ async function main() {
         {
           generated_at: ctx.now.toISOString(),
           sources_run: selectedSources.map((s) => s.id),
+          source_statuses: sourceStatuses,
           totals: {
             models: { added: modelDiff.added.length, updated: modelDiff.updated.length, unchanged: modelDiff.unchanged },
             tools: { added: toolDiff.added.length, updated: toolDiff.updated.length, unchanged: toolDiff.unchanged },

@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import { eventsForEntity, loadRepos, loadSkills } from "../../lib/data.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
+import type { Skill } from "../../../schemas/index.ts";
+
+export function getStaticPaths() {
+  return loadSkills().map((s) => ({ params: { id: s.id }, props: { skill: s } }));
+}
+
+interface Props { skill: Skill; }
+const { skill } = Astro.props;
+const events = eventsForEntity(skill.id);
+const linkedRepo = skill.source_repo ? loadRepos().find((r) => r.repo_url === skill.source_repo) ?? null : null;
+const site = requireSite(Astro.site);
+const canonicalUrl = new URL(`${siteBase}/skills/${skill.id}`, site).toString();
+const description = `${skill.name} — agent skill compatible with ${skill.compatible_agents.join(", ")}.`;
+---
+<Base title={`${skill.name} — Agent Skill — ai-tracker`} description={description} canonical={canonicalUrl} ogType="article">
+  <p class="back"><a href={`${siteBase}/skills`}>← Agent Skills</a></p>
+  <section class="detail-hero">
+    <div>
+      <p class="eyebrow">Agent Skill</p>
+      <h1>{skill.name}</h1>
+      <p class="dek">
+        {skill.category} · {skill.license ?? "license n/a"}
+        {skill.radar_ring ? <> · <span class={`ring-badge ring-${skill.radar_ring}`}>{skill.radar_ring}</span></> : null}
+      </p>
+      {skill.description ? <p class="lede">{skill.description}</p> : null}
+      <div class="button-row">
+        {skill.source_repo ? <a class="button primary" href={skill.source_repo} rel="nofollow noopener">Repository</a> : null}
+        <a class="button" href={`${siteBase}/skills/${skill.id}.json`} data-agent-endpoint="skill-json">JSON</a>
+        <a class="button" href={`${siteBase}/skills/${skill.id}.md`} data-agent-endpoint="skill-md">Markdown</a>
+      </div>
+    </div>
+    <aside class="quick panel">
+      <div><span>Compatible agents</span><strong>{skill.compatible_agents.join(", ")}</strong></div>
+      <div><span>License</span><strong>{skill.license ?? "n/a"}</strong></div>
+      <div><span>Radar ring</span><strong>{skill.radar_ring ?? "assess"}</strong></div>
+      <div><span>Security verdict</span><strong>{skill.security?.agent_scan_verdict ?? "unscanned"}</strong></div>
+      {skill.install_cmd ? <div><span>Install</span><code>{skill.install_cmd}</code></div> : null}
+      {linkedRepo ? <div><span>Linked repo</span><a href={`${siteBase}/repos/${linkedRepo.id}`}>{linkedRepo.full_name}</a></div> : null}
+    </aside>
+  </section>
+
+  {skill.tags.length > 0 ? (
+    <section class="panel section-card">
+      <h2>Tags</h2>
+      <div class="pills">{skill.tags.map((t) => <span class="pill">{t}</span>)}</div>
+    </section>
+  ) : null}
+
+  {events.length > 0 ? (
+    <section class="panel section-card">
+      <h2>Timeline</h2>
+      <ul>{events.map((e) => <li><code>{e.date}</code> · <strong>{e.type}</strong> — {e.summary}</li>)}</ul>
+    </section>
+  ) : null}
+
+  <section class="panel section-card">
+    <h2>Sources</h2>
+    <ul>{skill.sources.map((s) => <li><a href={s} rel="nofollow noopener">{s}</a></li>)}</ul>
+  </section>
+
+  <script is:inline define:vars={{ id: skill.id }}>
+    if (window.aitrack) window.aitrack("entity_view", { kind: "skill", id });
+  </script>
+
+  <style>
+    .back { margin: 0 0 1rem; }
+    .detail-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+    .dek { margin: 0.45rem 0 0.9rem; color: var(--text-soft); }
+    .lede { max-width: 680px; margin: 0 0 1.1rem; color: var(--text-soft); }
+    .quick { padding: 1rem; display: grid; gap: 0.75rem; }
+    .quick div { display: grid; gap: 0.2rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line-soft); }
+    .quick div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .quick span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--muted); }
+    .quick strong, .quick code { color: var(--text); overflow-wrap: anywhere; }
+    .section-card { padding: 1rem; margin-top: 1rem; }
+    .section-card h2 { font-size: 1.15rem; margin-bottom: 0.65rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); font-size: 0.8rem; font-weight: 650; }
+    @media (max-width: 860px) { .detail-hero { grid-template-columns: 1fr; } }
+  </style>
+</Base>

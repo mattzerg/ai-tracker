@@ -6,8 +6,10 @@
   "category": "scraping",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__firecrawl_firecrawl",
   "oss": true,
   "oss_repo": "https://github.com/firecrawl/firecrawl",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [],
   "free_tier": true,
   "modalities": [
@@ -25,5 +27,6 @@
   "sources": [
     "https://www.firecrawl.dev"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

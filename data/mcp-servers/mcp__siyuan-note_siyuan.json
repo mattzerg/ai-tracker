@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__siyuan-note_siyuan",
+  "registry_name": "siyuan-note/siyuan",
+  "name": "siyuan",
+  "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/siyuan-note/siyuan",
+  "homepage": "https://b3log.org/siyuan",
+  "use_count": 47492,
+  "requires_auth": null,
+  "license": "GNU Affero General Public License v3.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agentic-ai",
+    "ai-agent",
+    "knowledge-base",
+    "local-first",
+    "markdown",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

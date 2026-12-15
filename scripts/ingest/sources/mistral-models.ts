@@ -9,12 +9,10 @@ interface MistralRow {
   name: string;
   released: string | null;
   contextWindow: number;
-  outputWindow?: number | null;
   modalities: Model["modalities"];
   license: Model["license"];
   inputPerMtok: number;
   outputPerMtok: number;
-  cachedInputPerMtok?: number;
   tags: string[];
   status: Model["status"];
 }
@@ -23,44 +21,6 @@ interface MistralRow {
 // Mistral's published distribution: "proprietary" for La Plateforme-only models,
 // "open-weights" (Apache 2.0) for those with HF weights.
 const KNOWN: MistralRow[] = [
-  {
-    apiId: "mistral-large-4-0",
-    name: "Mistral Large 4",
-    released: "2026-10-06",
-    contextWindow: 1_048_576,
-    outputWindow: 262_144,
-    modalities: ["text", "vision"],
-    license: "proprietary",
-    inputPerMtok: 0.7,
-    outputPerMtok: 2.1,
-    cachedInputPerMtok: 0.07,
-    tags: ["frontier", "long-context"],
-    status: "ga",
-  },
-  {
-    apiId: "mistral-medium-3-5",
-    name: "Mistral Medium 3.5",
-    released: "2026-04-30",
-    contextWindow: 262_144,
-    modalities: ["text", "vision"],
-    license: "proprietary",
-    inputPerMtok: 1.5,
-    outputPerMtok: 7.5,
-    tags: ["balanced", "long-context"],
-    status: "ga",
-  },
-  {
-    apiId: "mistral-small-2603",
-    name: "Mistral Small 4",
-    released: "2026-03-16",
-    contextWindow: 262_144,
-    modalities: ["text", "vision"],
-    license: "apache-2.0",
-    inputPerMtok: 0.15,
-    outputPerMtok: 0.6,
-    tags: ["open-weights", "fast", "long-context"],
-    status: "ga",
-  },
   {
     apiId: "mistral-large-2512",
     name: "Mistral Large 3 2512",
@@ -71,7 +31,7 @@ const KNOWN: MistralRow[] = [
     inputPerMtok: 0.5,
     outputPerMtok: 1.5,
     tags: ["frontier", "long-context"],
-    status: "deprecated",
+    status: "ga",
   },
   {
     apiId: "mistral-medium-3.1",
@@ -83,7 +43,7 @@ const KNOWN: MistralRow[] = [
     inputPerMtok: 0.4,
     outputPerMtok: 2.0,
     tags: ["mid-tier"],
-    status: "retired",
+    status: "deprecated",
   },
   {
     apiId: "codestral-2508",
@@ -95,7 +55,7 @@ const KNOWN: MistralRow[] = [
     inputPerMtok: 0.3,
     outputPerMtok: 0.9,
     tags: ["code", "open-weights"],
-    status: "deprecated",
+    status: "ga",
   },
   {
     apiId: "devstral-2512",
@@ -107,7 +67,7 @@ const KNOWN: MistralRow[] = [
     inputPerMtok: 0.4,
     outputPerMtok: 2.0,
     tags: ["agent", "open-weights"],
-    status: "deprecated",
+    status: "ga",
   },
   {
     apiId: "pixtral-large-2411",
@@ -131,14 +91,13 @@ function toModel(row: MistralRow, now: Date): Model {
     provider: "mistral",
     released: row.released,
     context_window: row.contextWindow,
-    output_window: row.outputWindow ?? null,
+    output_window: null,
     modalities: row.modalities,
     license: row.license,
     pricing: {
       input_per_mtok: row.inputPerMtok,
       output_per_mtok: row.outputPerMtok,
       as_of: now.toISOString().slice(0, 10),
-      ...(row.cachedInputPerMtok != null ? { cached_input_per_mtok: row.cachedInputPerMtok } : {}),
     },
     links: { homepage: HOMEPAGE, docs: DOCS_URL },
     tags: row.tags,

@@ -57,11 +57,25 @@ export function extractMentions(text: string, index: AliasIndex): Map<string, nu
   return hits;
 }
 
+const TRAILING_PUNCT_RE = /[.,;:!?)'"\]]+$/;
+
+// Parse a GitHub URL → canonical owner/repo root URL (strips deep paths, queries, fragments, punctuation).
+export function canonicalGithubRepoUrl(url: string): string | null {
+  const m = url.match(/github\.com\/([^/\s#?]+)\/([^/\s#?]+)/i);
+  if (!m) return null;
+  const owner = m[1].replace(TRAILING_PUNCT_RE, "");
+  const repo = m[2].replace(TRAILING_PUNCT_RE, "").replace(/\.git$/i, "");
+  if (!owner || !repo) return null;
+  return `https://github.com/${owner}/${repo}`;
+}
+
 // Parse a GitHub URL → tracker repo id (mirrors github-repos.ts repoId()).
 export function githubUrlToRepoId(url: string): string | null {
-  const m = url.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+  const canon = canonicalGithubRepoUrl(url);
+  if (!canon) return null;
+  const m = canon.match(/github\.com\/([^/]+)\/([^/]+)$/i);
   if (!m) return null;
-  const tail = `${m[1]}_${m[2]}`.toLowerCase().replace(/\.git$/, "").replace(/[^a-z0-9._-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  const tail = `${m[1]}_${m[2]}`.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
   return `github__${tail}`;
 }
 
@@ -75,7 +89,9 @@ export function htmlToText(html: string): string {
     .replace(/\s+/g, " ");
 }
 
-// Extract all GitHub repo URLs from text (for discovery).
+// Extract all GitHub repo URLs from text (for discovery), stripping trailing sentence punctuation.
 export function githubUrlsIn(text: string): string[] {
-  return Array.from(text.matchAll(/https?:\/\/github\.com\/[^/\s"'<>)]+\/[^/\s"'<>)]+/gi)).map((m) => m[0]);
+  return Array.from(text.matchAll(/https?:\/\/github\.com\/[^/\s"'<>)]+\/[^/\s"'<>)]+/gi))
+    .map((m) => m[0].replace(TRAILING_PUNCT_RE, ""))
+    .filter(Boolean);
 }

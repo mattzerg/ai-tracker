@@ -90,6 +90,9 @@ for (const rel of [
   "models.html",
   "tools.html",
   "repos.html",
+  "mcp.html",
+  "skills.html",
+  "security.html",
   "changes.html",
   "compare.html",
   "explorer.html",
@@ -130,6 +133,7 @@ for (const rel of ["about.html", "robots.txt"]) {
   }
 }
 checkText("feed.xml", ["<rss", "<item"]);   // feed.xml is RSS 2.0
+checkText("changes.rss", ["<rss", "<item"]); // weekly changes digest RSS 2.0
 checkText("atom.xml", ["<feed", "<entry"]); // atom.xml is the Atom feed
 checkText("sitemap-agents.xml", ["<urlset", "<url>"]);
 
@@ -159,6 +163,20 @@ if (m) {
 }
 const r = firstId("repos");
 if (r) checkJson(`repos/${r}.json`, ["id", "full_name"], {});
+const mcpId = firstId("mcp");
+if (mcpId) {
+  checkHtml(`mcp/${mcpId}.html`);
+  checkJson(`mcp/${mcpId}.json`, ["id", "name", "registry_name"], {});
+  if (!fileExists(`mcp/${mcpId}.md`)) fail(`twin mcp/${mcpId}.md`, "missing markdown twin");
+  else ok(`twin mcp/${mcpId}.md`);
+}
+const skId = firstId("skills");
+if (skId) {
+  checkHtml(`skills/${skId}.html`);
+  checkJson(`skills/${skId}.json`, ["id", "name", "compatible_agents"], {});
+  if (!fileExists(`skills/${skId}.md`)) fail(`twin skills/${skId}.md`, "missing markdown twin");
+  else ok(`twin skills/${skId}.md`);
+}
 // candidates queue is a different shape (not an entity record)
 const candidates = JSON.parse(readDist("repos/candidates.json") ?? "null")?.candidates;
 if (Array.isArray(candidates) && candidates.length === 0) ok("candidate rows excluded");

@@ -1,0 +1,41 @@
+{
+  "kind": "tool",
+  "id": "mcp-apexai-academy-sample-agents",
+  "name": "academy.apexai/apex-ai-academy",
+  "vendor": "ApexAI-Academy",
+  "category": "mcp",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__apexai-academy_sample-agents",
+  "oss": true,
+  "oss_repo": "https://github.com/ApexAI-Academy/sample-agents",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Open-source MCP server"
+    }
+  ],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://apexai.academy/developers/",
+    "docs": "https://github.com/ApexAI-Academy/sample-agents"
+  },
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/ApexAI-Academy/sample-agents",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

@@ -16,6 +16,7 @@
     "output_per_mtok": 0.18,
     "as_of": "2026-12-01"
   },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://www.llama.com/",
     "card": "https://openrouter.ai/models/meta-llama/llama-guard-4-12b"

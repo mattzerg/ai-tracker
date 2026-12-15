@@ -45,6 +45,22 @@ export const modelPricingTierSchema = z.object({
 // Provider-bespoke benchmarks (cursorbench, xbow_visual_acuity, gdpval_aa, etc.)
 // also welcome — providers often publish their own evals before academic ones.
 // The renderer formats by heuristic (>1 = score, ≤1 = fraction).
+export const modelPerformanceSchema = z.object({
+  ttft_ms: z.number().nonnegative().nullable().optional(),
+  throughput_tps: z.number().positive().nullable().optional(),
+  measured_at: isoDate,
+  provider_endpoint: z.string().min(1).optional(),
+  source: url,
+});
+
+export const modelCapabilityFlagsSchema = z.object({
+  structured_outputs: z.boolean().optional(),
+  prompt_caching: z.boolean().optional(),
+  tool_use: z.boolean().optional(),
+  reasoning_effort: z.boolean().optional(),
+  computer_use: z.boolean().optional(),
+});
+
 export const modelBenchmarksSchema = z.record(z.string(), z.number());
 
 export const modelSchema = z.object({
@@ -76,6 +92,10 @@ export const modelSchema = z.object({
   }).optional(),
   pricing_tiers_as_of: isoDate.optional(),
   benchmarks: modelBenchmarksSchema.optional(),
+  performance: modelPerformanceSchema.optional(),
+  capability_flags: modelCapabilityFlagsSchema.optional(),
+  last_verified: isoDate.optional(),
+  freshness_sla_days: z.number().int().positive().optional(),
   links: z.object({
     homepage: url.optional(),
     docs: url.optional(),

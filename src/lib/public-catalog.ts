@@ -27,15 +27,19 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 export type Shape = true | { [field: string]: Shape } | readonly [Shape];
 
 /** Catalog directories whose pinned records may be published. */
-export const PUBLIC_DIRS = ["models", "tools", "repos", "events"] as const;
+export const PUBLIC_DIRS = ["models", "tools", "repos", "events", "mcp-servers", "skills"] as const;
 /** Single data files that may be published (after projection). */
 export const PUBLIC_FILES = ["signals/index.json", "influencers.json"] as const;
 
 const fields = (names: string): Record<string, true> =>
   Object.fromEntries(names.split(" ").map(name => [name, true]));
 const strings = [true] as const;
-const benchmarks = fields("aa_briefcase_v1_1 aime_2025 arc_agi_2 arena_elo chartography_no_tools frontiercode_1_1_main gdpval_aa_v2_1 gpqa_diamond hle humaneval humanitys_last_exam_no_tools humanitys_last_exam_with_tools math mmlu mmlu_pro osworld osworld_2_1_offline_subset quality_index swe_bench_pro swe_bench_verified terminal_bench terminal_bench_4_0");
+const benchmarks = fields("aa_briefcase_v1_1 aime_2025 arc_agi_2 arena_elo chartography_no_tools frontiercode_1_1_main gdpval_aa_v2_1 gpqa_diamond hle hle_no_tools hle_with_tools humaneval humanitys_last_exam_no_tools humanitys_last_exam_with_tools livebench math mmlu mmlu_pro osworld osworld_2_1_offline_subset quality_index swe_bench_pro swe_bench_verified terminal_bench terminal_bench_4_0");
 const prices = fields("input_per_mtok output_per_mtok cached_input_per_mtok");
+const securityShape = {
+  ...fields("openssf_scorecard license_spdx last_commit_days agent_scan_verdict runs_code_on_install scanned_at scanner notes evidence_url"),
+  permission_footprint: strings,
+};
 
 // Signals: aggregate score, newsletter counts and the public newsletter
 // mentions only. Bookmarks, shares, self-email and Instagram signal types have
@@ -48,22 +52,39 @@ const signalShape = {
 
 export const PUBLIC_SHAPES: Record<string, Shape> = {
   models: {
-    ...fields("kind id name provider released context_window output_window license status pricing_tiers_as_of"),
+    ...fields("kind id name provider released context_window output_window license status pricing_tiers_as_of last_verified freshness_sla_days"),
     pricing: { ...prices, as_of: true },
     pricing_tiers: [{ ...prices, ...fields("max_prompt_tokens_inclusive min_prompt_tokens_exclusive") }],
+    performance: fields("ttft_ms throughput_tps measured_at provider_endpoint source"),
+    capability_flags: fields("structured_outputs prompt_caching tool_use reasoning_effort computer_use"),
     links: fields("homepage docs card paper"), benchmarks, tags: strings, sources: strings, modalities: strings,
     signals: signalShape,
   },
   tools: {
-    ...fields("kind id name vendor category released oss oss_repo free_tier pricing_notes status status_notes"),
+    ...fields("kind id name vendor category released oss oss_repo repo_id free_tier pricing_notes status status_notes radar_ring last_verified"),
     built_on_models: strings, modalities: strings, tags: strings, sources: strings,
+    built_on_models_history: [{ ...fields("date source"), models: strings }],
     pricing_tiers: [fields("name monthly_usd annual_usd per_seat notes")],
     license: fields("name source notes"), links: fields("homepage docs pricing changelog"),
+    security: securityShape,
     signals: signalShape,
   },
   repos: {
-    ...fields("kind id owner name full_name description category language license stars forks open_issues homepage repo_url created_at pushed_at archived"),
+    ...fields("kind id owner name full_name description category language license stars forks open_issues homepage repo_url created_at pushed_at last_verified tool_id archived radar_ring"),
     topics: strings, tags: strings, sources: strings, package_urls: strings,
+    security: securityShape,
+    signals: signalShape,
+  },
+  "mcp-servers": {
+    ...fields("kind id registry_name name description category repo_url homepage package_registry use_count requires_auth license updated_at radar_ring"),
+    transport: strings, tags: strings, sources: strings,
+    security: securityShape,
+    signals: signalShape,
+  },
+  skills: {
+    ...fields("kind id name description category source_repo install_cmd pinned_sha installs license updated_at radar_ring"),
+    compatible_agents: strings, tags: strings, sources: strings,
+    security: securityShape,
     signals: signalShape,
   },
   events: {
@@ -180,7 +201,7 @@ function checkSignal(id: string, signal: unknown): void {
 
 export type Pins = Record<string, string>;
 const defaultPins: Pins = records;
-const entityDirs = ["models", "tools", "repos"] as const;
+const entityDirs = ["models", "tools", "repos", "mcp-servers", "skills"] as const;
 
 export function isPublicPath(path: string): boolean {
   const [dir, file, ...rest] = path.split("/");

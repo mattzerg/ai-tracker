@@ -13,6 +13,11 @@
   ],
   "license": "proprietary",
   "pricing": null,
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/lyria-3-pro-preview"
@@ -20,12 +25,10 @@
   "tags": [
     "frontier",
     "long-context",
-    "audio-gen",
-    "preview"
+    "audio-gen"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/lyria-3-pro-preview",
-    "https://ai.google.dev/gemini-api/docs/deprecations"
+    "https://openrouter.ai/models/google/lyria-3-pro-preview"
   ],
-  "status": "preview"
+  "status": "ga"
 }

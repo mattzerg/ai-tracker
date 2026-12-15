@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "id": "posthog-mcp",
+  "name": "PostHog MCP",
+  "vendor": "PostHog",
+  "category": "monitoring",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/PostHog/posthog",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": true,
+  "pricing_notes": "Generous free tier for product analytics and session replay; MCP server included.",
+  "modalities": [
+    "text",
+    "vision",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://posthog.com",
+    "docs": "https://posthog.com/docs/model-context-protocol"
+  },
+  "tags": [
+    "mcp",
+    "analytics",
+    "session-replay",
+    "observability"
+  ],
+  "sources": [
+    "https://posthog.com",
+    "https://posthog.com/docs/model-context-protocol"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

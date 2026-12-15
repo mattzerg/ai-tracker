@@ -80,29 +80,36 @@ function git(repoRoot: string, args: string[]): string {
   });
 }
 
-function tryGitShowHead(repoRoot: string, relPath: string): string | null {
+function tryGitShowHead(repoRoot: string, gitRelPath: string): string | null {
   try {
-    return git(repoRoot, ["show", `HEAD:${relPath}`]);
+    return git(repoRoot, ["show", `HEAD:${gitRelPath}`]);
   } catch {
     return null;
   }
 }
 
+function stripPrefix(gitPath: string, prefix: string): string {
+  if (prefix && gitPath.startsWith(prefix)) return gitPath.slice(prefix.length);
+  return gitPath;
+}
+
 export function filterTimestampOnlyDiffs(repoRoot: string): FilterResult {
   const root = resolve(repoRoot);
+  const prefix = git(root, ["rev-parse", "--show-prefix"]).trim();
   const modifiedRaw = git(root, ["diff", "--name-only", "--", "data/"]).trim();
-  const modifiedFiles = modifiedRaw ? modifiedRaw.split(/\r?\n/).filter(Boolean) : [];
+  const modifiedGitPaths = modifiedRaw ? modifiedRaw.split(/\r?\n/).filter(Boolean) : [];
 
   const restoredTimestampOnly: string[] = [];
   const realCatalogChanges: string[] = [];
   const nonCatalogChanges: string[] = [];
 
-  for (const relPath of modifiedFiles) {
+  for (const gitRelPath of modifiedGitPaths) {
+    const relPath = stripPrefix(gitRelPath, prefix);
     const absPath = resolve(root, relPath);
     let reverted = false;
 
     if (relPath.endsWith(".json") && existsSync(absPath)) {
-      const headContent = tryGitShowHead(root, relPath);
+      const headContent = tryGitShowHead(root, gitRelPath);
       if (headContent !== null) {
         try {
           const workContent = readFileSync(absPath, "utf8");
@@ -132,7 +139,8 @@ export function filterTimestampOnlyDiffs(repoRoot: string): FilterResult {
     ...CATALOG_PATHS,
   ]).trim();
   const untrackedFiles = untrackedRaw ? untrackedRaw.split(/\r?\n/).filter(Boolean) : [];
-  for (const relPath of untrackedFiles) {
+  for (const rawRel of untrackedFiles) {
+    const relPath = stripPrefix(rawRel, prefix);
     if (!realCatalogChanges.includes(relPath)) {
       realCatalogChanges.push(relPath);
     }

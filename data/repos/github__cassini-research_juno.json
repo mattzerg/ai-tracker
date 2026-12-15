@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2026-05-27",
   "pushed_at": "2026-10-13",
+  "last_verified": "2026-10-13",
   "archived": false,
   "tags": [
     "python"
   ],
   "sources": [
     "https://github.com/Cassini-Research/Juno"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 63,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

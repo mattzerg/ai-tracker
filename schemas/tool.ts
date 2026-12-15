@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { entityId, isoDate, slug, url } from "./common.ts";
+import { radarRingSchema, securitySchema } from "./security.ts";
 import { signalsSchema } from "./signals.ts";
 
 export const toolCategorySchema = z.enum([
@@ -28,6 +29,8 @@ export const toolCategorySchema = z.enum([
   "sales",
   "support",
   "ops",
+  "mcp",
+  "skill",
   "other",
 ]);
 
@@ -47,8 +50,19 @@ export const toolSchema = z.object({
   category: toolCategorySchema,
   released: isoDate.nullable(),
   built_on_models: z.array(entityId).default([]),
+  built_on_models_history: z
+    .array(
+      z.object({
+        date: isoDate,
+        models: z.array(entityId),
+        source: url,
+      }),
+    )
+    .optional(),
+  repo_id: entityId.optional(),
   oss: z.boolean(),
   oss_repo: url.optional(),
+  last_verified: isoDate.optional(),
   pricing_tiers: z.array(toolPricingTierSchema).default([]),
   free_tier: z.boolean().nullable(),
   pricing_notes: z.string().optional(),
@@ -72,6 +86,8 @@ export const toolSchema = z.object({
   sources: z.array(url).min(1),
   status: z.enum(["beta", "ga", "deprecated", "shut-down"]).nullable().default("ga"),
   status_notes: z.string().optional(),
+  radar_ring: radarRingSchema.optional(),
+  security: securitySchema.optional(),
   signals: signalsSchema.optional(),
 });
 

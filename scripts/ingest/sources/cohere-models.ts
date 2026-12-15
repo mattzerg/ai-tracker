@@ -18,16 +18,6 @@ interface CohereRow {
 
 const KNOWN: CohereRow[] = [
   {
-    apiId: "command-a-plus",
-    name: "Command A+",
-    released: "2026-09-22",
-    contextWindow: 192_000,
-    outputWindow: 64_000,
-    inputPerMtok: 0.3,
-    outputPerMtok: 1.5,
-    tags: ["enterprise", "rag", "budget"],
-  },
-  {
     apiId: "command-a",
     name: "Command A",
     released: "2025-03-13",

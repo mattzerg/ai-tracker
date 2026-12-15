@@ -542,6 +542,7 @@ function toolMatchesFilters(
     parsed.languages.length > 0 ||
     parsed.eventTypes.length > 0 ||
     parsed.licenseClasses.length > 0 ||
+    parsed.licenseLiterals.length > 0 ||
     parsed.contextTiers.length > 0;
 
   if (hasExclusiveOtherFacet) return false;
@@ -605,6 +606,7 @@ function eventMatchesFilters(
     parsed.languages.length > 0 ||
     parsed.categories.length > 0 ||
     parsed.licenseClasses.length > 0 ||
+    parsed.licenseLiterals.length > 0 ||
     parsed.contextTiers.length > 0 ||
     parsed.toolFlags.length > 0;
 

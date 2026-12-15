@@ -9,8 +9,10 @@
     "openai__gpt-5.4",
     "openai__gpt-5.4-mini"
   ],
+  "repo_id": "github__assafelovic_gpt-researcher",
   "oss": true,
   "oss_repo": "https://github.com/assafelovic/gpt-researcher",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -35,5 +37,6 @@
   "sources": [
     "https://github.com/assafelovic/gpt-researcher"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

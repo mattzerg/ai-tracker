@@ -1,0 +1,41 @@
+{
+  "kind": "tool",
+  "id": "mcp-datadubai-dubai-real-estate-dld",
+  "name": "ae.datadubai/dubai-real-estate",
+  "vendor": "datadubai",
+  "category": "mcp",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__datadubai_dubai-real-estate-dld",
+  "oss": true,
+  "oss_repo": "https://github.com/datadubai/dubai-real-estate-dld",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Open-source MCP server"
+    }
+  ],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://datadubai.ae/mcp/",
+    "docs": "https://github.com/datadubai/dubai-real-estate-dld"
+  },
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/datadubai/dubai-real-estate-dld",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__cherryhq_cherry-studio",
+  "registry_name": "CherryHQ/cherry-studio",
+  "name": "cherry-studio",
+  "description": "Your AI workspace for models, agents, and productivity.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/CherryHQ/cherry-studio",
+  "homepage": "https://cherryai.com",
+  "use_count": 54038,
+  "requires_auth": null,
+  "license": "GNU Affero General Public License v3.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent-skills",
+    "agent-workspace",
+    "agentic-workspace",
+    "ai-agents",
+    "ai-models",
+    "ai-productivity",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/CherryHQ/cherry-studio"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

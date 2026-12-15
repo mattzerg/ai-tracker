@@ -17,6 +17,7 @@
     "output_per_mtok": 0.26,
     "as_of": "2026-12-02"
   },
+  "last_verified": "2026-12-02",
   "links": {
     "docs": "https://qwenlm.github.io/",
     "card": "https://openrouter.ai/models/qwen/qwen3.5-flash-02-23"

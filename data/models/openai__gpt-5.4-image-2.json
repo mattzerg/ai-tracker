@@ -13,10 +13,16 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 8.0,
-    "output_per_mtok": 15.0,
+    "input_per_mtok": 8,
+    "output_per_mtok": 15,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://openai.com/api/pricing/",
     "card": "https://openrouter.ai/models/openai/gpt-5.4-image-2"

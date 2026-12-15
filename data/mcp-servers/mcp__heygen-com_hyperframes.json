@@ -1,0 +1,38 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__heygen-com_hyperframes",
+  "registry_name": "heygen-com/hyperframes",
+  "name": "hyperframes",
+  "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/heygen-com/hyperframes",
+  "homepage": "https://hyperframes.studio",
+  "use_count": 96504,
+  "requires_auth": null,
+  "license": "Apache-2.0",
+  "updated_at": "2026-12-06",
+  "tags": [
+    "mcp",
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "ai-video",
+    "ai-video-editor",
+    "animation",
+    "typescript",
+    "skill"
+  ],
+  "sources": [
+    "https://github.com/heygen-com/hyperframes"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache-2.0",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -15,6 +15,14 @@
     "output_per_mtok": 15,
     "as_of": "2026-05-10"
   },
+  "benchmarks": {
+    "arena_elo": 1330,
+    "humaneval": 0.889,
+    "math": 0.847,
+    "mmlu": 0.892,
+    "quality_index": 0.87
+  },
+  "last_verified": "2026-05-10",
   "links": {},
   "tags": [],
   "sources": [
@@ -22,12 +30,5 @@
     "https://docs.x.ai/developers/migration/may-15-retirement",
     "https://www.swfte.com/ai/leaderboard"
   ],
-  "status": "retired",
-  "benchmarks": {
-    "arena_elo": 1330,
-    "humaneval": 0.889,
-    "math": 0.847,
-    "mmlu": 0.892,
-    "quality_index": 0.87
-  }
+  "status": "retired"
 }

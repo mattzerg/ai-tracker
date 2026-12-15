@@ -4,7 +4,7 @@
   "owner": "johannships",
   "name": "reels-engine",
   "full_name": "johannships/reels-engine",
-  "description": "Automated short-form video machine: trend research \u2192 scripts vs a craft bible \u2192 HeyGen avatar clone \u2192 Remotion graphics \u2192 frame-level QA gate \u2192 Telegram approval. MIT.",
+  "description": "Automated short-form video machine: trend research → scripts vs a craft bible → HeyGen avatar clone → Remotion graphics → frame-level QA gate → Telegram approval. MIT.",
   "category": "workflow-automation",
   "language": "TypeScript",
   "license": "MIT License",
@@ -24,6 +24,7 @@
   "package_urls": [],
   "created_at": "2026-07-04",
   "pushed_at": "2026-10-19",
+  "last_verified": "2026-10-19",
   "archived": false,
   "tags": [
     "ai",
@@ -36,5 +37,12 @@
   ],
   "sources": [
     "https://github.com/johannships/reels-engine"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 57,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

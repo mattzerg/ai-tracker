@@ -16,6 +16,13 @@
     "output_per_mtok": 0.6468,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://api-docs.deepseek.com/",
     "card": "https://openrouter.ai/models/deepseek/deepseek-v4-flash-vision-exp"
@@ -27,8 +34,7 @@
     "budget"
   ],
   "sources": [
-    "https://openrouter.ai/models/deepseek/deepseek-v4-flash-vision-exp",
-    "https://api-docs.deepseek.com/quick_start/pricing"
+    "https://openrouter.ai/models/deepseek/deepseek-v4-flash-vision-exp"
   ],
-  "status": "retired"
+  "status": "ga"
 }

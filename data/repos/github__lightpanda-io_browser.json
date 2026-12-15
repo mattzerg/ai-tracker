@@ -26,6 +26,7 @@
   "package_urls": [],
   "created_at": "2023-02-07",
   "pushed_at": "2026-09-21",
+  "last_verified": "2026-09-21",
   "archived": false,
   "tags": [
     "browser-automation",
@@ -39,5 +40,12 @@
   ],
   "sources": [
     "https://github.com/lightpanda-io/browser"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 85,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

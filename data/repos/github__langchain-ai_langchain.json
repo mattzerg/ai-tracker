@@ -41,6 +41,8 @@
   ],
   "created_at": "2022-10-17",
   "pushed_at": "2026-09-21",
+  "last_verified": "2026-09-21",
+  "tool_id": "langchain-ai-langchain",
   "archived": false,
   "tags": [
     "agents",
@@ -66,5 +68,12 @@
   ],
   "sources": [
     "https://github.com/langchain-ai/langchain"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 85,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

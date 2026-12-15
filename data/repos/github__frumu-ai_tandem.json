@@ -1,0 +1,40 @@
+{
+  "kind": "repo",
+  "id": "github__frumu-ai_tandem",
+  "owner": "frumu-ai",
+  "name": "tandem",
+  "full_name": "frumu-ai/tandem",
+  "description": "Remote MCP server for Tandem docs, install guides, SDKs, workflows, and agent setup help.",
+  "category": "mcp",
+  "language": null,
+  "license": null,
+  "stars": null,
+  "forks": null,
+  "topics": [
+    "mcp",
+    "mcp-server"
+  ],
+  "homepage": "https://github.com/frumu-ai/tandem",
+  "repo_url": "https://github.com/frumu-ai/tandem",
+  "package_urls": [],
+  "created_at": null,
+  "pushed_at": null,
+  "last_verified": "2026-12-15",
+  "tool_id": "mcp-frumu-ai-tandem",
+  "archived": false,
+  "tags": [
+    "mcp",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/frumu-ai/tandem",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": null,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

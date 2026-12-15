@@ -9,10 +9,12 @@
     "openai__gpt-5.3-codex"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Bundled with ChatGPT Plus/Pro/Team/Enterprise",
-      "monthly_usd": null
+      "monthly_usd": null,
+      "per_seat": false
     }
   ],
   "free_tier": false,
@@ -31,5 +33,6 @@
   "sources": [
     "https://openai.com/codex"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

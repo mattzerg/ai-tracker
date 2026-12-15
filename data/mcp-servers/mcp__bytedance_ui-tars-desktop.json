@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__bytedance_ui-tars-desktop",
+  "registry_name": "bytedance/UI-TARS-desktop",
+  "name": "UI-TARS-desktop",
+  "description": "The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/bytedance/UI-TARS-desktop",
+  "use_count": 39594,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-10-09",
+  "tags": [
+    "mcp",
+    "agent",
+    "agent-tars",
+    "browser-use",
+    "computer-use",
+    "cowork",
+    "gui-agent",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/bytedance/UI-TARS-desktop"
+  ],
+  "radar_ring": "hold",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 67,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__alibaba_page-agent",
+  "registry_name": "alibaba/page-agent",
+  "name": "page-agent",
+  "description": "JavaScript in-page GUI agent. Control web interfaces with natural language.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/alibaba/page-agent",
+  "homepage": "https://alibaba.github.io/page-agent/",
+  "use_count": 29785,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-30",
+  "tags": [
+    "mcp",
+    "agent",
+    "ai",
+    "ai-agents",
+    "browser-automation",
+    "javascript",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/alibaba/page-agent"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 15,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

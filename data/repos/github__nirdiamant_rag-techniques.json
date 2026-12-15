@@ -36,6 +36,7 @@
   "package_urls": [],
   "created_at": "2024-07-13",
   "pushed_at": "2026-11-02",
+  "last_verified": "2026-11-02",
   "archived": false,
   "tags": [
     "agentic-rag",
@@ -48,5 +49,12 @@
   ],
   "sources": [
     "https://github.com/NirDiamant/RAG_Techniques"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 43,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

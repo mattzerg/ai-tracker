@@ -17,6 +17,7 @@ const { tool } = Astro.props;
 const quality = qualityForTool(tool, new Date());
 const signals = tool.signals ?? null;
 const events = eventsForEntity(tool.id);
+const linkedRepo = tool.repo_id ? entityById(tool.repo_id) : null;
 const builtOn = tool.built_on_models
   .map((id) => entityById(id))
   .filter((m): m is NonNullable<ReturnType<typeof entityById>> => m != null);
@@ -90,6 +91,18 @@ function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string
         <span>Open source</span>
         <strong>{tool.oss ? "yes" : "no"}</strong>
       </div>
+      {tool.radar_ring ? (
+        <div>
+          <span>Radar ring</span>
+          <strong><span class={`ring-badge ring-${tool.radar_ring}`}>{tool.radar_ring}</span></strong>
+        </div>
+      ) : null}
+      {linkedRepo ? (
+        <div>
+          <span>Linked repo</span>
+          <a href={`${siteBase}/repos/${linkedRepo.id}`}>{linkedRepo.name}</a>
+        </div>
+      ) : null}
       <div>
         <span>Freshness</span>
         <strong>{freshness.label}</strong>
@@ -170,6 +183,10 @@ function entityLabel(entity: NonNullable<ReturnType<typeof entityById>>): string
     <h2>Sources</h2>
     <ul class="sources">{tool.sources.map((s) => <li><a href={s} rel="nofollow noopener">{s}</a></li>)}</ul>
   </section>
+
+  <script is:inline define:vars={{ id: tool.id }}>
+    if (window.aitrack) window.aitrack("entity_view", { kind: "tool", id });
+  </script>
 
   <style>
     .back { margin: 0 0 1rem; }

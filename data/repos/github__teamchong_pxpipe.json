@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2026-05-20",
   "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
   "archived": false,
   "tags": [
     "typescript"
   ],
   "sources": [
     "https://github.com/teamchong/pxpipe"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

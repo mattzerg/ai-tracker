@@ -36,40 +36,69 @@ const freeCount = tools.filter((t) => t.free_tier).length;
 const vendors = new Set(tools.map((t) => t.vendor));
 ---
 <Base title={`${category} — ai-tracker`} description={`All ${category} AI tools tracked, with OSS share, free-tier availability, and underlying model adoption.`}>
-  <p><a href={`${siteBase}/categories`}>← Categories</a></p>
+  <p class="back-link"><a href={`${siteBase}/categories`}>← Categories</a></p>
   <h1>{category}</h1>
-  <p>
+  <p class="summary-line">
     {tools.length} tool{tools.length === 1 ? "" : "s"} · {vendors.size} vendor{vendors.size === 1 ? "" : "s"}
     · {ossCount} OSS · {freeCount} with free tier
   </p>
 
-  <h2>Tools</h2>
-  <ul>
+  <h2 class="section-head">Tools</h2>
+  <ul class="tool-grid">
     {tools.map((t) => (
-      <li>
-        <a href={`${siteBase}/tools/${t.id}`}>{t.name}</a> · {t.vendor}
-        {t.oss ? " · OSS" : ""}{t.free_tier ? " · free tier" : ""}
+      <li class="tool-card">
+        <a class="tool-name" href={`${siteBase}/tools/${t.id}`}>{t.name}</a>
+        <div class="tool-meta">{t.vendor}</div>
+        {(t.oss || t.free_tier) ? (
+          <div class="tool-badges">
+            {t.oss ? <span class="badge badge-oss">OSS</span> : null}
+            {t.free_tier ? <span class="badge badge-free">Free tier</span> : null}
+          </div>
+        ) : null}
       </li>
     ))}
   </ul>
 
   {topModels.length > 0 ? (
     <>
-      <h2>Most-used models in this category</h2>
-      <ol>
-        {topModels.map((x) => (
-          <li>
-            <a href={`${siteBase}/models/${x.model!.id}`}>{x.model!.name}</a>
-            <span class="muted"> · {x.model!.provider} · {x.count} tool{x.count === 1 ? "" : "s"}</span>
+      <h2 class="section-head">Most-used models in this category</h2>
+      <ol class="model-list">
+        {topModels.map((x, idx) => (
+          <li class="model-row">
+            <span class="rank">{idx + 1}</span>
+            <a class="model-name" href={`${siteBase}/models/${x.model!.id}`}>{x.model!.name}</a>
+            <span class="muted">{x.model!.provider}</span>
+            <span class="usage">{x.count} tool{x.count === 1 ? "" : "s"}</span>
           </li>
         ))}
       </ol>
     </>
   ) : (
-    <p><em>No model wirings declared for this category yet.</em></p>
+    <p class="muted"><em>No model wirings declared for this category yet.</em></p>
   )}
 
   <style>
-    .muted { color: #666; }
+    .back-link { margin: 0 0 0.75rem; font-size: 0.9rem; }
+    .back-link a { color: var(--muted, #687386); text-decoration: none; font-weight: 600; }
+    .back-link a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .summary-line { margin: 0.65rem 0 1.4rem; }
+    .section-head { margin: 1.75rem 0 0.75rem; font-size: 1.35rem; }
+    .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+    .tool-card { background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .tool-name { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    .tool-name:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .tool-meta { font-size: 0.84rem; color: var(--muted, #687386); }
+    .tool-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+    .badge { display: inline-flex; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .badge-oss { background: var(--accent-soft, #dff3ee); color: var(--accent-strong, #0b4f47); }
+    .badge-free { background: var(--surface-soft, #f0f3f7); color: #475569; }
+    .model-list { list-style: none; padding: 0; margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, #d8dee8); border-radius: 10px; overflow: hidden; }
+    .model-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto auto; gap: 0.75rem; align-items: center; padding: 0.65rem 0.95rem; border-bottom: 1px solid #eef2f6; font-size: 0.9rem; }
+    .model-row:last-child { border-bottom: none; }
+    .rank { font-weight: 700; color: var(--muted, #687386); font-variant-numeric: tabular-nums; }
+    .model-name { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    .model-name:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
+    .usage { font-weight: 650; color: var(--accent-strong, #0b4f47); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .muted { color: var(--muted, #687386); font-size: 0.85rem; }
   </style>
 </Base>

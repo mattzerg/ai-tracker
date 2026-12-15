@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__jeecgboot_jeecgboot",
+  "registry_name": "jeecgboot/JeecgBoot",
+  "name": "JeecgBoot",
+  "description": "一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI Skills 一句话生成完整系统——建表、前后端代码、菜单权限、BPM 流程、表单、报表、大屏全自动。内置 AI 应用平台（聊天、知识库、流程编排、MCP），兼容主流大模型",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/jeecgboot/JeecgBoot",
+  "homepage": "https://jeecg.com",
+  "use_count": 48694,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-11-11",
+  "tags": [
+    "mcp",
+    "activiti",
+    "agent",
+    "ai",
+    "antd",
+    "claude-code",
+    "cli",
+    "java"
+  ],
+  "sources": [
+    "https://github.com/jeecgboot/JeecgBoot"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 34,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

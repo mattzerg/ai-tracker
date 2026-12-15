@@ -36,6 +36,7 @@
   "package_urls": [],
   "created_at": "2026-02-15",
   "pushed_at": "2026-11-27",
+  "last_verified": "2026-11-27",
   "archived": false,
   "tags": [
     "agent-skills",
@@ -48,5 +49,12 @@
   ],
   "sources": [
     "https://github.com/rebelytics/one-skill-to-rule-them-all"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Creative Commons Attribution 4.0 International",
+    "last_commit_days": 18,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

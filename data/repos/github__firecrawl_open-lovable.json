@@ -4,7 +4,7 @@
   "owner": "firecrawl",
   "name": "open-lovable",
   "full_name": "firecrawl/open-lovable",
-  "description": "\ud83d\udd25 Clone and recreate any website as a modern React app in seconds",
+  "description": "🔥 Clone and recreate any website as a modern React app in seconds",
   "category": "browser-automation",
   "language": "TypeScript",
   "license": "MIT License",
@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2025-08-08",
   "pushed_at": "2026-10-09",
+  "last_verified": "2026-10-09",
   "archived": false,
   "tags": [
     "typescript"
   ],
   "sources": [
     "https://github.com/firecrawl/open-lovable"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 67,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

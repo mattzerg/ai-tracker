@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__hkuds_vibe-trading",
+  "registry_name": "HKUDS/Vibe-Trading",
+  "name": "Vibe-Trading",
+  "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/HKUDS/Vibe-Trading",
+  "homepage": "https://vibetrading.wiki/",
+  "use_count": 39440,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai-agent",
+    "algorithmic-trading",
+    "backtesting",
+    "fintech",
+    "llm",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/HKUDS/Vibe-Trading"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

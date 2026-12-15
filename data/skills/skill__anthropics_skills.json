@@ -1,0 +1,28 @@
+{
+  "kind": "skill",
+  "id": "skill__anthropics_skills",
+  "name": "skills",
+  "description": "Public repository for Agent Skills",
+  "category": "agent-skill",
+  "source_repo": "https://github.com/anthropics/skills",
+  "installs": 204980,
+  "compatible_agents": [
+    "generic"
+  ],
+  "license": null,
+  "updated_at": "2026-12-04",
+  "tags": [
+    "skill",
+    "agent-skills"
+  ],
+  "sources": [
+    "https://github.com/anthropics/skills"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": 11,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

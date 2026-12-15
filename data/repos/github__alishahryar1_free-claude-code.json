@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2026-01-28",
   "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
   "archived": false,
   "tags": [
     "python"
   ],
   "sources": [
     "https://github.com/Alishahryar1/free-claude-code"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

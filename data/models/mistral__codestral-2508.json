@@ -13,8 +13,14 @@
   "pricing": {
     "input_per_mtok": 0.3,
     "output_per_mtok": 0.9,
-    "as_of": "2026-12-11"
+    "as_of": "2026-05-11"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://mistral.ai",
     "docs": "https://docs.mistral.ai/getting-started/models/models_overview/"
@@ -27,5 +33,5 @@
     "https://openrouter.ai/api/v1/models",
     "https://docs.mistral.ai/getting-started/models/models_overview/"
   ],
-  "status": "deprecated"
+  "status": "ga"
 }

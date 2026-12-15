@@ -34,6 +34,8 @@
   "package_urls": [],
   "created_at": "2025-04-01",
   "pushed_at": "2026-11-14",
+  "last_verified": "2026-11-14",
+  "tool_id": "google-adk-python",
   "archived": false,
   "tags": [
     "agent",
@@ -55,5 +57,12 @@
   ],
   "sources": [
     "https://github.com/google/adk-python"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 31,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

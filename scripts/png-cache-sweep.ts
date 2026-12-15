@@ -11,7 +11,15 @@ const ROOT = resolve(import.meta.dirname, "..");
 const CACHE_DIR = join(ROOT, "tmp", "png-cache");
 const dryRun = process.argv.includes("--dry-run");
 const daysArg = process.argv.find((a) => a.startsWith("--days="));
-const MAX_AGE_DAYS = daysArg ? Number(daysArg.split("=")[1]) : 30;
+let MAX_AGE_DAYS = 30;
+if (daysArg !== undefined) {
+  const rawDays = daysArg.slice("--days=".length);
+  if (!/^\d+$/.test(rawDays) || Number(rawDays) <= 0) {
+    console.error(`ERROR: invalid ${daysArg}; expected a positive integer (e.g. --days=30)`);
+    process.exit(2);
+  }
+  MAX_AGE_DAYS = Number(rawDays);
+}
 const MAX_AGE_MS = MAX_AGE_DAYS * 86400 * 1000;
 
 if (!existsSync(CACHE_DIR)) {

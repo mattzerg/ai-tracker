@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__patchy631_ai-engineering-hub",
+  "registry_name": "patchy631/ai-engineering-hub",
+  "name": "ai-engineering-hub",
+  "description": "In-depth tutorials on LLMs, RAGs and real-world AI agent applications.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/patchy631/ai-engineering-hub",
+  "homepage": "https://join.dailydoseofds.com",
+  "use_count": 42209,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-01",
+  "tags": [
+    "mcp",
+    "agents",
+    "ai",
+    "llms",
+    "machine-learning",
+    "rag",
+    "jupyter notebook"
+  ],
+  "sources": [
+    "https://github.com/patchy631/ai-engineering-hub"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 44,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

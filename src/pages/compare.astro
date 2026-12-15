@@ -33,10 +33,11 @@ const FIELDS = [
         ))}
       </select>
     </label>
+    <button id="copy-share" type="button">Copy share link</button>
     <button id="clear" type="button">Clear</button>
   </div>
 
-  <p id="empty" style="display:none"><em>No models selected. Pick one above or visit <code>?models=anthropic__claude-opus-4-7,openai__gpt-5.5,google__gemini-3.1-pro</code>.</em></p>
+  <p id="empty" style="display:none"><em>No models selected. Pick one above or visit <code>?models=anthropic__claude-opus-5-5,openai__gpt-6.2-astra,google__gemini-4-neon</code>.</em></p>
 
   <div id="table-wrap"></div>
 
@@ -194,6 +195,7 @@ const FIELDS = [
       const fields = JSON.parse(document.getElementById("fields-data").textContent);
       const byId = new Map(models.map((m) => [m.id, m]));
       const picker = document.getElementById("picker");
+      const copyShareBtn = document.getElementById("copy-share");
       const clearBtn = document.getElementById("clear");
       const wrap = document.getElementById("table-wrap");
       const empty = document.getElementById("empty");
@@ -333,6 +335,18 @@ const FIELDS = [
         if (window.aitrack) window.aitrack("compare_view", { models: next.length });
       });
       clearBtn.addEventListener("click", () => { writeUrl([]); render(); });
+      if (copyShareBtn) {
+        copyShareBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            copyShareBtn.textContent = "Copied link";
+            if (window.aitrack) window.aitrack("compare_share_url", { models: readUrl().length });
+            setTimeout(() => { copyShareBtn.textContent = "Copy share link"; }, 1200);
+          } catch {
+            copyShareBtn.textContent = "Copy failed";
+          }
+        });
+      }
       window.addEventListener("popstate", render);
       render();
     })();

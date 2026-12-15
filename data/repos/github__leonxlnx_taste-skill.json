@@ -7,9 +7,9 @@
   "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
   "category": "browser-automation",
   "language": "JavaScript",
-  "license": "MIT License",
-  "stars": 124135,
-  "forks": 8401,
+  "license": "MIT",
+  "stars": 126240,
+  "forks": 8573,
   "open_issues": 41,
   "topics": [
     "agent-skills",
@@ -28,7 +28,8 @@
   "repo_url": "https://github.com/Leonxlnx/taste-skill",
   "package_urls": [],
   "created_at": "2026-02-19",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-12-04",
+  "last_verified": "2026-12-04",
   "archived": false,
   "tags": [
     "agent-skills",
@@ -37,9 +38,17 @@
     "claude-code",
     "codex",
     "cursor",
-    "javascript"
+    "javascript",
+    "skill"
   ],
   "sources": [
     "https://github.com/Leonxlnx/taste-skill"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 11,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

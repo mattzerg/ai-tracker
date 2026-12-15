@@ -6,8 +6,10 @@
   "category": "agent-framework",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__github_github-mcp-server",
   "oss": true,
   "oss_repo": "https://github.com/github/github-mcp-server",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -31,5 +33,6 @@
   "sources": [
     "https://github.com/github/github-mcp-server"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

@@ -99,6 +99,14 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
       <span>Estimated workload</span>
       <strong id="monthly-tokens">—</strong>
       <p id="summary-copy">Adjust the inputs to estimate monthly model spend.</p>
+      <div class="picker-cli">
+        <span class="cli-kicker">Equivalent aitr CLI</span>
+        <code id="aitr-cli-cmd">aitr pick task_kind=code-review</code>
+        <div class="cli-actions">
+          <button type="button" id="copy-cli-btn" class="mini-btn">Copy CLI</button>
+          <button type="button" id="copy-url-btn" class="mini-btn">Copy share URL</button>
+        </div>
+      </div>
     </aside>
   </section>
 
@@ -145,6 +153,12 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
     .summary span { color: var(--muted); font-size: 0.82rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; }
     .summary strong { display: block; margin: 0.45rem 0; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; }
     .summary p { margin: 0; }
+    .picker-cli { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.45rem; }
+    .cli-kicker { font-size: 0.72rem; text-transform: uppercase; font-weight: 750; letter-spacing: 0.05em; color: var(--muted); }
+    .picker-cli code { display: block; padding: 0.45rem 0.55rem; border-radius: 6px; background: var(--surface-soft); color: var(--text); font-size: 0.78rem; overflow-wrap: anywhere; }
+    .cli-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .mini-btn { padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
     .results-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 1rem 0; }
     .results-head .eyebrow { margin-bottom: 0.35rem; }
     #result-count { color: var(--muted); font-weight: 700; white-space: nowrap; }
@@ -191,7 +205,57 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         count: $("result-count"),
         monthlyTokens: $("monthly-tokens"),
         summary: $("summary-copy"),
+        cliCmd: $("aitr-cli-cmd"),
+        copyCliBtn: $("copy-cli-btn"),
+        copyUrlBtn: $("copy-url-btn"),
       };
+
+      const presetTaskKind = {
+        custom: "code-review",
+        coding: "code-review",
+        rag: "research",
+        extraction: "structured-extract",
+        vision: "summarize",
+        chat: "summarize",
+      };
+
+      function hydrateFromUrl() {
+        const sp = new URLSearchParams(location.search);
+        if (sp.has("preset") && presets[sp.get("preset")] !== undefined) {
+          els.preset.value = sp.get("preset");
+          applyPreset();
+        }
+        if (sp.has("req")) els.requests.value = sp.get("req");
+        if (sp.has("in")) els.input.value = sp.get("in");
+        if (sp.has("out")) els.output.value = sp.get("out");
+        if (sp.has("ctx")) els.context.value = sp.get("ctx");
+        if (sp.has("mod")) els.modality.value = sp.get("mod");
+        if (sp.has("lic")) els.license.value = sp.get("lic");
+        if (sp.has("provider")) els.provider.value = sp.get("provider");
+        if (sp.get("open") === "1") els.openOnly.checked = true;
+      }
+
+      function syncUrl() {
+        const url = new URL(location.href);
+        const setOrDel = (k, v, defVal) => {
+          if (v && String(v) !== String(defVal)) url.searchParams.set(k, String(v));
+          else url.searchParams.delete(k);
+        };
+        setOrDel("preset", els.preset.value, "custom");
+        setOrDel("req", els.requests.value, "100000");
+        setOrDel("in", els.input.value, "2500");
+        setOrDel("out", els.output.value, "600");
+        setOrDel("ctx", els.context.value, "0");
+        setOrDel("mod", els.modality.value, "");
+        setOrDel("lic", els.license.value, "");
+        setOrDel("provider", els.provider.value, "");
+        setOrDel("open", els.openOnly.checked ? "1" : "", "");
+        try {
+          history.replaceState({}, "", url);
+        } catch {
+          /* sandboxed preview */
+        }
+      }
 
       const presets = {
         custom: null,
@@ -275,6 +339,14 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
 
         els.monthlyTokens.textContent = ((inputMonthly + outputMonthly) / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 }) + "M tokens";
         els.summary.textContent = `${(inputMonthly / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 })}M input + ${(outputMonthly / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 })}M output tokens / month.`;
+        const cliParts = [
+          "aitr pick",
+          `task_kind=${presetTaskKind[els.preset.value] || "code-review"}`,
+          `context_tokens=${Math.max(minContext, inputTokens + outputTokens)}`,
+        ];
+        if (provider) cliParts.push(`provider=${provider}`);
+        if (els.cliCmd) els.cliCmd.textContent = cliParts.join(" ");
+        syncUrl();
 
         const rows = models
           .filter((m) => !provider || m.provider === provider)
@@ -322,6 +394,30 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         els[key].addEventListener("input", render);
         els[key].addEventListener("change", render);
       });
+      if (els.copyCliBtn) {
+        els.copyCliBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(els.cliCmd.textContent || "");
+            els.copyCliBtn.textContent = "Copied CLI";
+            if (window.aitrack) window.aitrack("picker_copy_cli", { preset: els.preset.value || "custom" });
+            setTimeout(() => { els.copyCliBtn.textContent = "Copy CLI"; }, 1200);
+          } catch {
+            els.copyCliBtn.textContent = "Copy failed";
+          }
+        });
+      }
+      if (els.copyUrlBtn) {
+        els.copyUrlBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            els.copyUrlBtn.textContent = "Copied URL";
+            setTimeout(() => { els.copyUrlBtn.textContent = "Copy share URL"; }, 1200);
+          } catch {
+            els.copyUrlBtn.textContent = "Copy failed";
+          }
+        });
+      }
+      hydrateFromUrl();
       render();
     })();
   </script>

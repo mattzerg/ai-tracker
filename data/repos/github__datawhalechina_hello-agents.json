@@ -4,7 +4,7 @@
   "owner": "datawhalechina",
   "name": "hello-agents",
   "full_name": "datawhalechina/hello-agents",
-  "description": "\ud83d\udcda \u300a\u4ece\u96f6\u5f00\u59cb\u6784\u5efa\u667a\u80fd\u4f53\u300b\u2014\u2014\u4ece\u96f6\u5f00\u59cb\u7684\u667a\u80fd\u4f53\u539f\u7406\u4e0e\u5b9e\u8df5\u6559\u7a0b",
+  "description": "📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
   "category": "rag",
   "language": "Python",
   "license": "Other",
@@ -22,6 +22,7 @@
   "package_urls": [],
   "created_at": "2025-09-07",
   "pushed_at": "2026-11-13",
+  "last_verified": "2026-11-13",
   "archived": false,
   "tags": [
     "agent",
@@ -32,5 +33,12 @@
   ],
   "sources": [
     "https://github.com/datawhalechina/hello-agents"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 32,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

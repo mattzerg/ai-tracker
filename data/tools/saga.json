@@ -7,6 +7,7 @@
   "released": null,
   "built_on_models": [],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [],
   "free_tier": true,
   "modalities": [
@@ -23,5 +24,6 @@
   "sources": [
     "https://saga.so"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

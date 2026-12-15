@@ -31,6 +31,7 @@
   ],
   "created_at": "2023-08-18",
   "pushed_at": "2026-04-15",
+  "last_verified": "2026-04-15",
   "archived": false,
   "tags": [
     "agents",
@@ -48,5 +49,12 @@
   ],
   "sources": [
     "https://github.com/microsoft/autogen"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "Creative Commons Attribution 4.0 International",
+    "last_commit_days": 244,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

@@ -4,7 +4,7 @@
   "owner": "datawhalechina",
   "name": "happy-llm",
   "full_name": "datawhalechina/happy-llm",
-  "description": "\ud83d\udcda \u4ece\u96f6\u5f00\u59cb\u6784\u5efa\u5927\u6a21\u578b",
+  "description": "📚 从零开始构建大模型",
   "category": "rag",
   "language": "Jupyter Notebook",
   "license": "Other",
@@ -21,6 +21,7 @@
   "package_urls": [],
   "created_at": "2024-05-28",
   "pushed_at": "2026-08-08",
+  "last_verified": "2026-08-08",
   "archived": false,
   "tags": [
     "agent",
@@ -30,5 +31,12 @@
   ],
   "sources": [
     "https://github.com/datawhalechina/happy-llm"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 129,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

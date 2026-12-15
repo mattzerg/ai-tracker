@@ -94,6 +94,16 @@ const providers = Array.from(new Set(plotted.map((p) => p.model.provider))).sort
     <code>log10(context window tokens)</code>.
   </p>
 
+  <div class="explorer-controls panel" aria-label="Filter scatter plot">
+    <select id="exp-provider" aria-label="Filter by provider">
+      <option value="">All providers ({providers.length})</option>
+      {providers.map((p) => <option value={p}>{p}</option>)}
+    </select>
+    <label class="exp-check"><input type="checkbox" id="exp-open" /> Open-weights only</label>
+    <label class="exp-check"><input type="checkbox" id="exp-pareto" /> Pareto frontier only</label>
+    <span id="exp-shown" class="exp-shown">{plotted.length} shown</span>
+  </div>
+
   <div class="explorer-wrap">
     <svg viewBox={`0 0 ${W} ${H}`} class="explorer" role="img" aria-label="Models scatter plot">
       <!-- gridlines -->
@@ -127,21 +137,37 @@ const providers = Array.from(new Set(plotted.map((p) => p.model.provider))).sort
       <text x={20} y={PAD.top + innerH / 2} text-anchor="middle" font-size="12" fill="#555" font-weight="600" transform={`rotate(-90, 20, ${PAD.top + innerH / 2})`}>Context window tokens (log scale)</text>
 
       <!-- dots -->
-      {plotted.map((p) => (
-        <a href={`${siteBase}/models/${p.model.id}`}>
-          <circle
-            cx={xScale(p.x)}
-            cy={yScale(p.y)}
-            r="6"
-            fill={colorFor(p.model.provider)}
-            fill-opacity="0.75"
-            stroke="#fff"
-            stroke-width="1.5"
+      {plotted.map((p) => {
+        const isOpen = p.model.license !== "proprietary" || p.model.tags.includes("open-weights");
+        const isPareto = !plotted.some(
+          (other) =>
+            other.model.id !== p.model.id &&
+            other.x <= p.x &&
+            other.y >= p.y &&
+            (other.x < p.x || other.y > p.y),
+        );
+        return (
+          <a
+            href={`${siteBase}/models/${p.model.id}`}
+            class="exp-dot"
+            data-provider={p.model.provider}
+            data-open={isOpen ? "1" : "0"}
+            data-pareto={isPareto ? "1" : "0"}
           >
-            <title>{p.model.name} — {p.model.provider} — ${p.model.pricing!.input_per_mtok!.toFixed(2)}/M in, {p.model.context_window!.toLocaleString()} tok</title>
-          </circle>
-        </a>
-      ))}
+            <circle
+              cx={xScale(p.x)}
+              cy={yScale(p.y)}
+              r={isPareto ? "7.5" : "6"}
+              fill={colorFor(p.model.provider)}
+              fill-opacity={isPareto ? "0.95" : "0.72"}
+              stroke={isPareto ? "#0f6b5f" : "#fff"}
+              stroke-width={isPareto ? "2.2" : "1.5"}
+            >
+              <title>{p.model.name} — {p.model.provider} — ${p.model.pricing!.input_per_mtok!.toFixed(2)}/M in, {p.model.context_window!.toLocaleString()} tok{isPareto ? " ★ Pareto frontier" : ""}</title>
+            </circle>
+          </a>
+        );
+      })}
     </svg>
 
     <div class="legend">
@@ -171,7 +197,49 @@ const providers = Array.from(new Set(plotted.map((p) => p.model.provider))).sort
     <a href={`${siteBase}/leaderboards`}>/leaderboards</a> (top-N by single axes).
   </p>
 
+  <script is:inline>
+    (() => {
+      const prov = document.getElementById("exp-provider");
+      const openOnly = document.getElementById("exp-open");
+      const paretoOnly = document.getElementById("exp-pareto");
+      const shownEl = document.getElementById("exp-shown");
+      const dots = Array.from(document.querySelectorAll(".exp-dot"));
+      const sp = new URLSearchParams(location.search);
+      if (sp.get("provider")) prov.value = sp.get("provider");
+      if (sp.get("open") === "1") openOnly.checked = true;
+      if (sp.get("pareto") === "1") paretoOnly.checked = true;
+
+      function apply() {
+        const pVal = prov.value;
+        const oVal = openOnly.checked;
+        const fVal = paretoOnly.checked;
+        let shown = 0;
+        for (const d of dots) {
+          const ok = (!pVal || d.dataset.provider === pVal)
+            && (!oVal || d.dataset.open === "1")
+            && (!fVal || d.dataset.pareto === "1");
+          d.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        }
+        shownEl.textContent = `${shown} shown`;
+        const url = new URL(location.href);
+        if (pVal) url.searchParams.set("provider", pVal); else url.searchParams.delete("provider");
+        if (oVal) url.searchParams.set("open", "1"); else url.searchParams.delete("open");
+        if (fVal) url.searchParams.set("pareto", "1"); else url.searchParams.delete("pareto");
+        try { history.replaceState({}, "", url); } catch {}
+      }
+      prov.addEventListener("change", apply);
+      openOnly.addEventListener("change", apply);
+      paretoOnly.addEventListener("change", apply);
+      apply();
+    })();
+  </script>
+
   <style>
+    .explorer-controls { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; padding: 0.75rem 1rem; margin: 1rem 0 0; }
+    .explorer-controls select { min-height: 36px; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem; }
+    .exp-check { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; color: var(--text-soft); cursor: pointer; }
+    .exp-shown { margin-left: auto; font-size: 0.85rem; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 0.88rem; }
     .explorer-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: 1.5rem 0; }

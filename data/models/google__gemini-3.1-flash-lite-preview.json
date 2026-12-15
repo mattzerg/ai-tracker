@@ -18,6 +18,17 @@
     "output_per_mtok": 1.5,
     "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "gpqa_diamond": 0.869,
+    "hle_no_tools": 0.16
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemini-3.1-flash-lite-preview"
@@ -29,12 +40,7 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-3.1-flash-lite-preview",
-    "https://llm-stats.com/models/gemini-3.1-flash-lite-preview",
-    "https://ai.google.dev/gemini-api/docs/deprecations"
+    "https://llm-stats.com/models/gemini-3.1-flash-lite-preview"
   ],
-  "status": "retired",
-  "benchmarks": {
-    "gpqa_diamond": 0.869,
-    "humanitys_last_exam_no_tools": 0.16
-  }
+  "status": "ga"
 }

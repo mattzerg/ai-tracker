@@ -7,6 +7,7 @@
   "released": null,
   "built_on_models": [],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [],
   "free_tier": null,
   "modalities": [
@@ -26,5 +27,6 @@
   "sources": [
     "https://docs.fly.io/sprites"
   ],
-  "status": "beta"
+  "status": "beta",
+  "radar_ring": "assess"
 }

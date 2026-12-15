@@ -29,14 +29,38 @@ const CORS = {
 };
 
 const ENTITY_ID_RX = /^[a-z0-9][a-z0-9_-]*(?:__[a-z0-9][a-z0-9._-]*)?$/;
+const ALLOWED_SUBMIT_KINDS = new Set(["event", "model", "tool", "repo", "mcp-server", "skill"]);
+const ALLOWED_CLASSIFICATIONS = new Set(["spam", "duplicate", "new-entity", "new-event"]);
 const REQUIRED_ENV_KEYS = [
   "GITHUB_REPO",
   "QUEUE_BRANCH",
+  "ANTHROPIC_MODEL",
   "GITHUB_TOKEN",
   "TURNSTILE_SECRET",
   "ANTHROPIC_API_KEY",
 ] as const;
 const REQUIRED_KV_BINDINGS = ["VOTES", "RATELIMIT"] as const;
+
+function parseBoundedNumber(raw: string | undefined, fallback: number, min: number, max: number): number | null {
+  if (raw === undefined || raw === "") return fallback;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < min || n > max) return null;
+  return n;
+}
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function isSafeHttpUrl(raw: unknown): raw is string {
+  if (typeof raw !== "string" || raw.length === 0 || raw.length > 2048) return false;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
 
 function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -139,11 +163,22 @@ async function moderate(
   const data = (await res.json()) as { content?: Array<{ text?: string }> };
   const text = data.content?.[0]?.text ?? "{}";
   try {
-    const parsed = JSON.parse(text.trim()) as { classification?: string; confidence?: number; reason?: string };
+    const parsed = JSON.parse(text.trim()) as unknown;
+    if (!isPlainObject(parsed)) {
+      return { classification: "spam", confidence: 0, reason: `parse failed: non-object verdict` };
+    }
+    const cls = parsed.classification;
+    const conf = parsed.confidence;
+    if (typeof cls !== "string" || !ALLOWED_CLASSIFICATIONS.has(cls)) {
+      return { classification: "spam", confidence: 0, reason: `parse failed: invalid classification` };
+    }
+    if (typeof conf !== "number" || !Number.isFinite(conf) || conf < 0 || conf > 1) {
+      return { classification: "spam", confidence: 0, reason: `parse failed: invalid confidence` };
+    }
     return {
-      classification: (parsed.classification as any) ?? "spam",
-      confidence: parsed.confidence ?? 0,
-      reason: parsed.reason ?? "",
+      classification: cls as "spam" | "duplicate" | "new-entity" | "new-event",
+      confidence: conf,
+      reason: typeof parsed.reason === "string" ? parsed.reason : "",
     };
   } catch {
     return { classification: "spam", confidence: 0, reason: `parse failed: ${text.slice(0, 80)}` };
@@ -211,10 +246,24 @@ async function pushToQueue(payload: SubmitPayload, classification: string, env: 
 }
 
 async function handleSubmit(req: Request, env: Env): Promise<Response> {
-  let payload: SubmitPayload;
-  try { payload = await req.json(); } catch { return json({ error: "invalid json" }, 400); }
+  let raw: unknown;
+  try { raw = await req.json(); } catch { return json({ error: "invalid json" }, 400); }
+  if (!isPlainObject(raw)) return json({ error: "invalid json object" }, 400);
+  const payload = raw as unknown as SubmitPayload;
+  if (typeof payload.kind !== "string" || !ALLOWED_SUBMIT_KINDS.has(payload.kind)) {
+    return json({ error: "invalid kind" }, 400);
+  }
   if (!payload.source) return json({ error: "source required" }, 400);
-  if (!payload.turnstile) return json({ error: "turnstile token required" }, 400);
+  if (!isSafeHttpUrl(payload.source)) return json({ error: "invalid source url" }, 400);
+  if (typeof payload.turnstile !== "string" || !payload.turnstile.trim()) {
+    return json({ error: "turnstile token required" }, 400);
+  }
+
+  const cap = parseBoundedNumber(env.RATE_LIMIT_PER_DAY, 5, 1, 1000);
+  const minConf = parseBoundedNumber(env.MODERATION_MIN_CONFIDENCE, 0.4, 0, 1);
+  if (cap === null || minConf === null) {
+    return json({ error: "worker misconfigured: invalid limit or confidence threshold" }, 500);
+  }
 
   const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
   const ts = await verifyTurnstile(payload.turnstile, env.TURNSTILE_SECRET, ip);
@@ -227,15 +276,13 @@ async function handleSubmit(req: Request, env: Env): Promise<Response> {
   const hash = await ipHash(req);
   const rlKey = `rl:${day}:${hash}`;
   const cur = Number((await env.RATELIMIT.get(rlKey)) ?? "0");
-  const cap = Number(env.RATE_LIMIT_PER_DAY ?? "5");
-  if (cur >= cap) return json({ error: `rate-limited (${cap}/day)` }, 429);
+  if (!Number.isFinite(cur) || cur >= cap) return json({ error: `rate-limited (${cap}/day)` }, 429);
   await env.RATELIMIT.put(rlKey, String(cur + 1), { expirationTtl: 86400 });
 
   const mod = await moderate(payload, env);
   if (mod.reason.startsWith("moderator error") || mod.reason.startsWith("parse failed")) {
     return json({ error: "moderation failed", reason: mod.reason }, 500);
   }
-  const minConf = Number(env.MODERATION_MIN_CONFIDENCE ?? "0.4");
   if (mod.classification === "spam" || mod.confidence < minConf) {
     return json({ message: "rejected", reason: mod.reason, classification: mod.classification, confidence: mod.confidence }, 200);
   }
@@ -250,12 +297,16 @@ async function handleSubmit(req: Request, env: Env): Promise<Response> {
 }
 
 async function handleUpvote(req: Request, env: Env): Promise<Response> {
-  let body: { entity?: string; turnstile?: string };
-  try { body = await req.json(); } catch { return json({ error: "invalid json" }, 400); }
-  const entity = body.entity;
+  let raw: unknown;
+  try { raw = await req.json(); } catch { return json({ error: "invalid json" }, 400); }
+  if (!isPlainObject(raw)) return json({ error: "invalid json object" }, 400);
+  const body = raw as { entity?: unknown; turnstile?: unknown };
+  const entity = typeof body.entity === "string" ? body.entity : "";
   if (!entity) return json({ error: "entity required" }, 400);
   if (!ENTITY_ID_RX.test(entity) || entity.length > 128) return json({ error: "invalid entity id" }, 400);
-  if (!body.turnstile) return json({ error: "turnstile token required" }, 400);
+  if (typeof body.turnstile !== "string" || !body.turnstile.trim()) {
+    return json({ error: "turnstile token required" }, 400);
+  }
 
   const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
   if (!(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) {

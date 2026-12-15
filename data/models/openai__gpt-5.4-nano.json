@@ -14,8 +14,20 @@
   "pricing": {
     "input_per_mtok": 0.2,
     "output_per_mtok": 1.25,
-    "as_of": "2026-12-11"
+    "as_of": "2026-05-09"
   },
+  "benchmarks": {
+    "swe_bench_pro": 0.524,
+    "gpqa_diamond": 0.828,
+    "terminal_bench": 0.463
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://openai.com",
     "docs": "https://platform.openai.com/docs/models"
@@ -29,10 +41,5 @@
     "https://platform.openai.com/docs/models",
     "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "swe_bench_pro": 0.524,
-    "gpqa_diamond": 0.828,
-    "terminal_bench": 0.463
-  }
+  "status": "ga"
 }

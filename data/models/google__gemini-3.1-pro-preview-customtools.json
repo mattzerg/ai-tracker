@@ -14,10 +14,17 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 2.0,
-    "output_per_mtok": 12.0,
+    "input_per_mtok": 2,
+    "output_per_mtok": 12,
     "as_of": "2026-12-02"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemini-3.1-pro-preview-customtools"

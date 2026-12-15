@@ -12,10 +12,11 @@
   ],
   "license": "apache-2.0",
   "pricing": {
-    "input_per_mtok": 2.0,
-    "output_per_mtok": 6.0,
+    "input_per_mtok": 2,
+    "output_per_mtok": 6,
     "as_of": "2026-12-01"
   },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://docs.mistral.ai/getting-started/models/models_overview/",
     "card": "https://openrouter.ai/models/mistralai/pixtral-large-2502"

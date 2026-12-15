@@ -1,0 +1,41 @@
+{
+  "kind": "tool",
+  "id": "mcp-adgrowofficial-getlead-mcp",
+  "name": "ad.getle/leads",
+  "vendor": "Adgrowofficial",
+  "category": "mcp",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__adgrowofficial_getlead-mcp",
+  "oss": true,
+  "oss_repo": "https://github.com/Adgrowofficial/getlead-mcp",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Open-source MCP server"
+    }
+  ],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://getle.ad/mcp",
+    "docs": "https://github.com/Adgrowofficial/getlead-mcp"
+  },
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/Adgrowofficial/getlead-mcp",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

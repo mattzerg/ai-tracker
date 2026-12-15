@@ -11,10 +11,17 @@
   ],
   "license": "apache-2.0",
   "pricing": {
-    "input_per_mtok": 2.0,
-    "output_per_mtok": 6.0,
+    "input_per_mtok": 2,
+    "output_per_mtok": 6,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://qwenlm.github.io/",
     "card": "https://openrouter.ai/models/qwen/qwen3.8-2.4t-a95b"

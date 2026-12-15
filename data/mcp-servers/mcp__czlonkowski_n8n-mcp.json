@@ -1,0 +1,34 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__czlonkowski_n8n-mcp",
+  "registry_name": "czlonkowski/n8n-mcp",
+  "name": "n8n-mcp",
+  "description": "A MCP for Claude Desktop / Claude Code / Windsurf / Cursor to build n8n workflows for you",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/czlonkowski/n8n-mcp",
+  "homepage": "https://www.n8n-mcp.com/",
+  "use_count": 22957,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-09-16",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "typescript",
+    "n8n",
+    "workflows"
+  ],
+  "sources": [
+    "https://github.com/czlonkowski/n8n-mcp"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 90,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

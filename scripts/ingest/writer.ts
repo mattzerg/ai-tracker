@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, unlinkSync, writeSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { repoCandidateQueueSchema, type Event, type Model, type Repo, type Tool } from "../../schemas/index.ts";
 import type { EventDiff, ModelDiff, RepoDiff, ToolDiff } from "./diff.ts";
 import { partitionAutoPromote } from "./auto-promote.ts";
@@ -29,13 +29,39 @@ export interface WriteResult {
   paths: string[];
 }
 
-function eventSlug(e: Event): string {
-  // Mirrors data/events/<date>__<entity>__<type>.json — collisions on (date,entity,type) deliberately overwrite.
+function sanitizeFieldSlug(field: string): string {
+  return field.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function eventSlug(e: Event): string {
+  // Disambiguate multi-delta same-day events (e.g. input + output price changes or
+  // multiple benchmark updates on the same day) so neither overwrites the other.
+  if ((e.type === "price_change" || e.type === "benchmark_update") && e.delta?.field) {
+    return `${e.date}__${e.entity}__${e.type}__${sanitizeFieldSlug(e.delta.field)}.json`;
+  }
   return `${e.date}__${e.entity}__${e.type}.json`;
 }
 
 function writeJson(path: string, body: unknown): void {
-  writeFileSync(path, `${JSON.stringify(body, null, 2)}\n`);
+  const dir = dirname(path);
+  mkdirSync(dir, { recursive: true });
+  const tmp = join(dir, `.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`);
+  const payload = `${JSON.stringify(body, null, 2)}\n`;
+  let fd: number | null = null;
+  try {
+    fd = openSync(tmp, "wx", 0o644);
+    writeSync(fd, payload, 0, "utf8");
+    fsyncSync(fd);
+    closeSync(fd);
+    fd = null;
+    renameSync(tmp, path);
+  } catch (err) {
+    if (fd !== null) {
+      try { closeSync(fd); } catch { /* ignore */ }
+    }
+    try { unlinkSync(tmp); } catch { /* ignore */ }
+    throw err;
+  }
 }
 
 export function writeDiff(

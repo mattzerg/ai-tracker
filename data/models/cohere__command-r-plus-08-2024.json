@@ -13,8 +13,20 @@
   "pricing": {
     "input_per_mtok": 2.5,
     "output_per_mtok": 10,
-    "as_of": "2026-12-11"
+    "as_of": "2026-05-10"
   },
+  "benchmarks": {
+    "arena_elo": 1170,
+    "humaneval": 0.748,
+    "math": 0.582,
+    "mmlu": 0.785,
+    "quality_index": 0.68
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://cohere.com",
     "docs": "https://docs.cohere.com/docs/models"
@@ -29,12 +41,5 @@
     "https://cohere.com/pricing",
     "https://www.swfte.com/ai/leaderboard"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "arena_elo": 1170,
-    "humaneval": 0.748,
-    "math": 0.582,
-    "mmlu": 0.785,
-    "quality_index": 0.68
-  }
+  "status": "ga"
 }

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import Votes from "../../components/Votes.astro";
-import { eventsForEntity, loadRepos, loadTools } from "../../lib/data.ts";
+import { entityById, eventsForEntity, loadRepos, loadTools } from "../../lib/data.ts";
 import { freshnessForEntity } from "../../lib/freshness.ts";
 import { qualityForRepo } from "../../lib/quality.ts";
 import { requireSite, siteBase } from "../../lib/site.ts";
@@ -17,7 +17,8 @@ const { repo } = Astro.props;
 const quality = qualityForRepo(repo, new Date());
 const signals = repo.signals ?? null;
 const events = eventsForEntity(repo.id);
-const relatedTools = loadTools().filter((tool) => tool.oss_repo === repo.repo_url || tool.sources.includes(repo.repo_url));
+const linkedTool = repo.tool_id ? entityById(repo.tool_id) : null;
+const relatedTools = loadTools().filter((tool) => tool.id === repo.tool_id || tool.oss_repo === repo.repo_url || tool.sources.includes(repo.repo_url));
 const site = requireSite(Astro.site);
 const repoJsonUrl = new URL(`${siteBase}/repos/${repo.id}.json`, site).toString();
 const canonicalUrl = new URL(`${siteBase}/repos/${repo.id}`, site).toString();
@@ -80,6 +81,8 @@ const freshness = freshnessForEntity(repo, events);
       <div><dt>Created</dt><dd>{repo.created_at ?? "n/a"}</dd></div>
       <div><dt>Pushed</dt><dd>{repo.pushed_at ?? "n/a"}</dd></div>
       <div><dt>Status</dt><dd>{repo.archived ? "archived" : "active"}</dd></div>
+      {repo.radar_ring ? <div><dt>Radar ring</dt><dd><span class={`ring-badge ring-${repo.radar_ring}`}>{repo.radar_ring}</span></dd></div> : null}
+      {linkedTool ? <div><dt>Linked tool</dt><dd><a href={`${siteBase}/tools/${linkedTool.id}`}>{linkedTool.name}</a></dd></div> : null}
       <div><dt>Freshness</dt><dd>{freshness.label}</dd></div>
       <div><dt>Signal</dt><dd>{freshness.source}</dd></div>
     </dl>
@@ -193,7 +196,8 @@ const freshness = freshnessForEntity(repo, events);
       .snippet span { grid-column: 1 / -1; }
     }
   </style>
-  <script is:inline>
+  <script is:inline define:vars={{ id: repo.id }}>
+    if (window.aitrack) window.aitrack("entity_view", { kind: "repo", id });
     (() => {
       document.addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-copy]");

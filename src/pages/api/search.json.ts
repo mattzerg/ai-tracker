@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { entityById, eventSlug, loadEvents, loadModels, loadRepos, loadTools } from "../../lib/data.ts";
+import { entityById, eventSlug, loadEvents, loadMcpServers, loadModels, loadRepos, loadSkills, loadTools } from "../../lib/data.ts";
 
 // Lean search-shaped index. Smaller than /dump/all.json (which dumps every
 // field). Designed for agents that want fuzzy lookup over names + tags
@@ -24,8 +24,10 @@ export const GET: APIRoute = () => {
     license: m.license,
     input_price: m.pricing?.input_per_mtok ?? null,
     output_price: m.pricing?.output_per_mtok ?? null,
+    performance: m.performance ?? null,
     // Recency hint so search can rank newer models first
     released: m.released ?? null,
+    last_verified: m.last_verified ?? null,
   }));
   const tools = loadTools().map((t) => ({
     kind: "tool" as const,
@@ -65,12 +67,36 @@ export const GET: APIRoute = () => {
     };
   });
 
+  const mcp_servers = loadMcpServers().map((s) => ({
+    kind: "mcp-server" as const,
+    id: s.id,
+    name: s.name,
+    registry_name: s.registry_name,
+    category: s.category,
+    transport: s.transport,
+    license: s.license,
+    radar_ring: s.radar_ring ?? null,
+    tags: s.tags,
+  }));
+  const skills = loadSkills().map((sk) => ({
+    kind: "skill" as const,
+    id: sk.id,
+    name: sk.name,
+    category: sk.category,
+    compatible_agents: sk.compatible_agents,
+    license: sk.license,
+    radar_ring: sk.radar_ring ?? null,
+    tags: sk.tags,
+  }));
+
   const body = JSON.stringify({
     generated_at: new Date().toISOString(),
-    schema_version: 1,
+    schema_version: 2,
     models,
     tools,
     repos,
+    mcp_servers,
+    skills,
     events,
   });
   return new Response(body, {

@@ -17,6 +17,11 @@
     "output_per_mtok": 1.5,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://ai.google.dev/gemini-api/docs/models",
     "card": "https://openrouter.ai/models/google/gemini-3.1-flash-lite-image"

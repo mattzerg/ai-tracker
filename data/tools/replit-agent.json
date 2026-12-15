@@ -10,10 +10,12 @@
     "openai__gpt-5.4"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Core",
@@ -43,5 +45,6 @@
   "sources": [
     "https://replit.com"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

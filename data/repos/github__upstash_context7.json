@@ -22,6 +22,8 @@
   "package_urls": [],
   "created_at": "2025-03-26",
   "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "tool_id": "upstash-context7",
   "archived": false,
   "tags": [
     "llm",
@@ -32,5 +34,12 @@
   ],
   "sources": [
     "https://github.com/upstash/context7"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

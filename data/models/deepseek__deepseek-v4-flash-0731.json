@@ -15,6 +15,13 @@
     "output_per_mtok": 0.27,
     "as_of": "2026-12-01"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://api-docs.deepseek.com/",
     "card": "https://openrouter.ai/models/deepseek/deepseek-v4-flash-0731"

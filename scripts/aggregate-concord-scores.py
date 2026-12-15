@@ -16,6 +16,7 @@ import glob
 import json
 import os
 import sys
+import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,10 @@ OUT_PATH = ROOT / "data" / "concord-summary.json"
 # When the engine uses a slightly different name (e.g., "claude-haiku-4-5-20251001"
 # vs the tracker's "anthropic__claude-haiku-4-5"), this is where we reconcile.
 MODEL_MAP: dict[str, str | None] = {
+    "claude-fable-5-2": "anthropic__claude-fable-5-2",
+    "claude-opus-5-5": "anthropic__claude-opus-5-5",
+    "claude-sonnet-5-5": "anthropic__claude-sonnet-5-5",
+    "claude-haiku-5-5": "anthropic__claude-haiku-5-5",
     "claude-opus-4-7": "anthropic__claude-opus-4-7",
     "claude-sonnet-4-6": "anthropic__claude-sonnet-4-6",
     "claude-haiku-4-5": "anthropic__claude-haiku-4-5",
@@ -47,6 +52,26 @@ MODEL_MAP: dict[str, str | None] = {
     "meta-llama/llama-3.3-70b-instruct": "meta__llama-3.3-70b-instruct",
     "llama-3.3-70b-instruct": "meta__llama-3.3-70b-instruct",
 }
+
+
+def write_json_atomic(path: Path, payload: dict) -> None:
+    """Write next to target, fsync, then atomically replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp_name, 0o644)
+        os.replace(tmp_name, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def main() -> None:
@@ -70,15 +95,24 @@ def main() -> None:
 
     latest_run = None
     last_rule_version = "unknown"
+    rule_versions: set[str] = set()
+    aggregated = 0
+    skipped: list[str] = []
     for path in runs:
         with open(path) as f:
             run = json.load(f)
+        final_state = run.get("final_state")
+        if not isinstance(final_state, dict) or not isinstance(final_state.get("controllers"), dict):
+            skipped.append(os.path.basename(path))
+            continue
+        aggregated += 1
+        rule_version = run.get("rule_version", "unknown")
+        rule_versions.add(rule_version)
         if not latest_run or run["started_at"] > latest_run:
             latest_run = run["started_at"]
-        last_rule_version = run.get("rule_version", "unknown")
+            last_rule_version = rule_version
         final = run.get("final_results") or {}
-        final_state = run.get("final_state") or {}
-        controllers = final_state.get("controllers", {})
+        controllers = final_state["controllers"]
 
         for house_name, house_info in run["houses"].items():
             concord_model = house_info["model"].replace("openrouter/", "")
@@ -93,18 +127,26 @@ def main() -> None:
             if house_final.get("won") is True:
                 s["victories_achieved"] += 1
 
+    if skipped:
+        print(f"warn: skipped {len(skipped)} unfinished match(es): {', '.join(skipped)}", file=sys.stderr)
+    if len(rule_versions) > 1:
+        print(f"warn: concord runs mixes rule versions ({', '.join(sorted(rule_versions))}); reporting newest ({last_rule_version})", file=sys.stderr)
+
     summary = {
         "kind": "concord-summary",
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "matches_total": len(runs),
+        "matches_total": aggregated,
         "latest_match_started_at": latest_run,
         "rule_version": last_rule_version,
         "source_engine": "Zerg internal Concord engine (methodology summarized on /concord)",
         "models": [],
     }
 
+    unmapped: list[str] = []
     for concord_model, s in sorted(stats.items(), key=lambda kv: -kv[1]["matches_played"]):
+        if concord_model not in MODEL_MAP:
+            unmapped.append(concord_model)
         tracker_id = MODEL_MAP.get(concord_model)
         n = s["matches_played"]
         summary["models"].append(
@@ -120,10 +162,10 @@ def main() -> None:
             }
         )
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_PATH, "w") as f:
-        json.dump(summary, f, indent=2)
-        f.write("\n")
+    if unmapped:
+        print(f"warn: unmapped Concord model(s) not in MODEL_MAP: {', '.join(unmapped)}", file=sys.stderr)
+
+    write_json_atomic(OUT_PATH, summary)
     print(f"wrote {OUT_PATH}: {len(summary['models'])} models, {summary['matches_total']} matches")
 
 

@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__activepieces_activepieces",
+  "registry_name": "activepieces/activepieces",
+  "name": "activepieces",
+  "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/activepieces/activepieces",
+  "homepage": "https://www.activepieces.com",
+  "use_count": 25828,
+  "requires_auth": null,
+  "license": "Other",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai-agent",
+    "ai-agent-tools",
+    "ai-agents",
+    "ai-agents-framework",
+    "mcp-server",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/activepieces/activepieces"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

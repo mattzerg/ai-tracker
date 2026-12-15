@@ -6,8 +6,10 @@
   "category": "ops",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__activepieces_activepieces",
   "oss": true,
   "oss_repo": "https://github.com/activepieces/activepieces",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -32,5 +34,6 @@
   "sources": [
     "https://github.com/activepieces/activepieces"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

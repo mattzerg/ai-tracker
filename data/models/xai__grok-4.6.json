@@ -12,10 +12,21 @@
   ],
   "license": "proprietary",
   "pricing": {
-    "input_per_mtok": 2.0,
-    "output_per_mtok": 6.0,
+    "input_per_mtok": 2,
+    "output_per_mtok": 6,
     "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "quality_index": 0.95,
+    "terminal_bench": 0.203
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://docs.x.ai/docs/models",
     "card": "https://openrouter.ai/models/x-ai/grok-4.6"
@@ -28,9 +39,5 @@
     "https://www.swfte.com/ai/leaderboard",
     "https://llm-stats.com/models/grok-4.6"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "quality_index": 0.95,
-    "terminal_bench_4_0": 0.203
-  }
+  "status": "ga"
 }

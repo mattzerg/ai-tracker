@@ -11,8 +11,10 @@
     "google__gemini-2.5-flash",
     "google__gemini-3.1-flash-lite"
   ],
+  "repo_id": "github__google-gemini_gemini-cli",
   "oss": true,
   "oss_repo": "https://github.com/google-gemini/gemini-cli",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -37,5 +39,6 @@
   "sources": [
     "https://github.com/google-gemini/gemini-cli"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

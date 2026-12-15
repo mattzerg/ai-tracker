@@ -14,8 +14,22 @@
   "pricing": {
     "input_per_mtok": 30,
     "output_per_mtok": 180,
-    "as_of": "2026-12-11"
+    "as_of": "2026-05-09"
   },
+  "benchmarks": {
+    "arena_elo": 1510,
+    "humaneval": 0.968,
+    "hle_no_tools": 0.572,
+    "math": 0.954,
+    "mmlu": 0.921,
+    "quality_index": 0.96
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://openai.com",
     "docs": "https://platform.openai.com/docs/models"
@@ -31,13 +45,5 @@
     "https://www.swfte.com/ai/leaderboard",
     "https://llm-stats.com/models/gpt-5.5-pro"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "arena_elo": 1510,
-    "humaneval": 0.968,
-    "humanitys_last_exam_no_tools": 0.572,
-    "math": 0.954,
-    "mmlu": 0.921,
-    "quality_index": 0.96
-  }
+  "status": "ga"
 }

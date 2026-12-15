@@ -1,0 +1,35 @@
+{
+  "kind": "skill",
+  "id": "skill__tt-a1i_archify",
+  "name": "archify",
+  "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+  "category": "agent-skill",
+  "source_repo": "https://github.com/tt-a1i/archify",
+  "installs": 104243,
+  "compatible_agents": [
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "license": "Apache-2.0",
+  "updated_at": "2026-12-06",
+  "tags": [
+    "skill",
+    "agent-skills",
+    "ai-agents",
+    "architecture-diagram",
+    "claude-code",
+    "claude-skills",
+    "code-analysis"
+  ],
+  "sources": [
+    "https://github.com/tt-a1i/archify"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache-2.0",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__jacob-bd_gemini-notebook-mcp-cli",
+  "registry_name": "jacob-bd/gemini-notebook-mcp-cli",
+  "name": "gemini-notebook-mcp-cli",
+  "description": "Programmatic access to Gemini Notebook - via command-line interface (CLI), Model Context Protocol (MCP) server, and AI agent skills.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/jacob-bd/gemini-notebook-mcp-cli",
+  "use_count": 6654,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-30",
+  "tags": [
+    "mcp",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/jacob-bd/gemini-notebook-mcp-cli"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 15,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

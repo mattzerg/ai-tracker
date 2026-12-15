@@ -7,27 +7,33 @@
   "released": null,
   "built_on_models": [],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
       "monthly_usd": 0,
+      "per_seat": false,
       "notes": "10k characters/mo"
     },
     {
       "name": "Starter",
-      "monthly_usd": 5
+      "monthly_usd": 5,
+      "per_seat": false
     },
     {
       "name": "Creator",
-      "monthly_usd": 22
+      "monthly_usd": 22,
+      "per_seat": false
     },
     {
       "name": "Pro",
-      "monthly_usd": 99
+      "monthly_usd": 99,
+      "per_seat": false
     },
     {
       "name": "Scale",
-      "monthly_usd": 330
+      "monthly_usd": 330,
+      "per_seat": false
     }
   ],
   "free_tier": true,
@@ -47,5 +53,6 @@
   "sources": [
     "https://elevenlabs.io"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

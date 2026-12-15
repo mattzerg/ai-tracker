@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__screenpipe_screenpipe",
+  "registry_name": "screenpipe/screenpipe",
+  "name": "screenpipe",
+  "description": "YC (S26) | Screenpipe finds the work worth automating | Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/screenpipe/screenpipe",
+  "homepage": "https://screenpipe.com",
+  "use_count": 22627,
+  "requires_auth": null,
+  "license": "Other",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agents",
+    "agi",
+    "ai",
+    "ai-memory",
+    "audio-recording",
+    "computer-vision",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/screenpipe/screenpipe"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

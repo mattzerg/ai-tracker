@@ -14,8 +14,18 @@
   "pricing": {
     "input_per_mtok": 8,
     "output_per_mtok": 40,
-    "as_of": "2026-12-11"
+    "as_of": "2026-12-01"
   },
+  "benchmarks": {
+    "gpqa_diamond": 0.97
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "docs": "https://openai.com/api/pricing/",
     "card": "https://openrouter.ai/models/openai/gpt-6.2-astra"
@@ -28,8 +38,5 @@
     "https://openrouter.ai/models/openai/gpt-6.2-astra",
     "https://llm-stats.com/models/gpt-6.2-astra"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "gpqa_diamond": 0.97
-  }
+  "status": "ga"
 }

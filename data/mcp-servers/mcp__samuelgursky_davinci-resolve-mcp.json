@@ -1,0 +1,35 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__samuelgursky_davinci-resolve-mcp",
+  "registry_name": "samuelgursky/davinci-resolve-mcp",
+  "name": "davinci-resolve-mcp",
+  "description": "MCP server integration for DaVinci Resolve Studio",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/samuelgursky/davinci-resolve-mcp",
+  "use_count": 4534,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "blackmagic",
+    "blackmagic-design",
+    "blackmagicdesign",
+    "davinci-resolve",
+    "davinciresolve",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/samuelgursky/davinci-resolve-mcp"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

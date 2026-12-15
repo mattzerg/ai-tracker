@@ -17,11 +17,19 @@
   "package_urls": [],
   "created_at": "2026-06-18",
   "pushed_at": "2026-09-14",
+  "last_verified": "2026-09-14",
   "archived": false,
   "tags": [
     "javascript"
   ],
   "sources": [
     "https://github.com/cloudflare/security-audit-skill"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 92,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

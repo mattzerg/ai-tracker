@@ -25,6 +25,7 @@
   "package_urls": [],
   "created_at": "2026-02-11",
   "pushed_at": "2026-10-18",
+  "last_verified": "2026-10-18",
   "archived": false,
   "tags": [
     "agent-security",
@@ -40,5 +41,12 @@
   ],
   "sources": [
     "https://github.com/affaan-m/agentshield"
-  ]
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 58,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

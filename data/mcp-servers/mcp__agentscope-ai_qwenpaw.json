@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__agentscope-ai_qwenpaw",
+  "registry_name": "agentscope-ai/QwenPaw",
+  "name": "QwenPaw",
+  "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/agentscope-ai/QwenPaw",
+  "homepage": "http://qwenpaw.agentscope.io/",
+  "use_count": 38374,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent",
+    "agent-harness",
+    "agentscope",
+    "ai-agent",
+    "ai-agents",
+    "chatbot",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/agentscope-ai/QwenPaw"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

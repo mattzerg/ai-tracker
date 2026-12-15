@@ -10,16 +10,20 @@
     "anthropic__claude-sonnet-4-6",
     "anthropic__claude-haiku-4-5"
   ],
+  "repo_id": "github__anthropics_claude-code",
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Pay-per-use (API)",
       "monthly_usd": null,
+      "per_seat": false,
       "notes": "Token-metered via Anthropic API"
     },
     {
       "name": "Max Plan",
       "monthly_usd": 200,
+      "per_seat": false,
       "notes": "Includes Claude Code usage"
     }
   ],
@@ -40,5 +44,6 @@
   "sources": [
     "https://www.anthropic.com/claude-code"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

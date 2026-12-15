@@ -10,14 +10,17 @@
     "google__gemini-2.5-pro"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Plus",
       "monthly_usd": 20,
+      "per_seat": false,
       "notes": "Higher caps + customization"
     }
   ],
@@ -38,5 +41,6 @@
   "sources": [
     "https://notebooklm.google.com"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

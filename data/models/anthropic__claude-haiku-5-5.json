@@ -26,7 +26,25 @@
       "cached_input_per_mtok": 0.05
     }
   ],
-  "pricing_tiers_as_of": "2026-12-11",
+  "pricing_tiers_as_of": "2026-10-11",
+  "benchmarks": {
+    "aa_briefcase_v1_1": 1578,
+    "chartography_no_tools": 0.464,
+    "frontiercode_1_1_main": 0.464,
+    "gdpval_aa_v2_1": 1620,
+    "hle_no_tools": 0.459,
+    "hle_with_tools": 0.574,
+    "osworld": 0.724,
+    "quality_index": 0.91,
+    "terminal_bench": 0.392
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude/haiku",
     "docs": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
@@ -36,17 +54,6 @@
     "fast",
     "small-model"
   ],
-  "benchmarks": {
-    "aa_briefcase_v1_1": 1578,
-    "chartography_no_tools": 0.464,
-    "frontiercode_1_1_main": 0.464,
-    "gdpval_aa_v2_1": 1620,
-    "humanitys_last_exam_no_tools": 0.459,
-    "humanitys_last_exam_with_tools": 0.574,
-    "osworld_2_1_offline_subset": 0.724,
-    "quality_index": 0.91,
-    "terminal_bench_4_0": 0.392
-  },
   "sources": [
     "https://www.anthropic.com/claude-haiku-5-5",
     "https://www.anthropic.com/claude-haiku-5-5-system-card",

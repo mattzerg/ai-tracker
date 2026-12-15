@@ -17,9 +17,17 @@
   "package_urls": [],
   "created_at": "2024-12-30",
   "pushed_at": "2026-11-19",
+  "last_verified": "2026-11-19",
   "archived": false,
   "tags": [],
   "sources": [
     "https://github.com/NVIDIA/cosmos"
-  ]
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 26,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }
