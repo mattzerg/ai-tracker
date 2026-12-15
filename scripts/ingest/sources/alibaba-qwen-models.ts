@@ -18,6 +18,7 @@ interface QwenRow {
   // Qwen Max-tier models are API-only (proprietary); the numbered checkpoints
   // are open-weights. Default stays "open-weights" when unset.
   license?: Model["license"];
+  status?: Model["status"];
 }
 
 const KNOWN: QwenRow[] = [
@@ -54,6 +55,7 @@ const KNOWN: QwenRow[] = [
     inputPerMtok: 0.65,
     outputPerMtok: 3.25,
     tags: ["open-weights", "code", "long-context"],
+    status: "deprecated",
   },
   {
     apiId: "qwen3-max",
@@ -65,6 +67,7 @@ const KNOWN: QwenRow[] = [
     inputPerMtok: 0.78,
     outputPerMtok: 3.9,
     tags: ["open-weights", "frontier"],
+    status: "deprecated",
   },
   {
     apiId: "qwen3-vl-235b-a22b-instruct",
@@ -109,7 +112,7 @@ function toModel(row: QwenRow, now: Date): Model {
     links: { homepage: HOMEPAGE, docs: DOCS_URL },
     tags: row.tags,
     sources: [DOCS_URL, PRICING_URL],
-    status: "ga",
+    status: row.status ?? "ga",
   };
 }
 

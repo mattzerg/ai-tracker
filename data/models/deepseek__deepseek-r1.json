@@ -23,7 +23,7 @@
   "capability_flags": {
     "reasoning_effort": true
   },
-  "last_verified": "2026-05-10",
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://deepseek.com",
     "docs": "https://api-docs.deepseek.com/quick_start/pricing"
@@ -36,5 +36,5 @@
     "https://api-docs.deepseek.com/quick_start/pricing",
     "https://huggingface.co/deepseek-ai/DeepSeek-R1"
   ],
-  "status": "ga"
+  "status": "deprecated"
 }

@@ -23,7 +23,7 @@
   "capability_flags": {
     "tool_use": true
   },
-  "last_verified": "2026-05-10",
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://qwenlm.github.io",
     "docs": "https://qwenlm.github.io/"
@@ -38,5 +38,5 @@
     "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
     "https://llm-stats.com/models/qwen3-max"
   ],
-  "status": "ga"
+  "status": "deprecated"
 }
