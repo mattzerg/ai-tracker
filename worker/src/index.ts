@@ -69,7 +69,13 @@ function json(body: unknown, status = 200, headers: Record<string, string> = {})
   });
 }
 
-function validateEnv(env: Env): string | null {
+function validateEnv(env: Env, route: "votes" | "upvote" | "submit"): string | null {
+  if (!env.VOTES) return "VOTES";
+  if (route === "votes") return null;
+  if (route === "upvote") {
+    if (!env.TURNSTILE_SECRET) return "TURNSTILE_SECRET";
+    return null;
+  }
   for (const key of REQUIRED_KV_BINDINGS) {
     if (!env[key]) return key;
   }
@@ -345,11 +351,21 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    const missing = validateEnv(env);
-    if (missing) return json({ error: `worker misconfigured: ${missing} not set` }, 500);
-    if (req.method === "POST" && url.pathname === "/submit") return handleSubmit(req, env);
-    if (req.method === "POST" && url.pathname === "/upvote") return handleUpvote(req, env);
-    if (req.method === "GET" && url.pathname === "/votes") return handleVotes(env);
+    if (req.method === "GET" && url.pathname === "/votes") {
+      const missing = validateEnv(env, "votes");
+      if (missing) return json({ error: `worker misconfigured: ${missing} not set` }, 500);
+      return handleVotes(env);
+    }
+    if (req.method === "POST" && url.pathname === "/upvote") {
+      const missing = validateEnv(env, "upvote");
+      if (missing) return json({ error: `worker misconfigured: ${missing} not set` }, 500);
+      return handleUpvote(req, env);
+    }
+    if (req.method === "POST" && url.pathname === "/submit") {
+      const missing = validateEnv(env, "submit");
+      if (missing) return json({ error: `worker misconfigured: ${missing} not set` }, 500);
+      return handleSubmit(req, env);
+    }
     return json({ error: "not found", routes: ["POST /submit", "POST /upvote", "GET /votes"] }, 404);
   },
 };

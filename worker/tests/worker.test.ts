@@ -117,6 +117,13 @@ describe("ai-tracker Worker", () => {
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
   });
 
+  it("serves GET /votes even when submission-only ANTHROPIC_API_KEY is unset", async () => {
+    const env = { ...makeEnv(), ANTHROPIC_API_KEY: "" };
+    const res = await worker.fetch(req("/votes", { method: "GET" }), env as any);
+    expect(res.status).toBe(200);
+    expect(await readJson(res)).toMatchObject({ schema_version: 1, counts: {} });
+  });
+
   it("increments an entity vote once per ip and exposes counts", async () => {
     const env = makeEnv();
     const first = await worker.fetch(
