@@ -32,7 +32,8 @@
     "budget"
   ],
   "sources": [
-    "https://openrouter.ai/models/cohere/command-a-plus"
+    "https://openrouter.ai/models/cohere/command-a-plus",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

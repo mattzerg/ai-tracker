@@ -46,7 +46,8 @@
     "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
     "https://www.anthropic.com/news/claude-sonnet-4-6",
     "https://benchlm.ai/models/claude-sonnet-4-6",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://www.swfte.com/ai/leaderboard",
+    "https://platform.claude.com/docs/en/models/overview"
   ],
   "status": "ga"
 }

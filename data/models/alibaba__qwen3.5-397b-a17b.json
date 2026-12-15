@@ -41,7 +41,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/qwen/qwen3.5-397b-a17b",
-    "https://llm-stats.com/models/qwen3.5-397b-a17b"
+    "https://llm-stats.com/models/qwen3.5-397b-a17b",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

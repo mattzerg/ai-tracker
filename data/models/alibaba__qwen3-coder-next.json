@@ -32,7 +32,8 @@
     "budget"
   ],
   "sources": [
-    "https://openrouter.ai/models/qwen/qwen3-coder-next"
+    "https://openrouter.ai/models/qwen/qwen3-coder-next",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

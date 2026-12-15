@@ -30,7 +30,8 @@
     "general"
   ],
   "sources": [
-    "https://openrouter.ai/models/openai/gpt-chat-latest"
+    "https://openrouter.ai/models/openai/gpt-chat-latest",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

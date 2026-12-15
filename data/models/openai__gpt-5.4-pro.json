@@ -31,7 +31,8 @@
     "long-context"
   ],
   "sources": [
-    "https://openrouter.ai/models/openai/gpt-5.4-pro"
+    "https://openrouter.ai/models/openai/gpt-5.4-pro",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

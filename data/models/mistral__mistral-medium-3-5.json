@@ -35,7 +35,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/mistralai/mistral-medium-3-5",
-    "https://llm-stats.com/models/mistral-medium-3-5"
+    "https://llm-stats.com/models/mistral-medium-3-5",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

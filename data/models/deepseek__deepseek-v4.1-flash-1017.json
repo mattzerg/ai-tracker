@@ -38,7 +38,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/deepseek/deepseek-v4.1-flash-1017",
-    "https://llm-stats.com/models/deepseek-v4.1-flash-1017"
+    "https://llm-stats.com/models/deepseek-v4.1-flash-1017",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

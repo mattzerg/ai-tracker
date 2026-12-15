@@ -34,7 +34,8 @@
     "budget"
   ],
   "sources": [
-    "https://openrouter.ai/models/qwen/qwen3.7-flash"
+    "https://openrouter.ai/models/qwen/qwen3.7-flash",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

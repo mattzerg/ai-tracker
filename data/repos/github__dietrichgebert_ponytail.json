@@ -8,8 +8,8 @@
   "category": "skill",
   "language": "JavaScript",
   "license": "MIT",
-  "stars": 205707,
-  "forks": 11858,
+  "stars": 213900,
+  "forks": 12695,
   "topics": [
     "agent-skills",
     "ai-agents",
@@ -26,7 +26,7 @@
   "repo_url": "https://github.com/DietrichGebert/ponytail",
   "package_urls": [],
   "created_at": "2026-06-12",
-  "pushed_at": "2026-11-22",
+  "pushed_at": "2026-12-14",
   "last_verified": "2026-11-22",
   "archived": false,
   "tags": [

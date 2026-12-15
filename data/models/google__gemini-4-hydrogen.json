@@ -39,7 +39,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemini-4-hydrogen",
-    "https://llm-stats.com/models/gemini-4-hydrogen"
+    "https://llm-stats.com/models/gemini-4-hydrogen",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

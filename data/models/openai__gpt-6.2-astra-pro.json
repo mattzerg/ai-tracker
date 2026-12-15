@@ -32,7 +32,8 @@
     "long-context"
   ],
   "sources": [
-    "https://openrouter.ai/models/openai/gpt-6.2-astra-pro"
+    "https://openrouter.ai/models/openai/gpt-6.2-astra-pro",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

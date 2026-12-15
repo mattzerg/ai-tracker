@@ -12,7 +12,11 @@
     "audio"
   ],
   "license": "proprietary",
-  "pricing": null,
+  "pricing": {
+    "input_per_mtok": 0,
+    "output_per_mtok": 0,
+    "as_of": "2026-12-15"
+  },
   "capability_flags": {
     "structured_outputs": true,
     "tool_use": true
@@ -28,7 +32,8 @@
     "audio-gen"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/lyria-3-pro-preview"
+    "https://openrouter.ai/models/google/lyria-3-pro-preview",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

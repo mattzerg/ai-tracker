@@ -42,5 +42,24 @@
     "https://notebooklm.google.com"
   ],
   "status": "ga",
-  "radar_ring": "trial"
+  "radar_ring": "trial",
+  "signals": {
+    "signal_score": 18,
+    "counts": {
+      "newsletter": 2
+    },
+    "mentions": [
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-08"
+      },
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-09"
+      }
+    ],
+    "updated_at": "2026-06-09"
+  }
 }

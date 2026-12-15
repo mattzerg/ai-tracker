@@ -40,7 +40,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/qwen/qwen3.8-flash",
-    "https://llm-stats.com/models/qwen3.8-flash"
+    "https://llm-stats.com/models/qwen3.8-flash",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

@@ -41,5 +41,19 @@
     "https://lovable.dev"
   ],
   "status": "ga",
-  "radar_ring": "trial"
+  "radar_ring": "trial",
+  "signals": {
+    "signal_score": 9,
+    "counts": {
+      "newsletter": 1
+    },
+    "mentions": [
+      {
+        "source": "newsletter:the-ai-corner",
+        "type": "newsletter",
+        "ts": "2026-05-29"
+      }
+    ],
+    "updated_at": "2026-06-09"
+  }
 }

@@ -61,5 +61,39 @@
     "https://openai.com/index/chatgpt/"
   ],
   "status": "ga",
-  "radar_ring": "trial"
+  "radar_ring": "trial",
+  "signals": {
+    "signal_score": 77,
+    "counts": {
+      "newsletter": 5
+    },
+    "mentions": [
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-08"
+      },
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-09"
+      },
+      {
+        "source": "newsletter:the-ai-corner",
+        "type": "newsletter",
+        "ts": "2026-06-07"
+      },
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-07"
+      },
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-05"
+      }
+    ],
+    "updated_at": "2026-06-09"
+  }
 }

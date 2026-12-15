@@ -38,7 +38,8 @@
   "sources": [
     "https://openrouter.ai/models/mistralai/mistral-large-4-0",
     "https://www.swfte.com/ai/leaderboard",
-    "https://llm-stats.com/models/mistral-large-4"
+    "https://llm-stats.com/models/mistral-large-4",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

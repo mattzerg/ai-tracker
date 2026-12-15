@@ -38,7 +38,8 @@
   ],
   "sources": [
     "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
-    "https://www.anthropic.com/news/claude-haiku-4-5"
+    "https://www.anthropic.com/news/claude-haiku-4-5",
+    "https://platform.claude.com/docs/en/models/overview"
   ],
   "status": "ga"
 }

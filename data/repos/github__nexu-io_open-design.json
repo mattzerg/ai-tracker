@@ -8,8 +8,8 @@
   "category": "coding-agent",
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "stars": 111247,
-  "forks": 12531,
+  "stars": 112350,
+  "forks": 12612,
   "open_issues": 1503,
   "topics": [
     "agent-skills",
@@ -37,7 +37,7 @@
   "repo_url": "https://github.com/nexu-io/open-design",
   "package_urls": [],
   "created_at": "2026-04-28",
-  "pushed_at": "2026-12-06",
+  "pushed_at": "2026-12-15",
   "last_verified": "2026-12-06",
   "archived": false,
   "tags": [

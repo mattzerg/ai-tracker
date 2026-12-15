@@ -37,7 +37,8 @@
     "preview"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/gemini-3.1-pro-preview-customtools"
+    "https://openrouter.ai/models/google/gemini-3.1-pro-preview-customtools",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "preview"
 }

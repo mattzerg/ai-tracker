@@ -37,7 +37,8 @@
   ],
   "sources": [
     "https://openrouter.ai/models/google/gemma-4-31b-it",
-    "https://llm-stats.com/models/gemma-4-31b-it"
+    "https://llm-stats.com/models/gemma-4-31b-it",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

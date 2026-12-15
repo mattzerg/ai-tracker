@@ -25,7 +25,8 @@
     "budget"
   ],
   "sources": [
-    "https://openrouter.ai/models/meta-llama/llama-guard-4-12b"
+    "https://openrouter.ai/models/meta-llama/llama-guard-4-12b",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }

@@ -45,5 +45,34 @@
     "https://www.anthropic.com/claude-code"
   ],
   "status": "ga",
-  "radar_ring": "trial"
+  "radar_ring": "trial",
+  "signals": {
+    "signal_score": 39,
+    "counts": {
+      "newsletter": 4
+    },
+    "mentions": [
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-06-08"
+      },
+      {
+        "source": "newsletter:the-ai-corner",
+        "type": "newsletter",
+        "ts": "2026-06-08"
+      },
+      {
+        "source": "newsletter:the-ai-corner",
+        "type": "newsletter",
+        "ts": "2026-06-07"
+      },
+      {
+        "source": "newsletter:the-neuron",
+        "type": "newsletter",
+        "ts": "2026-05-18"
+      }
+    ],
+    "updated_at": "2026-06-09"
+  }
 }

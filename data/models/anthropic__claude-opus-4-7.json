@@ -50,7 +50,8 @@
     "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
     "https://www.anthropic.com/news/claude-opus-4-7",
     "https://llm-stats.com/blog/research/claude-opus-4-7-launch",
-    "https://www.swfte.com/ai/leaderboard"
+    "https://www.swfte.com/ai/leaderboard",
+    "https://platform.claude.com/docs/en/models/overview"
   ],
   "status": "ga"
 }

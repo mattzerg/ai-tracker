@@ -30,7 +30,8 @@
     "multimodal"
   ],
   "sources": [
-    "https://openrouter.ai/models/google/gemini-omni-1.1-flash"
+    "https://openrouter.ai/models/google/gemini-omni-1.1-flash",
+    "https://openrouter.ai/api/v1/models"
   ],
   "status": "ga"
 }
