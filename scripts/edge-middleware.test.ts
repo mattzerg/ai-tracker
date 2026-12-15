@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { classifyRouteBucket, classifyUserAgent, onRequest } from "./_middleware.ts";
+import { classifyRouteBucket, classifyUserAgent, onRequest } from "../functions/_middleware.ts";
 
 describe("CF Pages edge metering middleware", () => {
   it("classifies human and agent routes accurately", () => {
