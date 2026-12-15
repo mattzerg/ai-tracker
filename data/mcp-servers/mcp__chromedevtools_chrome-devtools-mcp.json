@@ -1,0 +1,38 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__chromedevtools_chrome-devtools-mcp",
+  "registry_name": "ChromeDevTools/chrome-devtools-mcp",
+  "name": "chrome-devtools-mcp",
+  "description": "Chrome DevTools for coding agents",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "homepage": "https://npmjs.org/package/chrome-devtools-mcp",
+  "use_count": 52402,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-09-21",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "typescript",
+    "browser",
+    "chrome",
+    "chrome-devtools",
+    "debugging",
+    "devtools",
+    "puppeteer"
+  ],
+  "sources": [
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 85,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

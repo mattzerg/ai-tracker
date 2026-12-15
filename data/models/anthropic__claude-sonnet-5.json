@@ -17,6 +17,25 @@
     "cached_input_per_mtok": 0.2,
     "as_of": "2026-10-10"
   },
+  "benchmarks": {
+    "arena_elo": 1479,
+    "frontiercode_1_1_main": 0.427,
+    "humaneval": 0.933,
+    "hle_no_tools": 0.574,
+    "math": 0.882,
+    "mmlu": 0.891,
+    "quality_index": 0.93,
+    "swe_bench_pro": 0.632,
+    "swe_bench_verified": 0.852,
+    "terminal_bench": 0.124
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/models/sonnet-5/overview"
@@ -30,7 +49,9 @@
   "sources": [
     "https://platform.claude.com/docs/en/models/sonnet-5/overview",
     "https://platform.claude.com/docs/en/about-claude/pricing",
-    "https://openrouter.ai/api/v1/models"
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/claude-sonnet-5"
   ],
-  "status": "ga"
+  "status": "ga",
+  "token_multiplier": 1.3
 }

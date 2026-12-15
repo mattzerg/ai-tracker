@@ -35,6 +35,8 @@
   "package_urls": [],
   "created_at": "2024-02-23",
   "pushed_at": "2026-09-21",
+  "last_verified": "2026-09-21",
+  "tool_id": "composiohq-composio",
   "archived": false,
   "tags": [
     "agentic-ai",
@@ -57,5 +59,12 @@
   ],
   "sources": [
     "https://github.com/ComposioHQ/composio"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 85,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

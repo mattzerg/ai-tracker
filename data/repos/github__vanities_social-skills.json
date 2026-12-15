@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__vanities_social-skills",
+  "owner": "vanities",
+  "name": "social-skills",
+  "full_name": "vanities/social-skills",
+  "description": "Skill-driven social media automation across IG / LinkedIn / X / Pinterest / TikTok via Claude Code + agent-browser. No platform APIs, no Python framework — markdown skills + bash + a real Chrome.",
+  "category": "browser-automation",
+  "language": "Shell",
+  "license": "GNU General Public License v3.0",
+  "stars": 7,
+  "forks": 0,
+  "open_issues": 0,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/vanities/social-skills",
+  "package_urls": [],
+  "created_at": "2026-05-04",
+  "pushed_at": "2026-06-08",
+  "last_verified": "2026-06-08",
+  "archived": false,
+  "tags": [
+    "shell"
+  ],
+  "sources": [
+    "https://github.com/vanities/social-skills"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "GNU General Public License v3.0",
+    "last_commit_days": 190,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

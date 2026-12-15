@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "entity": "openai__gpt-5.2-codex",
+  "type": "benchmark_update",
+  "summary": "GPT-5.2-Codex: new swe_bench_verified benchmark recorded (0.728).",
+  "delta": {
+    "field": "benchmarks.swe_bench_verified",
+    "from": null,
+    "to": 0.728
+  },
+  "source": "https://llm-stats.com/models/gpt-5.2-codex",
+  "submitted_by": "ingest-bot"
+}

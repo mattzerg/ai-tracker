@@ -8,6 +8,7 @@
   "built_on_models": [],
   "oss": true,
   "oss_repo": "https://github.com/triggerdotdev/trigger.dev",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -32,5 +33,6 @@
   "sources": [
     "https://github.com/triggerdotdev/trigger.dev"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

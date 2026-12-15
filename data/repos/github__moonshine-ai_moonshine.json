@@ -1,0 +1,46 @@
+{
+  "kind": "repo",
+  "id": "github__moonshine-ai_moonshine",
+  "owner": "moonshine-ai",
+  "name": "moonshine",
+  "full_name": "moonshine-ai/moonshine",
+  "description": "Very low latency speech to text, intent recognition, and text to speech, for building voice agents and interfaces",
+  "category": "inference",
+  "language": "C++",
+  "license": "Other",
+  "stars": 11648,
+  "forks": 673,
+  "open_issues": 35,
+  "topics": [
+    "intent-recognition",
+    "stt",
+    "tts",
+    "voice",
+    "voice-recognition"
+  ],
+  "homepage": "https://moonshine.ai",
+  "repo_url": "https://github.com/moonshine-ai/moonshine",
+  "package_urls": [],
+  "created_at": "2024-10-04",
+  "pushed_at": "2026-11-10",
+  "last_verified": "2026-11-10",
+  "archived": false,
+  "tags": [
+    "intent-recognition",
+    "stt",
+    "tts",
+    "voice",
+    "voice-recognition",
+    "c++"
+  ],
+  "sources": [
+    "https://github.com/moonshine-ai/moonshine"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 35,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

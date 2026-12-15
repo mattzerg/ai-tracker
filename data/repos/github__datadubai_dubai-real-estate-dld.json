@@ -1,0 +1,40 @@
+{
+  "kind": "repo",
+  "id": "github__datadubai_dubai-real-estate-dld",
+  "owner": "datadubai",
+  "name": "dubai-real-estate-dld",
+  "full_name": "datadubai/dubai-real-estate-dld",
+  "description": "Dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.",
+  "category": "mcp",
+  "language": null,
+  "license": null,
+  "stars": null,
+  "forks": null,
+  "topics": [
+    "mcp",
+    "mcp-server"
+  ],
+  "homepage": "https://datadubai.ae/mcp/",
+  "repo_url": "https://github.com/datadubai/dubai-real-estate-dld",
+  "package_urls": [],
+  "created_at": null,
+  "pushed_at": null,
+  "last_verified": "2026-12-15",
+  "tool_id": "mcp-datadubai-dubai-real-estate-dld",
+  "archived": false,
+  "tags": [
+    "mcp",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/datadubai/dubai-real-estate-dld",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": null,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

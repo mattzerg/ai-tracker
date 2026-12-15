@@ -1,0 +1,31 @@
+{
+  "kind": "tool",
+  "id": "orgo",
+  "name": "Orgo",
+  "vendor": "Orgo",
+  "category": "browser-automation",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": null,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "links": {
+    "homepage": "https://orgo.ai"
+  },
+  "tags": [
+    "computer-use",
+    "sandboxes",
+    "agent-infra",
+    "desktop"
+  ],
+  "sources": [
+    "https://orgo.ai"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

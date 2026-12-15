@@ -1,0 +1,61 @@
+{
+  "kind": "repo",
+  "id": "github__debpalash_voicestudio",
+  "owner": "debpalash",
+  "name": "VoiceStudio",
+  "full_name": "debpalash/VoiceStudio",
+  "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+  "category": "inference",
+  "language": "Python",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 121411,
+  "forks": 13553,
+  "open_issues": 10,
+  "topics": [
+    "ai",
+    "audiobook",
+    "cuda",
+    "dubbing",
+    "elevenlabs-alternative",
+    "huggingface",
+    "local-first",
+    "mlx",
+    "omnivoice-studio",
+    "speech-to-text",
+    "text-to-speech",
+    "transcription",
+    "translate",
+    "tts",
+    "voice-ai",
+    "voice-cloning",
+    "voice-generation",
+    "voicestudio",
+    "workflow"
+  ],
+  "homepage": "https://voicestudio.sh",
+  "repo_url": "https://github.com/debpalash/VoiceStudio",
+  "package_urls": [],
+  "created_at": "2026-04-09",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "audiobook",
+    "cuda",
+    "dubbing",
+    "elevenlabs-alternative",
+    "huggingface",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/debpalash/VoiceStudio"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

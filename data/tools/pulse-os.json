@@ -1,0 +1,29 @@
+{
+  "kind": "tool",
+  "id": "pulse-os",
+  "name": "PULSE",
+  "vendor": "Vaylo Studios",
+  "category": "ops",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": null,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://vaylostudios.com/pulse"
+  },
+  "tags": [
+    "personal-os",
+    "agent-workspace",
+    "productivity"
+  ],
+  "sources": [
+    "https://vaylostudios.com/pulse"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

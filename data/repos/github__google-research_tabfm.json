@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__google-research_tabfm",
+  "owner": "google-research",
+  "name": "tabfm",
+  "full_name": "google-research/tabfm",
+  "description": "TabFM (Tabular Foundation Model) is a pretrained tabular foundation model developed by Google Research for tabular data regression and classification.",
+  "category": "other",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 2868,
+  "forks": 287,
+  "open_issues": 51,
+  "topics": [],
+  "homepage": "https://research.google/blog/introducing-tabfm-a-zero-shot-foundation-model-for-tabular-data/",
+  "repo_url": "https://github.com/google-research/tabfm",
+  "package_urls": [],
+  "created_at": "2026-06-16",
+  "pushed_at": "2026-11-20",
+  "last_verified": "2026-11-20",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/google-research/tabfm"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 25,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

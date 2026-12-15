@@ -1,0 +1,48 @@
+{
+  "kind": "model",
+  "id": "deepseek__deepseek-v4-pro-0813",
+  "name": "DeepSeek V4 Pro 0813",
+  "provider": "deepseek",
+  "released": "2026-08-12",
+  "context_window": 1048576,
+  "output_window": 943718,
+  "modalities": [
+    "text"
+  ],
+  "license": "mit",
+  "pricing": {
+    "input_per_mtok": 0.111,
+    "output_per_mtok": 4.3,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "arena_elo": 1461,
+    "humaneval": 0.916,
+    "hle_no_tools": 0.6,
+    "math": 0.879,
+    "mmlu": 0.882,
+    "quality_index": 0.89
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://api-docs.deepseek.com/",
+    "card": "https://openrouter.ai/models/deepseek/deepseek-v4-pro-0813"
+  },
+  "tags": [
+    "frontier",
+    "long-context",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/deepseek/deepseek-v4-pro-0813",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/deepseek-v4-pro-0813"
+  ],
+  "status": "ga"
+}

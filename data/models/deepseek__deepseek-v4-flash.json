@@ -15,6 +15,20 @@
     "output_per_mtok": 0.28,
     "as_of": "2026-05-09"
   },
+  "benchmarks": {
+    "arena_elo": 1441,
+    "humaneval": 0.872,
+    "math": 0.824,
+    "mmlu": 0.846,
+    "quality_index": 0.84
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://deepseek.com",
     "docs": "https://api-docs.deepseek.com"
@@ -26,7 +40,8 @@
   ],
   "sources": [
     "https://api-docs.deepseek.com/quick_start/pricing",
-    "https://openrouter.ai/api/v1/models"
+    "https://openrouter.ai/api/v1/models",
+    "https://www.swfte.com/ai/leaderboard"
   ],
   "status": "ga"
 }

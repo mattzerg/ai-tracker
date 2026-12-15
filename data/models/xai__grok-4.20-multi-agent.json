@@ -15,6 +15,12 @@
     "output_per_mtok": 6,
     "as_of": "2026-05-09"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://x.ai",
     "docs": "https://docs.x.ai/docs/models"

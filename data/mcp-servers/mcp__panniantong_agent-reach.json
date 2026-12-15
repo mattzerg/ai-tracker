@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__panniantong_agent-reach",
+  "registry_name": "Panniantong/Agent-Reach",
+  "name": "Agent-Reach",
+  "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/Panniantong/Agent-Reach",
+  "use_count": 116460,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-24",
+  "tags": [
+    "mcp",
+    "agent-infrastructure",
+    "ai-agent",
+    "ai-search",
+    "automation",
+    "bilibili",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/Panniantong/Agent-Reach"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

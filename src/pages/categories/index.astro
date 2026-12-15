@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../../lib/site.ts";
 import Base from "../../layouts/Base.astro";
 import { loadTools } from "../../lib/data.ts";
 
@@ -35,33 +36,41 @@ rows.sort((a, b) => b.toolCount - a.toolCount);
   <h1>Categories</h1>
   <p>{rows.length} categories · {tools.length} tools combined.</p>
 
-  <table class="categories">
-    <thead>
-      <tr>
-        <th>Category</th>
-        <th>Tools</th>
-        <th>OSS</th>
-        <th>Free tier</th>
-        <th>Vendors</th>
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map((r) => (
+  <div class="table-wrap">
+    <table class="categories">
+      <thead>
         <tr>
-          <td><a href={`/categories/${r.name}`}>{r.name}</a></td>
-          <td class="num">{r.toolCount}</td>
-          <td class="num">{r.ossCount}</td>
-          <td class="num">{r.freeTierCount}</td>
-          <td class="num">{r.vendors}</td>
+          <th>Category</th>
+          <th class="num">Tools</th>
+          <th class="num">OSS</th>
+          <th class="num">Free tier</th>
+          <th class="num">Vendors</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="cat-col"><a href={`${siteBase}/categories/${r.name}`}>{r.name}</a></td>
+            <td class="num">{r.toolCount}</td>
+            <td class="num">{r.ossCount}</td>
+            <td class="num">{r.freeTierCount}</td>
+            <td class="num">{r.vendors}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   <style>
-    table.categories { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 1rem; }
-    table.categories th, table.categories td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid #eee; }
-    table.categories th { background: #f9f9f9; font-weight: 600; }
-    table.categories td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line, #d8dee8); border-radius: 10px; background: var(--surface, #fff); margin-top: 1rem; }
+    table.categories { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 0.92rem; }
+    table.categories th, table.categories td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    table.categories tbody tr:last-child td { border-bottom: none; }
+    table.categories tbody tr:hover { background: #f8fafc; }
+    table.categories th { background: #f8fafc; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; white-space: nowrap; }
+    table.categories th.num, table.categories td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.categories td.cat-col { white-space: nowrap; }
+    table.categories td.cat-col a { color: var(--text, #18202f); font-weight: 650; text-decoration: none; }
+    table.categories td.cat-col a:hover { color: var(--accent, #0f6b5f); text-decoration: underline; }
   </style>
 </Base>

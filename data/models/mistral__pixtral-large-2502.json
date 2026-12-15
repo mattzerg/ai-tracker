@@ -1,0 +1,31 @@
+{
+  "kind": "model",
+  "id": "mistral__pixtral-large-2502",
+  "name": "Pixtral Large 2502",
+  "provider": "mistral",
+  "released": "2026-11-20",
+  "context_window": 128000,
+  "output_window": 102400,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "apache-2.0",
+  "pricing": {
+    "input_per_mtok": 2,
+    "output_per_mtok": 6,
+    "as_of": "2026-12-01"
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://docs.mistral.ai/getting-started/models/models_overview/",
+    "card": "https://openrouter.ai/models/mistralai/pixtral-large-2502"
+  },
+  "tags": [
+    "multimodal"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/mistralai/pixtral-large-2502"
+  ],
+  "status": "ga"
+}

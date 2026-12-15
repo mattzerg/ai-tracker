@@ -1,0 +1,32 @@
+{
+  "kind": "tool",
+  "id": "acrylic",
+  "name": "Acrylic (formerly Yapper)",
+  "vendor": "Acrylic",
+  "category": "video-gen",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": null,
+  "modalities": [
+    "image",
+    "video",
+    "text"
+  ],
+  "links": {
+    "homepage": "https://acrylic.so/"
+  },
+  "tags": [
+    "video-gen",
+    "image-gen",
+    "mcp",
+    "api"
+  ],
+  "sources": [
+    "https://acrylic.so/"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

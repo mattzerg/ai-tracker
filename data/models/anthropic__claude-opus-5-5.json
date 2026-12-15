@@ -17,6 +17,22 @@
     "cached_input_per_mtok": 0.2,
     "as_of": "2026-10-10"
   },
+  "benchmarks": {
+    "aa_briefcase_v1_1": 1822,
+    "arena_elo": 1509,
+    "frontiercode_1_1_main": 0.544,
+    "gdpval_aa_v2_1": 1846,
+    "quality_index": 0.99,
+    "swe_bench_pro": 0.899,
+    "terminal_bench": 0.664
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
@@ -31,7 +47,16 @@
     "https://platform.claude.com/docs/en/models/opus-5-5/overview",
     "https://platform.claude.com/docs/en/about-claude/pricing",
     "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
-    "https://openrouter.ai/api/v1/models"
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/claude-opus-5-5"
   ],
-  "status": "ga"
+  "status": "ga",
+  "token_multiplier": 1.3,
+  "refusal_risk": [
+    "cyber",
+    "bio",
+    "frontier_llm",
+    "reasoning_extraction",
+    "general_harms"
+  ]
 }

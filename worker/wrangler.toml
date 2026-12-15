@@ -20,7 +20,7 @@ workers_dev = true
 [vars]
 GITHUB_REPO = "mattzerg/ai-tracker"
 QUEUE_BRANCH = "submissions/queue"
-ANTHROPIC_MODEL = "claude-haiku-4-5-20251001"
+ANTHROPIC_MODEL = "claude-haiku-5-5"
 MODERATION_MIN_CONFIDENCE = "0.4"
 RATE_LIMIT_PER_DAY = "5"
 

@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__msitarzewski_agency-agents-app",
+  "owner": "msitarzewski",
+  "name": "agency-agents-app",
+  "full_name": "msitarzewski/agency-agents-app",
+  "description": "Agency Agents is a small, native app for browsing, installing, and tracking the agent personas from msitarzewski/agency-agents across the AI coding tools you actually use.",
+  "category": "agent-framework",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 1101,
+  "forks": 299,
+  "open_issues": 21,
+  "topics": [],
+  "homepage": "https://agencyagents.app",
+  "repo_url": "https://github.com/msitarzewski/agency-agents-app",
+  "package_urls": [],
+  "created_at": "2026-06-08",
+  "pushed_at": "2026-11-28",
+  "last_verified": "2026-11-28",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/msitarzewski/agency-agents-app"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 17,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

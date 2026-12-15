@@ -1,0 +1,61 @@
+{
+  "kind": "repo",
+  "id": "github__openmontageinc_openmontage",
+  "owner": "OpenMontageInc",
+  "name": "OpenMontage",
+  "full_name": "OpenMontageInc/OpenMontage",
+  "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
+  "category": "coding-agent",
+  "language": "Python",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 84906,
+  "forks": 11593,
+  "open_issues": 369,
+  "topics": [
+    "agent",
+    "agentic-ai",
+    "ai",
+    "claude",
+    "copilot",
+    "cursor",
+    "elevenlabs",
+    "ffmpeg",
+    "flux",
+    "image-generation",
+    "open-source",
+    "openai",
+    "python",
+    "remotion",
+    "stable-diffusion",
+    "text-to-speech",
+    "text-to-video",
+    "video-generation",
+    "video-production"
+  ],
+  "homepage": "https://www.openmontage.video/",
+  "repo_url": "https://github.com/OpenMontageInc/OpenMontage",
+  "package_urls": [],
+  "created_at": "2026-03-29",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "agentic-ai",
+    "ai",
+    "claude",
+    "copilot",
+    "cursor",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/OpenMontageInc/OpenMontage"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

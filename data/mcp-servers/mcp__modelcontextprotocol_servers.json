@@ -1,0 +1,34 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__modelcontextprotocol_servers",
+  "registry_name": "modelcontextprotocol/servers",
+  "name": "servers",
+  "description": "Reference and community Model Context Protocol servers.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/modelcontextprotocol/servers",
+  "homepage": "https://modelcontextprotocol.io/",
+  "use_count": 90514,
+  "requires_auth": null,
+  "license": "Other",
+  "updated_at": "2026-09-03",
+  "tags": [
+    "mcp",
+    "protocol",
+    "servers",
+    "typescript",
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 103,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

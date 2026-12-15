@@ -1,0 +1,62 @@
+{
+  "kind": "repo",
+  "id": "github__evermind-ai_skillcorpus",
+  "owner": "EverMind-AI",
+  "name": "SkillCorpus",
+  "full_name": "EverMind-AI/SkillCorpus",
+  "description": "Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora—with retrieval and evaluation tooling included.",
+  "category": "rag",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 710,
+  "forks": 117,
+  "open_issues": 4,
+  "topics": [
+    "agent-memory",
+    "agent-skills",
+    "ai-agents",
+    "benchmark",
+    "dataset",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "embeddings",
+    "hugginface",
+    "information-retrieval",
+    "llm-agents",
+    "llm-evaluation",
+    "long-term-memory",
+    "python",
+    "reranking",
+    "semantic-search",
+    "skill-md",
+    "skill-routing",
+    "vector-search"
+  ],
+  "homepage": "https://evermind.ai/skillhub",
+  "repo_url": "https://github.com/EverMind-AI/SkillCorpus",
+  "package_urls": [],
+  "created_at": "2026-08-11",
+  "pushed_at": "2026-11-26",
+  "last_verified": "2026-11-26",
+  "archived": false,
+  "tags": [
+    "agent-memory",
+    "agent-skills",
+    "ai-agents",
+    "benchmark",
+    "dataset",
+    "deepseek-harness",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/EverMind-AI/SkillCorpus"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 19,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

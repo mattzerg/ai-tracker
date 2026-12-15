@@ -1,0 +1,40 @@
+{
+  "kind": "repo",
+  "id": "github__microsoft_playwright-mcp",
+  "owner": "microsoft",
+  "name": "playwright-mcp",
+  "full_name": "microsoft/playwright-mcp",
+  "description": "Playwright MCP server",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "Apache License 2.0",
+  "stars": 40396,
+  "forks": 3525,
+  "open_issues": 4,
+  "topics": [
+    "mcp",
+    "playwright"
+  ],
+  "homepage": "https://www.npmjs.com/package/@playwright/mcp",
+  "repo_url": "https://github.com/microsoft/playwright-mcp",
+  "package_urls": [],
+  "created_at": "2025-03-21",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "mcp",
+    "playwright",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/microsoft/playwright-mcp"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

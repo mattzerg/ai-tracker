@@ -16,6 +16,18 @@
     "output_per_mtok": 0.88,
     "as_of": "2026-05-11"
   },
+  "benchmarks": {
+    "aime_2025": 0.747,
+    "mmlu": 0.888,
+    "mmlu_pro": 0.818,
+    "osworld": 0.667
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://qwenlm.github.io",
     "docs": "https://qwenlm.github.io/"
@@ -28,7 +40,8 @@
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://qwenlm.github.io/",
-    "https://help.aliyun.com/zh/dashscope/developer-reference/api-details"
+    "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
+    "https://llm-stats.com/models/qwen3-vl-235b-a22b-instruct"
   ],
   "status": "ga"
 }

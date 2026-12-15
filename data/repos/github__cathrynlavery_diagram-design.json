@@ -1,0 +1,51 @@
+{
+  "kind": "repo",
+  "id": "github__cathrynlavery_diagram-design",
+  "owner": "cathrynlavery",
+  "name": "diagram-design",
+  "full_name": "cathrynlavery/diagram-design",
+  "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+  "category": "coding-agent",
+  "language": "HTML",
+  "license": "MIT",
+  "stars": 79759,
+  "forks": 5604,
+  "open_issues": 31,
+  "topics": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "data-visualization",
+    "diagrams",
+    "drawio",
+    "mermaid",
+    "svg"
+  ],
+  "homepage": "https://diagramdesign.dev",
+  "repo_url": "https://github.com/cathrynlavery/diagram-design",
+  "package_urls": [],
+  "created_at": "2026-04-16",
+  "pushed_at": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "data-visualization",
+    "diagrams",
+    "drawio",
+    "html",
+    "skill"
+  ],
+  "sources": [
+    "https://github.com/cathrynlavery/diagram-design"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 10,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

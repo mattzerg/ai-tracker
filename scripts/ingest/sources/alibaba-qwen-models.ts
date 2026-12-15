@@ -15,12 +15,28 @@ interface QwenRow {
   inputPerMtok: number;
   outputPerMtok: number;
   tags: string[];
+  // Qwen Max-tier models are API-only (proprietary); the numbered checkpoints
+  // are open-weights. Default stays "open-weights" when unset.
+  license?: Model["license"];
+  status?: Model["status"];
 }
 
 const KNOWN: QwenRow[] = [
   {
+    apiId: "qwen3.7-max",
+    name: "Qwen3.7 Max",
+    released: "2026-05-20",
+    contextWindow: 1_000_000,
+    outputWindow: 65_536,
+    modalities: ["text"],
+    inputPerMtok: 2.5,
+    outputPerMtok: 7.5,
+    tags: ["frontier", "long-context", "agentic-coding"],
+    license: "proprietary",
+  },
+  {
     apiId: "qwen3.5-plus-20260420",
-    name: "Qwen3.5 Plus 2026-04-20",
+    name: "Qwen3.5 Plus",
     released: "2026-04-27",
     contextWindow: 1_000_000,
     outputWindow: 65_536,
@@ -39,6 +55,7 @@ const KNOWN: QwenRow[] = [
     inputPerMtok: 0.65,
     outputPerMtok: 3.25,
     tags: ["open-weights", "code", "long-context"],
+    status: "deprecated",
   },
   {
     apiId: "qwen3-max",
@@ -50,6 +67,7 @@ const KNOWN: QwenRow[] = [
     inputPerMtok: 0.78,
     outputPerMtok: 3.9,
     tags: ["open-weights", "frontier"],
+    status: "deprecated",
   },
   {
     apiId: "qwen3-vl-235b-a22b-instruct",
@@ -85,7 +103,7 @@ function toModel(row: QwenRow, now: Date): Model {
     context_window: row.contextWindow,
     output_window: row.outputWindow,
     modalities: row.modalities,
-    license: "open-weights",
+    license: row.license ?? "open-weights",
     pricing: {
       input_per_mtok: row.inputPerMtok,
       output_per_mtok: row.outputPerMtok,
@@ -94,7 +112,7 @@ function toModel(row: QwenRow, now: Date): Model {
     links: { homepage: HOMEPAGE, docs: DOCS_URL },
     tags: row.tags,
     sources: [DOCS_URL, PRICING_URL],
-    status: "ga",
+    status: row.status ?? "ga",
   };
 }
 

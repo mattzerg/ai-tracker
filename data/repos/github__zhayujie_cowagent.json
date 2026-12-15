@@ -1,0 +1,59 @@
+{
+  "kind": "repo",
+  "id": "github__zhayujie_cowagent",
+  "owner": "zhayujie",
+  "name": "CowAgent",
+  "full_name": "zhayujie/CowAgent",
+  "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
+  "category": "mcp",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 48168,
+  "forks": 10463,
+  "open_issues": 75,
+  "topics": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "chatgpt-on-wechat",
+    "claude",
+    "claude-code",
+    "codex",
+    "cowagent",
+    "deepseek",
+    "harness",
+    "llm",
+    "mcp",
+    "multi-agent",
+    "openai",
+    "openclaw",
+    "personal-agent",
+    "skills"
+  ],
+  "homepage": "https://cowagent.ai",
+  "repo_url": "https://github.com/zhayujie/CowAgent",
+  "package_urls": [],
+  "created_at": "2022-08-07",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "chatgpt-on-wechat",
+    "claude",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/zhayujie/CowAgent"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

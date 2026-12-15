@@ -11,10 +11,12 @@
     "anthropic__claude-haiku-4-5"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Pro",
@@ -35,6 +37,7 @@
     {
       "name": "Enterprise",
       "monthly_usd": null,
+      "per_seat": false,
       "notes": "Contact sales"
     }
   ],
@@ -55,5 +58,6 @@
     "https://claude.ai",
     "https://www.anthropic.com/claude"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

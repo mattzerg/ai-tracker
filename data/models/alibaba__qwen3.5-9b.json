@@ -1,0 +1,43 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.5-9b",
+  "name": "Qwen3.5-9B",
+  "provider": "alibaba",
+  "released": "2026-03-10",
+  "context_window": 262144,
+  "output_window": 40960,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.085,
+    "output_per_mtok": 0.125,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "gpqa_diamond": 0.817,
+    "mmlu_pro": 0.825
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.5-9b"
+  },
+  "tags": [
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.5-9b",
+    "https://llm-stats.com/models/qwen3.5-9b"
+  ],
+  "status": "ga"
+}

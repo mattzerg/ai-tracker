@@ -6,8 +6,10 @@
   "category": "rag",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__1panel-dev_maxkb",
   "oss": true,
   "oss_repo": "https://github.com/1Panel-dev/MaxKB",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
@@ -32,5 +34,6 @@
   "sources": [
     "https://github.com/1Panel-dev/MaxKB"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "assess"
 }

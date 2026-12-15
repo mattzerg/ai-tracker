@@ -6,8 +6,10 @@
   "category": "agent-framework",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__twigpine_openclaude",
   "oss": false,
   "oss_repo": "https://github.com/Twigpine/openclaude",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [],
   "free_tier": null,
   "pricing_notes": "No whole-project free-use grant is established. Contributor modifications and underlying proprietary code have different terms. Hosted pricing and model/API or infrastructure costs are untracked.",
@@ -16,7 +18,6 @@
     "notes": "MIT applies only to contributor modifications where legally permissible. The underlying Anthropic-derived code remains proprietary; the project states that distribution is not authorized by Anthropic.",
     "source": "https://raw.githubusercontent.com/Twigpine/openclaude/main/LICENSE"
   },
-  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
   "modalities": [],
   "links": {
     "homepage": "https://openclaude.twigpine.com",
@@ -30,5 +31,7 @@
     "https://raw.githubusercontent.com/Twigpine/openclaude/main/LICENSE",
     "https://raw.githubusercontent.com/Twigpine/openclaude/main/README.md"
   ],
-  "status": null
+  "status": null,
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "radar_ring": "assess"
 }

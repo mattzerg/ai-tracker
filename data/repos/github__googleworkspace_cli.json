@@ -1,0 +1,58 @@
+{
+  "kind": "repo",
+  "id": "github__googleworkspace_cli",
+  "owner": "googleworkspace",
+  "name": "cli",
+  "full_name": "googleworkspace/cli",
+  "description": "Community CLI for Google Workspace APIs.",
+  "category": "workflow-automation",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 32594,
+  "forks": 2025,
+  "open_issues": 136,
+  "topics": [
+    "agent-skills",
+    "ai-agent",
+    "automation",
+    "cli",
+    "discovery-api",
+    "gemini-cli-extension",
+    "google-admin",
+    "google-api",
+    "google-calendar",
+    "google-chat",
+    "google-docs",
+    "google-drive",
+    "google-sheets",
+    "google-workspace",
+    "oauth2",
+    "rust"
+  ],
+  "homepage": "https://developers.google.com/workspace/guides/workspace-cli",
+  "repo_url": "https://github.com/googleworkspace/cli",
+  "package_urls": [],
+  "created_at": "2026-03-02",
+  "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-agent",
+    "automation",
+    "cli",
+    "discovery-api",
+    "gemini-cli-extension",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/googleworkspace/cli"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "repo",
+  "id": "github__feder-cr_jobs-applier-ai-agent",
+  "owner": "feder-cr",
+  "name": "Jobs_Applier_AI_Agent",
+  "full_name": "feder-cr/Jobs_Applier_AI_Agent",
+  "description": "AIHawk: AI job application bot, automated job search, job hunting, auto-apply to resume-matching jobs while you sleep.",
+  "category": "browser-automation",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 32710,
+  "forks": 4774,
+  "open_issues": 1,
+  "topics": [
+    "agentic-ai",
+    "ai-agent",
+    "ai-automation",
+    "aihawk",
+    "automation",
+    "autonomous-agents",
+    "browser-automation",
+    "cv",
+    "firefox",
+    "hr",
+    "job-board",
+    "job-search",
+    "jobs",
+    "linkedin",
+    "playwright",
+    "python",
+    "recruiting",
+    "recruitment",
+    "resume",
+    "terminal-app"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+  "package_urls": [],
+  "created_at": "2024-08-04",
+  "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
+  "archived": false,
+  "tags": [
+    "agentic-ai",
+    "ai-agent",
+    "ai-automation",
+    "aihawk",
+    "automation",
+    "autonomous-agents",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/feder-cr/Jobs_Applier_AI_Agent"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

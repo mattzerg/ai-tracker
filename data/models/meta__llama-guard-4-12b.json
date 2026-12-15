@@ -1,0 +1,31 @@
+{
+  "kind": "model",
+  "id": "meta__llama-guard-4-12b",
+  "name": "Llama Guard 4 12B",
+  "provider": "meta",
+  "released": "2025-04-30",
+  "context_window": 163840,
+  "output_window": 16384,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "llama-community",
+  "pricing": {
+    "input_per_mtok": 0.18,
+    "output_per_mtok": 0.18,
+    "as_of": "2026-12-01"
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://www.llama.com/",
+    "card": "https://openrouter.ai/models/meta-llama/llama-guard-4-12b"
+  },
+  "tags": [
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/meta-llama/llama-guard-4-12b"
+  ],
+  "status": "ga"
+}

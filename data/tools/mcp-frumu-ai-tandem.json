@@ -1,0 +1,40 @@
+{
+  "kind": "tool",
+  "id": "mcp-frumu-ai-tandem",
+  "name": "ac.tandem/docs-mcp",
+  "vendor": "frumu-ai",
+  "category": "mcp",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__frumu-ai_tandem",
+  "oss": true,
+  "oss_repo": "https://github.com/frumu-ai/tandem",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Open-source MCP server"
+    }
+  ],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://github.com/frumu-ai/tandem"
+  },
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/frumu-ai/tandem",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

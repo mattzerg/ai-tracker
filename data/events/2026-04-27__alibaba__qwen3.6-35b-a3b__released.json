@@ -1,0 +1,8 @@
+{
+  "date": "2026-04-27",
+  "entity": "alibaba__qwen3.6-35b-a3b",
+  "type": "released",
+  "summary": "Qwen3.6 35B A3B released by alibaba. 262,144-token context.",
+  "source": "https://openrouter.ai/models/qwen/qwen3.6-35b-a3b",
+  "submitted_by": "ingest-bot"
+}

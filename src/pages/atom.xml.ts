@@ -1,3 +1,4 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
 import { entityById, eventSlug, loadEvents } from "../lib/data.ts";
 
@@ -15,7 +16,7 @@ function rfc3339(dateStr: string): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const events = loadEvents().slice(0, 100);
   const updated = events.length ? rfc3339(events[0].date) : new Date().toISOString();
 

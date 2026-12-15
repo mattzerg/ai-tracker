@@ -1,0 +1,63 @@
+{
+  "kind": "repo",
+  "id": "github__morluto_rea",
+  "owner": "morluto",
+  "name": "rea",
+  "full_name": "morluto/rea",
+  "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 490991,
+  "forks": 118550,
+  "open_issues": 1141,
+  "topics": [
+    "agent-skills",
+    "ai",
+    "android",
+    "claude-code",
+    "cli",
+    "cpp",
+    "dsh-plugin",
+    "html",
+    "java",
+    "javascript",
+    "linux",
+    "mcp",
+    "nodejs",
+    "python",
+    "rea",
+    "react",
+    "rust",
+    "security",
+    "touhou",
+    "typescript"
+  ],
+  "homepage": "https://rea.tools",
+  "repo_url": "https://github.com/morluto/rea",
+  "package_urls": [],
+  "created_at": "2026-04-14",
+  "pushed_at": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai",
+    "android",
+    "claude-code",
+    "cli",
+    "cpp",
+    "typescript",
+    "skill"
+  ],
+  "sources": [
+    "https://github.com/morluto/rea"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

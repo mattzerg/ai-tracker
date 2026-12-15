@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__mindsdb_mindshub",
+  "registry_name": "mindsdb/mindshub",
+  "name": "mindshub",
+  "description": "The unified workspace where open-source models get things done for you.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/mindsdb/mindshub",
+  "homepage": "https://mindshub.ai",
+  "use_count": 39904,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-25",
+  "tags": [
+    "mcp",
+    "agents",
+    "ai",
+    "anton",
+    "artificial-inteligence",
+    "claude",
+    "claude-cowork",
+    "makefile"
+  ],
+  "sources": [
+    "https://github.com/mindsdb/mindshub"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 20,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

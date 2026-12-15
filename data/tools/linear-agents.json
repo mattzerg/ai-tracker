@@ -1,0 +1,34 @@
+{
+  "kind": "tool",
+  "id": "linear-agents",
+  "name": "Linear Agent Sessions",
+  "vendor": "Linear",
+  "category": "agent-framework",
+  "released": "2026-06-11",
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-06-11",
+  "pricing_tiers": [],
+  "free_tier": true,
+  "pricing_notes": "Included across Linear workspace plans; external agent providers billed separately.",
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://linear.app",
+    "changelog": "https://linear.app/changelog/2026-06-11-coding-sessions"
+  },
+  "tags": [
+    "coding",
+    "issue-tracker",
+    "agent-sessions",
+    "workflow"
+  ],
+  "sources": [
+    "https://linear.app",
+    "https://linear.app/changelog/2026-06-11-coding-sessions"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

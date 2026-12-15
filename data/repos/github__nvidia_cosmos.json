@@ -1,0 +1,33 @@
+{
+  "kind": "repo",
+  "id": "github__nvidia_cosmos",
+  "owner": "NVIDIA",
+  "name": "cosmos",
+  "full_name": "NVIDIA/cosmos",
+  "description": "NVIDIA Cosmos is an open platform of world models, datasets, and tools that enables developers to build Physical AI for robots, autonomous vehicles, smart infrastructure, and more.",
+  "category": "inference",
+  "language": null,
+  "license": "Other",
+  "stars": 12511,
+  "forks": 975,
+  "open_issues": 14,
+  "topics": [],
+  "homepage": "https://www.nvidia.com/en-us/ai/cosmos/",
+  "repo_url": "https://github.com/NVIDIA/cosmos",
+  "package_urls": [],
+  "created_at": "2024-12-30",
+  "pushed_at": "2026-11-19",
+  "last_verified": "2026-11-19",
+  "archived": false,
+  "tags": [],
+  "sources": [
+    "https://github.com/NVIDIA/cosmos"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 26,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "repo",
+  "id": "github__harvard-edge_cs249r-book",
+  "owner": "harvard-edge",
+  "name": "cs249r_book",
+  "full_name": "harvard-edge/cs249r_book",
+  "description": "Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • Harvard CS249r | https://mlsysbook.ai",
+  "category": "agent-framework",
+  "language": "Python",
+  "license": "Other",
+  "stars": 30370,
+  "forks": 3736,
+  "open_issues": 5,
+  "topics": [
+    "agentic-ai",
+    "ai-agents",
+    "artificial-intelligence",
+    "cloud-ml",
+    "computer-systems",
+    "courseware",
+    "deep-learning",
+    "edge-machine-learning",
+    "embedded-ml",
+    "embodied-ai",
+    "machine-learning",
+    "machine-learning-systems",
+    "mlsys",
+    "mobile-ml",
+    "physical-ai",
+    "robotics",
+    "textbook",
+    "tinyml"
+  ],
+  "homepage": "https://mlsysbook.ai",
+  "repo_url": "https://github.com/harvard-edge/cs249r_book",
+  "package_urls": [],
+  "created_at": "2023-09-06",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agentic-ai",
+    "ai-agents",
+    "artificial-intelligence",
+    "cloud-ml",
+    "computer-systems",
+    "courseware",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/harvard-edge/cs249r_book"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

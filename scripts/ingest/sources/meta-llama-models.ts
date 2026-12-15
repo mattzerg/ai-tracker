@@ -19,6 +19,7 @@ interface LlamaRow {
   outputPerMtok: number;
   tags: string[];
   sourcesExtra?: string[];
+  status?: Model["status"];
 }
 
 const KNOWN: LlamaRow[] = [
@@ -67,6 +68,8 @@ const KNOWN: LlamaRow[] = [
     inputPerMtok: 0.245,
     outputPerMtok: 0.245,
     tags: ["open-weights", "multimodal", "small"],
+    sourcesExtra: ["https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct"],
+    status: "deprecated",
   },
 ];
 
@@ -89,7 +92,7 @@ function toModel(row: LlamaRow, now: Date): Model {
     links: { homepage: HOMEPAGE, docs: DOCS_URL },
     tags: row.tags,
     sources: [DOCS_URL, ...(row.sourcesExtra ?? [])],
-    status: "ga",
+    status: row.status ?? "ga",
   };
 }
 

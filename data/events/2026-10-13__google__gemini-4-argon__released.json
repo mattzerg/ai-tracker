@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-13",
+  "entity": "google__gemini-4-argon",
+  "type": "released",
+  "summary": "Gemini 4 Argon released by google. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-4-argon",
+  "submitted_by": "ingest-bot"
+}

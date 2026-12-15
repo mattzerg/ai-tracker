@@ -1,0 +1,44 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6.1-terra",
+  "name": "GPT-6.1 Terra",
+  "provider": "openai",
+  "released": "2026-10-26",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 1,
+    "output_per_mtok": 5,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "quality_index": 0.96,
+    "terminal_bench": 0.503
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6.1-terra"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6.1-terra",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/gpt-6.1-terra"
+  ],
+  "status": "ga"
+}

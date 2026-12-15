@@ -1,0 +1,42 @@
+{
+  "kind": "model",
+  "id": "xai__grok-4.7",
+  "name": "Grok 4.7",
+  "provider": "xai",
+  "released": "2026-09-21",
+  "context_window": 500000,
+  "output_window": 450000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2,
+    "output_per_mtok": 6,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "aa_briefcase_v1_1": 1657,
+    "terminal_bench": 0.38
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://docs.x.ai/docs/models",
+    "card": "https://openrouter.ai/models/x-ai/grok-4.7"
+  },
+  "tags": [
+    "frontier"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/x-ai/grok-4.7",
+    "https://llm-stats.com/models/grok-4.7"
+  ],
+  "status": "ga"
+}

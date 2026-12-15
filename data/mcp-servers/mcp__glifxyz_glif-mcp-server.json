@@ -1,0 +1,35 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__glifxyz_glif-mcp-server",
+  "registry_name": "glifxyz/glif-mcp-server",
+  "name": "glif-mcp-server",
+  "description": "Glif's hosted MCP server, plugin and skills for creating images, video and audio. Works with Claude, ChatGPT, Codex, Cursor and more.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/glifxyz/glif-mcp-server",
+  "homepage": "https://glif.app/mcp",
+  "use_count": 225,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-24",
+  "tags": [
+    "mcp",
+    "agent-skills",
+    "claude-code-plugin",
+    "gemini-cli-extension",
+    "generative-ai",
+    "glif"
+  ],
+  "sources": [
+    "https://github.com/glifxyz/glif-mcp-server"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

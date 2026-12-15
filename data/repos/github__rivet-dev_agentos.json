@@ -1,0 +1,55 @@
+{
+  "kind": "repo",
+  "id": "github__rivet-dev_agentos",
+  "owner": "rivet-dev",
+  "name": "agentos",
+  "full_name": "rivet-dev/agentos",
+  "description": "Tiny, fast, Linux-compatible sandboxes. Powered by WebAssembly.",
+  "category": "agent-framework",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 4930,
+  "forks": 282,
+  "open_issues": 138,
+  "topics": [
+    "agent",
+    "ai",
+    "javascript",
+    "llm",
+    "sandbox",
+    "v8",
+    "wasm",
+    "webassembly"
+  ],
+  "homepage": "https://rivet.dev/agentos",
+  "repo_url": "https://github.com/rivet-dev/agentos",
+  "package_urls": [],
+  "created_at": "2024-02-07",
+  "pushed_at": "2026-11-26",
+  "last_verified": "2026-11-26",
+  "archived": false,
+  "tags": [
+    "agent-runtime",
+    "agent-infrastructure",
+    "isolated-runtime",
+    "agent",
+    "ai",
+    "javascript",
+    "llm",
+    "sandbox",
+    "v8",
+    "wasm",
+    "webassembly",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/rivet-dev/agentos"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 19,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

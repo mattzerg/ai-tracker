@@ -1,0 +1,47 @@
+{
+  "kind": "repo",
+  "id": "github__astrio-labs_forall",
+  "owner": "astrio-labs",
+  "name": "forall",
+  "full_name": "astrio-labs/forall",
+  "description": "Forall (∀) is a coding harness from Astrio that helps developers build correct software by generating spec-driven code alongside machine-checkable proofs.",
+  "category": "agent-framework",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 492,
+  "forks": 30,
+  "open_issues": 18,
+  "topics": [
+    "agent-framework",
+    "agent-orchestration",
+    "c",
+    "java",
+    "rust",
+    "typescript"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/astrio-labs/forall",
+  "package_urls": [],
+  "created_at": "2025-07-18",
+  "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
+  "archived": false,
+  "tags": [
+    "agent-framework",
+    "agent-orchestration",
+    "c",
+    "java",
+    "rust",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/astrio-labs/forall"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

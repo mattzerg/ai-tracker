@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__qwenlm_qwen-code",
+  "registry_name": "QwenLM/qwen-code",
+  "name": "qwen-code",
+  "description": "An open-source AI coding agent that lives in your terminal.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/QwenLM/qwen-code",
+  "homepage": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+  "use_count": 31072,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agentic",
+    "ai",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/QwenLM/qwen-code"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "repo",
+  "id": "github__virgiliojr94_book-to-skill",
+  "owner": "virgiliojr94",
+  "name": "book-to-skill",
+  "full_name": "virgiliojr94/book-to-skill",
+  "description": "Turn any technical book PDF into a Claude Code skill — ready to study, reference, and use while you work.",
+  "category": "rag",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 39464,
+  "forks": 4215,
+  "open_issues": 25,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "book-to-skill",
+    "context-engineering",
+    "document-processing",
+    "edtech",
+    "knowledge-base",
+    "knowledge-management",
+    "llm",
+    "pdf-to-markdown",
+    "rag",
+    "self-study",
+    "study-tools"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/virgiliojr94/book-to-skill",
+  "package_urls": [],
+  "created_at": "2026-05-01",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "book-to-skill",
+    "context-engineering",
+    "document-processing",
+    "edtech",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/virgiliojr94/book-to-skill"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

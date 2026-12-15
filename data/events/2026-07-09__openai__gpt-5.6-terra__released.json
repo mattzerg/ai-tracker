@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-09",
+  "entity": "openai__gpt-5.6-terra",
+  "type": "released",
+  "summary": "GPT-5.6 Terra released by openai. 1,050,000-token context.",
+  "source": "https://openrouter.ai/models/openai/gpt-5.6-terra",
+  "submitted_by": "ingest-bot"
+}

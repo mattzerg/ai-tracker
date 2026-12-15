@@ -1,0 +1,33 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__modelcontextprotocol_python-sdk",
+  "registry_name": "modelcontextprotocol/python-sdk",
+  "name": "python-sdk",
+  "description": "The official Python SDK for Model Context Protocol servers and clients",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
+  "homepage": "https://py.sdk.modelcontextprotocol.io/",
+  "use_count": 25032,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "mcp-client",
+    "mcp-server",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/modelcontextprotocol/python-sdk"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

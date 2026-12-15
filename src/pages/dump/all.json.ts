@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
-import { loadEvents, loadModels, loadRepoCandidateQueue, loadRepos, loadTools } from "../../lib/data.ts";
-import { loadQueueStatus } from "../../lib/queueStatus.ts";
+import { loadEvents, loadMcpServers, loadModels, loadRepos, loadSkills, loadTools } from "../../lib/data.ts";
 
 export const GET: APIRoute = () => {
   const body = JSON.stringify(
@@ -9,9 +8,9 @@ export const GET: APIRoute = () => {
       models: loadModels(),
       tools: loadTools(),
       repos: loadRepos(),
-      repo_candidates: loadRepoCandidateQueue(),
+      mcp_servers: loadMcpServers(),
+      skills: loadSkills(),
       events: loadEvents(),
-      review_queue: loadQueueStatus(),
     },
     null,
     2,

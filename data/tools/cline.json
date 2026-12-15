@@ -11,10 +11,12 @@
   ],
   "oss": true,
   "oss_repo": "https://github.com/cline/cline",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
       "monthly_usd": 0,
+      "per_seat": false,
       "notes": "Bring your own API key"
     }
   ],
@@ -36,5 +38,6 @@
     "https://cline.bot",
     "https://github.com/cline/cline"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

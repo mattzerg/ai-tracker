@@ -1,0 +1,8 @@
+{
+  "date": "2026-02-16",
+  "entity": "alibaba__qwen3.5-397b-a17b",
+  "type": "released",
+  "summary": "Qwen3.5 397B A17B released by alibaba. 262,144-token context.",
+  "source": "https://llm-stats.com/models/qwen3.5-397b-a17b",
+  "submitted_by": "ingest-bot"
+}

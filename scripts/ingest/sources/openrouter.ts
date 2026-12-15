@@ -46,14 +46,25 @@ function stripProviderPrefix(name: string): string {
   return m ? m[1] : name;
 }
 
-function toModel(or: OpenRouterModel, now: Date): Model | null {
+function parsePricePerMtok(raw: string | undefined, id: string, field: string, warnings: string[]): number | null {
+  if (raw == null || raw === "") return null;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    warnings.push(`openrouter: ignored invalid ${field} price "${raw}" for ${id}`);
+    return null;
+  }
+  return Math.round(parsed * 1_000_000 * 1e6) / 1e6;
+}
+
+function toModel(or: OpenRouterModel, now: Date, warnings: string[]): Model | null {
+  if (!or || typeof or.id !== "string" || typeof or.name !== "string") return null;
   const ent = toEntityId(or.id);
   if (!ent) return null;
   const released = or.created ? new Date(or.created * 1000).toISOString().slice(0, 10) : null;
   const ctx = or.context_length ?? or.top_provider?.context_length ?? null;
   const out = or.top_provider?.max_completion_tokens ?? null;
-  const inP = or.pricing?.prompt ? Number(or.pricing.prompt) * 1_000_000 : null;
-  const outP = or.pricing?.completion ? Number(or.pricing.completion) * 1_000_000 : null;
+  const inP = parsePricePerMtok(or.pricing?.prompt, ent.id, "prompt", warnings);
+  const outP = parsePricePerMtok(or.pricing?.completion, ent.id, "completion", warnings);
   return {
     kind: "model",
     id: ent.id,
@@ -81,21 +92,25 @@ export const openrouter: Source = {
   trust: "supplementary",
   async run(ctx: SourceContext): Promise<SourceResult> {
     const warnings: string[] = [];
-    let raw: { data: OpenRouterModel[] } | undefined;
+    let raw: { data?: unknown } | undefined;
     try {
       const res = await fetch(ENDPOINT, { headers: { "user-agent": "ai-tracker-ingest/0.1" } });
       if (!res.ok) {
         warnings.push(`HTTP ${res.status}`);
         return { source: "openrouter", warnings, estimatedCostUsd: 0 };
       }
-      raw = (await res.json()) as { data: OpenRouterModel[] };
+      raw = (await res.json()) as { data?: unknown };
     } catch (err) {
       warnings.push(`fetch failed: ${(err as Error).message}`);
       return { source: "openrouter", warnings, estimatedCostUsd: 0 };
     }
+    if (!raw || !Array.isArray(raw.data)) {
+      warnings.push("invalid payload: missing data array");
+      return { source: "openrouter", models: [], warnings, estimatedCostUsd: 0 };
+    }
     const models: Model[] = [];
-    for (const or of raw.data) {
-      const m = toModel(or, ctx.now);
+    for (const or of raw.data as OpenRouterModel[]) {
+      const m = toModel(or, ctx.now, warnings);
       if (m) models.push(m);
     }
     return { source: "openrouter", models, warnings, estimatedCostUsd: 0 };

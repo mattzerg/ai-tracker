@@ -1,0 +1,8 @@
+{
+  "date": "2026-02-25",
+  "entity": "google__gemini-3.1-pro-preview-customtools",
+  "type": "released",
+  "summary": "Gemini 3.1 Pro Preview Custom Tools released by google. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-3.1-pro-preview-customtools",
+  "submitted_by": "ingest-bot"
+}

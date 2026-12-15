@@ -1,0 +1,57 @@
+{
+  "kind": "repo",
+  "id": "github__mindsdb_mindshub",
+  "owner": "mindsdb",
+  "name": "mindshub",
+  "full_name": "mindsdb/mindshub",
+  "description": "The unified workspace where open-source models get things done for you.",
+  "category": "mcp",
+  "language": "Makefile",
+  "license": "MIT License",
+  "stars": 39904,
+  "forks": 6229,
+  "open_issues": 7,
+  "topics": [
+    "agents",
+    "ai",
+    "anton",
+    "artificial-inteligence",
+    "claude",
+    "claude-cowork",
+    "codex",
+    "cowork",
+    "deepseek",
+    "glm",
+    "hermes",
+    "hermes-agent",
+    "kimi",
+    "mcp",
+    "mindsdb"
+  ],
+  "homepage": "https://mindshub.ai",
+  "repo_url": "https://github.com/mindsdb/mindshub",
+  "package_urls": [],
+  "created_at": "2018-08-02",
+  "pushed_at": "2026-11-25",
+  "last_verified": "2026-11-25",
+  "archived": false,
+  "tags": [
+    "agents",
+    "ai",
+    "anton",
+    "artificial-inteligence",
+    "claude",
+    "claude-cowork",
+    "makefile"
+  ],
+  "sources": [
+    "https://github.com/mindsdb/mindshub"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 20,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "tool",
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "vendor": "Mendable",
+  "category": "scraping",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__firecrawl_firecrawl",
+  "oss": true,
+  "oss_repo": "https://github.com/firecrawl/firecrawl",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://www.firecrawl.dev"
+  },
+  "tags": [
+    "scraping",
+    "crawling",
+    "markdown",
+    "agent-context"
+  ],
+  "sources": [
+    "https://www.firecrawl.dev"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "repo",
+  "id": "github__hkuds_deeptutor",
+  "owner": "HKUDS",
+  "name": "DeepTutor",
+  "full_name": "HKUDS/DeepTutor",
+  "description": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
+  "category": "rag",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 64877,
+  "forks": 7816,
+  "open_issues": 497,
+  "topics": [
+    "ai-agents",
+    "ai-tutor",
+    "clawbot",
+    "cli-tool",
+    "deepresearch",
+    "interactive-learning",
+    "learning",
+    "multi-agent-systems",
+    "rag"
+  ],
+  "homepage": "http://arxiv.org/abs/2604.26962",
+  "repo_url": "https://github.com/HKUDS/DeepTutor",
+  "package_urls": [],
+  "created_at": "2025-12-28",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai-agents",
+    "ai-tutor",
+    "clawbot",
+    "cli-tool",
+    "deepresearch",
+    "interactive-learning",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/HKUDS/DeepTutor"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

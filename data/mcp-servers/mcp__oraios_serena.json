@@ -1,0 +1,43 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__oraios_serena",
+  "registry_name": "oraios/serena",
+  "name": "serena",
+  "description": "A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/oraios/serena",
+  "homepage": "https://oraios.github.io/serena",
+  "use_count": 29657,
+  "requires_auth": null,
+  "license": "Other",
+  "updated_at": "2026-09-19",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "python",
+    "agent",
+    "ai",
+    "ai-coding",
+    "claude",
+    "claude-code",
+    "codex",
+    "ide",
+    "jetbrains",
+    "language-server",
+    "programming",
+    "vibe-coding"
+  ],
+  "sources": [
+    "https://github.com/oraios/serena"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 87,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -17,6 +17,13 @@
     "output_per_mtok": 0.4,
     "as_of": "2026-05-09"
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://deepmind.google/technologies/gemini/",
     "docs": "https://ai.google.dev/gemini-api/docs/models"
@@ -32,5 +39,5 @@
     "https://ai.google.dev/gemini-api/docs/models",
     "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "status": "ga"
+  "status": "deprecated"
 }

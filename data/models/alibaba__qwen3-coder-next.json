@@ -1,0 +1,38 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3-coder-next",
+  "name": "Qwen3 Coder Next",
+  "provider": "alibaba",
+  "released": "2026-02-04",
+  "context_window": 262144,
+  "output_window": 235929,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "license": "open-weights",
+  "pricing": {
+    "input_per_mtok": 0.12,
+    "output_per_mtok": 0.8,
+    "as_of": "2026-12-02"
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3-coder-next"
+  },
+  "tags": [
+    "coding",
+    "open-weights",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3-coder-next"
+  ],
+  "status": "ga"
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6-sol-pro",
+  "name": "GPT-6 Sol Pro",
+  "provider": "openai",
+  "released": "2026-09-22",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2,
+    "output_per_mtok": 10,
+    "as_of": "2026-12-01"
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6-sol-pro"
+  },
+  "tags": [
+    "frontier",
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6-sol-pro"
+  ],
+  "status": "ga"
+}

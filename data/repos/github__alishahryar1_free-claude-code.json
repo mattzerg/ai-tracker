@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__alishahryar1_free-claude-code",
+  "owner": "Alishahryar1",
+  "name": "free-claude-code",
+  "full_name": "Alishahryar1/free-claude-code",
+  "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+  "category": "browser-automation",
+  "language": "Python",
+  "license": "Other",
+  "stars": 75722,
+  "forks": 11736,
+  "open_issues": 450,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/Alishahryar1/free-claude-code",
+  "package_urls": [],
+  "created_at": "2026-01-28",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/Alishahryar1/free-claude-code"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

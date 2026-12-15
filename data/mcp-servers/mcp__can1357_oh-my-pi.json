@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__can1357_oh-my-pi",
+  "registry_name": "can1357/oh-my-pi",
+  "name": "oh-my-pi",
+  "description": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/can1357/oh-my-pi",
+  "homepage": "https://omp.sh",
+  "use_count": 40310,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai-agent",
+    "ai-coding-agent",
+    "anthropic",
+    "bun",
+    "claude",
+    "cli",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/can1357/oh-my-pi"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

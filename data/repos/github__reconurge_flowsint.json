@@ -1,0 +1,44 @@
+{
+  "kind": "repo",
+  "id": "github__reconurge_flowsint",
+  "owner": "reconurge",
+  "name": "flowsint",
+  "full_name": "reconurge/flowsint",
+  "description": "A modern platform for visual, flexible, and extensible graph-based investigations. For cybersecurity analysts and investigators.",
+  "category": "other",
+  "language": "TypeScript",
+  "license": "Apache License 2.0",
+  "stars": 10284,
+  "forks": 1266,
+  "open_issues": 70,
+  "topics": [
+    "investigation",
+    "osint",
+    "python",
+    "recon"
+  ],
+  "homepage": "https://flowsint.io",
+  "repo_url": "https://github.com/reconurge/flowsint",
+  "package_urls": [],
+  "created_at": "2025-01-31",
+  "pushed_at": "2026-10-18",
+  "last_verified": "2026-10-18",
+  "archived": false,
+  "tags": [
+    "investigation",
+    "osint",
+    "python",
+    "recon",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/reconurge/flowsint"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 58,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,5 +1,6 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
-import { eventsForEntity, loadEvents, loadModels, loadRepoCandidateQueue, loadRepos, loadTools } from "../lib/data.ts";
+import { eventsForEntity, loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
 import type { Model, Repo, Tool } from "../../schemas/index.ts";
 
 function renderModel(m: Model, base: string): string[] {
@@ -87,18 +88,17 @@ function renderRepo(r: Repo, base: string): string[] {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const models = loadModels().sort((a, b) => (b.released ?? "0").localeCompare(a.released ?? "0"));
   const tools = loadTools().sort((a, b) => (b.released ?? "0").localeCompare(a.released ?? "0"));
   const repos = loadRepos().sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1) || a.full_name.localeCompare(b.full_name));
-  const repoCandidateQueue = loadRepoCandidateQueue();
-  const events = loadEvents();
 
+  const events = loadEvents();
   const lines: string[] = [];
   lines.push("# ai-tracker — full corpus");
   lines.push("");
   lines.push(`Generated ${new Date().toISOString()}.`);
-  lines.push(`${models.length} models, ${tools.length} tools, ${repos.length} repos, ${repoCandidateQueue.candidates.length} repo candidates, ${events.length} events.`);
+  lines.push(`${models.length} models, ${tools.length} tools, ${repos.length} repos, ${events.length} events.`);
   lines.push("");
   lines.push("# Models");
   lines.push("");
@@ -109,23 +109,6 @@ export const GET: APIRoute = ({ site }) => {
   lines.push("# Repos");
   lines.push("");
   for (const r of repos) lines.push(...renderRepo(r, base));
-  if (repoCandidateQueue.candidates.length) {
-    lines.push("# Repo candidates");
-    lines.push("");
-    lines.push(`Generated: ${repoCandidateQueue.generated_at}`);
-    lines.push(`JSON: ${base}/repos/candidates.json`);
-    lines.push("");
-    for (const r of repoCandidateQueue.candidates.slice(0, 75)) {
-      const stars = r.stars != null ? ` · ${r.stars.toLocaleString()} stars` : "";
-      const lang = r.language ? ` · ${r.language}` : "";
-      lines.push(`- ${r.full_name} — ${r.category}${lang}${stars} (${r.repo_url})`);
-    }
-    if (repoCandidateQueue.candidates.length > 75) {
-      lines.push(`- ...and ${repoCandidateQueue.candidates.length - 75} more in ${base}/repos/candidates.json`);
-    }
-    lines.push("");
-  }
-
   return new Response(lines.join("\n"), {
     headers: {
       "content-type": "text/plain; charset=utf-8",

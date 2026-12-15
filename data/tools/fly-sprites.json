@@ -1,0 +1,32 @@
+{
+  "kind": "tool",
+  "id": "fly-sprites",
+  "name": "Fly.io Sprites",
+  "vendor": "Fly.io",
+  "category": "ops",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": null,
+  "modalities": [
+    "code",
+    "text"
+  ],
+  "links": {
+    "homepage": "https://docs.fly.io/sprites",
+    "docs": "https://docs.fly.io/sprites"
+  },
+  "tags": [
+    "sandboxes",
+    "agent-infra",
+    "containers",
+    "fly-io"
+  ],
+  "sources": [
+    "https://docs.fly.io/sprites"
+  ],
+  "status": "beta",
+  "radar_ring": "assess"
+}

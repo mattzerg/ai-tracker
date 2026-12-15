@@ -15,6 +15,10 @@
     "output_per_mtok": 3.25,
     "as_of": "2026-05-10"
   },
+  "capability_flags": {
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://qwenlm.github.io",
     "docs": "https://qwenlm.github.io/"
@@ -29,5 +33,5 @@
     "https://qwenlm.github.io/",
     "https://help.aliyun.com/zh/dashscope/developer-reference/api-details"
   ],
-  "status": "ga"
+  "status": "deprecated"
 }

@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__stackblitz_bolt-slides",
+  "owner": "stackblitz",
+  "name": "bolt-slides",
+  "full_name": "stackblitz/bolt-slides",
+  "description": "Use any agent to create stunning, interactive presentations",
+  "category": "agent-framework",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 1173,
+  "forks": 140,
+  "open_issues": 7,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/stackblitz/bolt-slides",
+  "package_urls": [],
+  "created_at": "2026-07-14",
+  "pushed_at": "2026-07-30",
+  "last_verified": "2026-07-30",
+  "archived": false,
+  "tags": [
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/stackblitz/bolt-slides"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 138,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

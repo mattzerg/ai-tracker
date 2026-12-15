@@ -1,0 +1,46 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6-astra",
+  "name": "GPT-6 Astra",
+  "provider": "openai",
+  "released": "2026-09-04",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 10,
+    "output_per_mtok": 50,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "frontiercode_1_1_main": 0.533,
+    "gpqa_diamond": 0.96,
+    "quality_index": 0.99,
+    "terminal_bench": 0.577
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6-astra"
+  },
+  "tags": [
+    "frontier",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6-astra",
+    "https://www.swfte.com/ai/leaderboard",
+    "https://llm-stats.com/models/gpt-6-astra"
+  ],
+  "status": "ga"
+}

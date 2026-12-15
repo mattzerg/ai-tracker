@@ -1,0 +1,31 @@
+{
+  "kind": "tool",
+  "id": "julius-ai",
+  "name": "Julius AI",
+  "vendor": "Julius",
+  "category": "data-analysis",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "links": {
+    "homepage": "https://julius.ai"
+  },
+  "tags": [
+    "data-analysis",
+    "spreadsheets",
+    "charts",
+    "python"
+  ],
+  "sources": [
+    "https://julius.ai"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

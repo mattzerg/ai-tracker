@@ -1,0 +1,52 @@
+{
+  "kind": "repo",
+  "id": "github__affaan-m_agentshield",
+  "owner": "affaan-m",
+  "name": "agentshield",
+  "full_name": "affaan-m/agentshield",
+  "description": "AI agent security scanner. Detect vulnerabilities in agent configurations, MCP servers, and tool permissions. Available as CLI, GitHub Action, ECC plugin, and GitHub App integration. 🛡️",
+  "category": "other",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 1461,
+  "forks": 320,
+  "open_issues": 26,
+  "topics": [
+    "ai-agent",
+    "anthropic",
+    "claude-code",
+    "hackathon",
+    "mcp",
+    "opus",
+    "security"
+  ],
+  "homepage": "https://cerebralvalley.ai/e/claude-code-hackathon",
+  "repo_url": "https://github.com/affaan-m/agentshield",
+  "package_urls": [],
+  "created_at": "2026-02-11",
+  "pushed_at": "2026-10-18",
+  "last_verified": "2026-10-18",
+  "archived": false,
+  "tags": [
+    "agent-security",
+    "configuration-scanner",
+    "ai-agent",
+    "anthropic",
+    "claude-code",
+    "hackathon",
+    "mcp",
+    "opus",
+    "security",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/affaan-m/agentshield"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 58,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__typesafe-ai_system-one-adapter-python",
+  "owner": "typesafe-ai",
+  "name": "system-one-adapter-python",
+  "full_name": "typesafe-ai/system-one-adapter-python",
+  "description": "Drop-in TypeSafeClient replacement backed by LLM APIs",
+  "category": "other",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 410,
+  "forks": 63,
+  "open_issues": 9,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/typesafe-ai/system-one-adapter-python",
+  "package_urls": [],
+  "created_at": "2026-08-08",
+  "pushed_at": "2026-11-15",
+  "last_verified": "2026-11-15",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/typesafe-ai/system-one-adapter-python"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 30,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

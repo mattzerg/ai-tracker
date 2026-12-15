@@ -30,6 +30,7 @@
   ],
   "created_at": "2022-11-02",
   "pushed_at": "2026-09-19",
+  "last_verified": "2026-09-19",
   "archived": false,
   "tags": [
     "rag",
@@ -46,5 +47,12 @@
   ],
   "sources": [
     "https://github.com/run-llama/llama_index"
-  ]
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 87,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
 }

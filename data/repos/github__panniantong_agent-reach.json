@@ -1,0 +1,59 @@
+{
+  "kind": "repo",
+  "id": "github__panniantong_agent-reach",
+  "owner": "Panniantong",
+  "name": "Agent-Reach",
+  "full_name": "Panniantong/Agent-Reach",
+  "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+  "category": "mcp",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 116460,
+  "forks": 10490,
+  "open_issues": 176,
+  "topics": [
+    "agent-infrastructure",
+    "ai-agent",
+    "ai-search",
+    "automation",
+    "bilibili",
+    "claude-code",
+    "cli",
+    "cursor",
+    "free-api",
+    "llm-tools",
+    "mcp",
+    "python",
+    "reddit-scraper",
+    "twitter-scraper",
+    "web-scraper",
+    "xiaohongshu",
+    "youtube-transcript"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/Panniantong/Agent-Reach",
+  "package_urls": [],
+  "created_at": "2026-02-24",
+  "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
+  "archived": false,
+  "tags": [
+    "agent-infrastructure",
+    "ai-agent",
+    "ai-search",
+    "automation",
+    "bilibili",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/Panniantong/Agent-Reach"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

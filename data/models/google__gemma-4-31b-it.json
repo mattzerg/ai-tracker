@@ -1,0 +1,43 @@
+{
+  "kind": "model",
+  "id": "google__gemma-4-31b-it",
+  "name": "Gemma 4 31B",
+  "provider": "google",
+  "released": "2026-04-02",
+  "context_window": 262144,
+  "output_window": 16384,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "gemma",
+  "pricing": {
+    "input_per_mtok": 0.2,
+    "output_per_mtok": 0.4,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "gpqa_diamond": 0.843,
+    "hle_no_tools": 0.265,
+    "mmlu_pro": 0.852
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemma-4-31b-it"
+  },
+  "tags": [
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemma-4-31b-it",
+    "https://llm-stats.com/models/gemma-4-31b-it"
+  ],
+  "status": "ga"
+}

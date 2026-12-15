@@ -1,0 +1,59 @@
+{
+  "kind": "repo",
+  "id": "github__esengine_deepseek-reasonix",
+  "owner": "esengine",
+  "name": "DeepSeek-Reasonix",
+  "full_name": "esengine/DeepSeek-Reasonix",
+  "description": "A reliable coding agent for complex software engineering tasks.",
+  "category": "coding-agent",
+  "language": "Go",
+  "license": "MIT License",
+  "stars": 36052,
+  "forks": 2635,
+  "open_issues": 738,
+  "topics": [
+    "agent",
+    "agent-framework",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "deepseek",
+    "developer-tools",
+    "dsh",
+    "dsh-plugin",
+    "ink",
+    "llm",
+    "prompt-caching",
+    "r1",
+    "terminal",
+    "tool-use",
+    "tui",
+    "typescript"
+  ],
+  "repo_url": "https://github.com/esengine/DeepSeek-Reasonix",
+  "package_urls": [],
+  "created_at": "2026-04-21",
+  "pushed_at": "2026-11-12",
+  "last_verified": "2026-11-12",
+  "archived": true,
+  "tags": [
+    "agent",
+    "agent-framework",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "go"
+  ],
+  "sources": [
+    "https://github.com/esengine/DeepSeek-Reasonix"
+  ],
+  "radar_ring": "hold",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 33,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

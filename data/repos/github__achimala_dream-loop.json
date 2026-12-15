@@ -1,0 +1,32 @@
+{
+  "kind": "repo",
+  "id": "github__achimala_dream-loop",
+  "owner": "achimala",
+  "name": "dream-loop",
+  "full_name": "achimala/dream-loop",
+  "description": "Agent skill for impressive 3D visuals using Blender + image gen + subagent critic",
+  "category": "agent-framework",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 2621,
+  "forks": 251,
+  "open_issues": 6,
+  "topics": [],
+  "repo_url": "https://github.com/achimala/dream-loop",
+  "package_urls": [],
+  "created_at": "2026-09-07",
+  "pushed_at": "2026-09-09",
+  "last_verified": "2026-09-09",
+  "archived": false,
+  "tags": [],
+  "sources": [
+    "https://github.com/achimala/dream-loop"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 97,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

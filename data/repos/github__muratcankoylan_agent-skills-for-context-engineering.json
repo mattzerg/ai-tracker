@@ -1,0 +1,35 @@
+{
+  "kind": "repo",
+  "id": "github__muratcankoylan_agent-skills-for-context-engineering",
+  "owner": "muratcankoylan",
+  "name": "Agent-Skills-for-Context-Engineering",
+  "full_name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+  "description": "A comprehensive collection of Agent Skills for context engineering, multi-agent architectures, and production agent systems. Use when building, optimizing, or debugging agent systems that require effective context management.",
+  "category": "coding-agent",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 18469,
+  "forks": 1529,
+  "open_issues": 59,
+  "topics": [],
+  "homepage": null,
+  "repo_url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+  "package_urls": [],
+  "created_at": "2025-12-21",
+  "pushed_at": "2026-11-27",
+  "last_verified": "2026-11-27",
+  "archived": false,
+  "tags": [
+    "python"
+  ],
+  "sources": [
+    "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 18,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

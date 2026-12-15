@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import { loadMcpServers, loadRepos, loadSkills, loadTools } from "../lib/data.ts";
+import { siteBase } from "../lib/site.ts";
+
+interface RadarRow {
+  id: string;
+  name: string;
+  kind: "tool" | "repo" | "mcp-server" | "skill";
+  href: string;
+  ring: "adopt" | "trial" | "assess" | "hold";
+  license: string;
+  verdict: string;
+  scorecard: number | null;
+}
+
+const rows: RadarRow[] = [
+  ...loadTools().map((t) => ({
+    id: t.id,
+    name: t.name,
+    kind: "tool" as const,
+    href: `${siteBase}/tools/${t.id}`,
+    ring: t.radar_ring ?? "assess",
+    license: t.oss ? "OSS" : "Proprietary",
+    verdict: t.security?.agent_scan_verdict ?? "unscanned",
+    scorecard: t.security?.openssf_scorecard ?? null,
+  })),
+  ...loadRepos().map((r) => ({
+    id: r.id,
+    name: r.full_name,
+    kind: "repo" as const,
+    href: `${siteBase}/repos/${r.id}`,
+    ring: r.radar_ring ?? "assess",
+    license: r.license ?? "n/a",
+    verdict: r.security?.agent_scan_verdict ?? "unscanned",
+    scorecard: r.security?.openssf_scorecard ?? null,
+  })),
+  ...loadMcpServers().map((m) => ({
+    id: m.id,
+    name: m.name,
+    kind: "mcp-server" as const,
+    href: `${siteBase}/mcp/${m.id}`,
+    ring: m.radar_ring ?? "assess",
+    license: m.license ?? "n/a",
+    verdict: m.security?.agent_scan_verdict ?? "unscanned",
+    scorecard: m.security?.openssf_scorecard ?? null,
+  })),
+  ...loadSkills().map((s) => ({
+    id: s.id,
+    name: s.name,
+    kind: "skill" as const,
+    href: `${siteBase}/skills/${s.id}`,
+    ring: s.radar_ring ?? "assess",
+    license: s.license ?? "n/a",
+    verdict: s.security?.agent_scan_verdict ?? "unscanned",
+    scorecard: s.security?.openssf_scorecard ?? null,
+  })),
+];
+
+const ringCounts = {
+  adopt: rows.filter((r) => r.ring === "adopt").length,
+  trial: rows.filter((r) => r.ring === "trial").length,
+  assess: rows.filter((r) => r.ring === "assess").length,
+  hold: rows.filter((r) => r.ring === "hold").length,
+};
+---
+<Base
+  title="Security & Tech Radar — ai-tracker"
+  description="Adoption radar rings (Adopt, Trial, Assess, Hold) and security/provenance metadata across tracked tools, repos, MCP servers, and skills."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Governance &amp; provenance</p>
+    <h1>Security &amp; Adoption Radar</h1>
+    <p class="lede">
+      Every tracked tool, open-source repo, MCP server, and agent skill carries an adoption ring and structured security metadata.
+    </p>
+  </section>
+
+  <section class="ring-summary">
+    {(["adopt", "trial", "assess", "hold"] as const).map((ring) => (
+      <button type="button" class="ring-card panel" data-ring-filter={ring}>
+        <span class={`ring-badge ring-${ring}`}>{ring}</span>
+        <strong>{ringCounts[ring]}</strong>
+      </button>
+    ))}
+  </section>
+
+  <section class="controls panel">
+    <input type="search" id="sec-q" placeholder="Filter by name, kind, or license…" aria-label="Filter security radar" />
+    <select id="sec-kind" aria-label="Filter by entity kind">
+      <option value="">All kinds</option>
+      <option value="tool">Tools</option>
+      <option value="repo">Repos</option>
+      <option value="mcp-server">MCP Servers</option>
+      <option value="skill">Skills</option>
+    </select>
+    <select id="sec-ring" aria-label="Filter by ring">
+      <option value="">All rings</option>
+      <option value="adopt">Adopt</option>
+      <option value="trial">Trial</option>
+      <option value="assess">Assess</option>
+      <option value="hold">Hold</option>
+    </select>
+    <span id="sec-count" class="count-label">{rows.length} entries</span>
+  </section>
+
+  <div class="table-wrap panel">
+    <table class="sec-table">
+      <thead>
+        <tr>
+          <th>Entity</th>
+          <th>Kind</th>
+          <th>Ring</th>
+          <th>License</th>
+          <th>Scan Verdict</th>
+          <th>OpenSSF</th>
+        </tr>
+      </thead>
+      <tbody id="sec-body">
+        {rows.slice(0, 250).map((r) => (
+          <tr data-text={`${r.name} ${r.kind} ${r.license}`.toLowerCase()} data-kind={r.kind} data-ring={r.ring}>
+            <td><a href={r.href}>{r.name}</a></td>
+            <td><code>{r.kind}</code></td>
+            <td><span class={`ring-badge ring-${r.ring}`}>{r.ring}</span></td>
+            <td>{r.license}</td>
+            <td><code>{r.verdict}</code></td>
+            <td>{r.scorecard != null ? `${r.scorecard}/10` : "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const q = document.getElementById("sec-q");
+      const kind = document.getElementById("sec-kind");
+      const ring = document.getElementById("sec-ring");
+      const count = document.getElementById("sec-count");
+      const trs = Array.from(document.querySelectorAll("#sec-body tr"));
+      function apply() {
+        const needle = (q.value || "").trim().toLowerCase();
+        const kVal = kind.value;
+        const rVal = ring.value;
+        let shown = 0;
+        for (const tr of trs) {
+          const ok = (!needle || tr.dataset.text.includes(needle))
+            && (!kVal || tr.dataset.kind === kVal)
+            && (!rVal || tr.dataset.ring === rVal);
+          tr.hidden = !ok;
+          if (ok) shown++;
+        }
+        count.textContent = `${shown} shown`;
+      }
+      q.addEventListener("input", apply);
+      kind.addEventListener("change", apply);
+      ring.addEventListener("change", apply);
+      document.querySelectorAll("[data-ring-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ring.value = ring.value === btn.dataset.ringFilter ? "" : btn.dataset.ringFilter;
+          apply();
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    .page-hero { padding: 1.5rem 0 1rem; max-width: 820px; }
+    .lede { margin: 0.75rem 0 0; font-size: 1.05rem; color: var(--text-soft); }
+    .ring-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; }
+    .ring-card { padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font: inherit; color: var(--text); text-align: left; }
+    .ring-card:hover { border-color: var(--accent); }
+    .ring-card strong { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; padding: 0.85rem 1rem; margin-bottom: 1rem; }
+    .controls input, .controls select { min-height: 38px; padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; }
+    .controls input { flex: 1 1 220px; min-width: 0; }
+    .count-label { margin-left: auto; font-size: 0.85rem; color: var(--muted); font-weight: 650; }
+    .table-wrap { overflow-x: auto; }
+    .sec-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .sec-table th, .sec-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--line-soft); }
+    .sec-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-soft); }
+    .sec-table tr[hidden] { display: none; }
+    @media (max-width: 720px) { .ring-summary { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</Base>

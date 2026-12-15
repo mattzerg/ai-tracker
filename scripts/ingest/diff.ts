@@ -31,10 +31,17 @@ const MODEL_TRACKED_FIELDS = [
   "modalities",
   "license",
   "pricing",
+  "pricing_tiers",
+  "pricing_tiers_as_of",
+  "benchmarks",
+  "performance",
+  "capability_flags",
+  "last_verified",
   "status",
   "links",
   "tags",
   "sources",
+  "signals",
 ] as const;
 
 const TOOL_TRACKED_FIELDS = [
@@ -43,6 +50,11 @@ const TOOL_TRACKED_FIELDS = [
   "category",
   "released",
   "built_on_models",
+  "built_on_models_history",
+  "repo_id",
+  "last_verified",
+  "radar_ring",
+  "security",
   "oss",
   "pricing_tiers",
   "free_tier",
@@ -51,6 +63,7 @@ const TOOL_TRACKED_FIELDS = [
   "links",
   "tags",
   "sources",
+  "signals",
 ] as const;
 
 const REPO_TRACKED_FIELDS = [
@@ -70,9 +83,14 @@ const REPO_TRACKED_FIELDS = [
   "package_urls",
   "created_at",
   "pushed_at",
+  "last_verified",
+  "tool_id",
+  "radar_ring",
+  "security",
   "archived",
   "tags",
   "sources",
+  "signals",
 ] as const;
 
 function eq(a: unknown, b: unknown): boolean {
@@ -160,8 +178,19 @@ export function diffRepos(current: Repo[], proposed: Repo[]): RepoDiff {
   return { added, updated, unchanged };
 }
 
+export function eventKey(e: Event): string {
+  const field = e.delta?.field ? `__${e.delta.field}` : "";
+  return `${e.date}__${e.entity}__${e.type}${field}`;
+}
+
 export function diffEvents(current: Event[], proposed: Event[]): EventDiff {
-  const seen = new Set(current.map((e) => `${e.date}__${e.entity}__${e.type}`));
-  const added = proposed.filter((e) => !seen.has(`${e.date}__${e.entity}__${e.type}`));
+  const seen = new Set(current.map(eventKey));
+  const added: Event[] = [];
+  for (const e of proposed) {
+    const key = eventKey(e);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    added.push(e);
+  }
   return { added };
 }

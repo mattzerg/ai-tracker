@@ -16,6 +16,25 @@
     "output_per_mtok": 25,
     "as_of": "2026-05-09"
   },
+  "benchmarks": {
+    "arena_elo": 1505,
+    "gpqa_diamond": 0.942,
+    "humaneval": 0.954,
+    "math": 0.887,
+    "mmlu": 0.899,
+    "osworld": 0.78,
+    "quality_index": 0.96,
+    "swe_bench_pro": 0.643,
+    "swe_bench_verified": 0.876,
+    "terminal_bench": 0.694
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
@@ -33,13 +52,5 @@
     "https://llm-stats.com/blog/research/claude-opus-4-7-launch",
     "https://www.swfte.com/ai/leaderboard"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "swe_bench_verified": 0.876,
-    "gpqa_diamond": 0.942,
-    "terminal_bench": 0.694,
-    "swe_bench_pro": 0.643,
-    "osworld": 0.78,
-    "arena_elo": 1505
-  }
+  "status": "ga"
 }

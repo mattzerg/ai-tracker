@@ -1,0 +1,32 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__github_github-mcp-server",
+  "registry_name": "github/github-mcp-server",
+  "name": "github-mcp-server",
+  "description": "GitHub's official MCP Server",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/github/github-mcp-server",
+  "use_count": 33096,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-09-16",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "go",
+    "github"
+  ],
+  "sources": [
+    "https://github.com/github/github-mcp-server"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 90,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

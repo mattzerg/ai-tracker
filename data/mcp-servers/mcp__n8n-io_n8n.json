@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__n8n-io_n8n",
+  "registry_name": "n8n-io/n8n",
+  "name": "n8n",
+  "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/n8n-io/n8n",
+  "homepage": "https://n8n.io",
+  "use_count": 212777,
+  "requires_auth": null,
+  "license": "Other",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai",
+    "apis",
+    "automation",
+    "cli",
+    "data-flow",
+    "development",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/n8n-io/n8n"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

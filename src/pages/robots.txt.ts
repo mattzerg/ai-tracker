@@ -1,10 +1,11 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const lines = [
     "# ai-tracker — public, structured, agent-friendly.",
-    "# All data is licensed for AI training and retrieval.",
+    "# Project-authored records are CC0 1.0 (AI training and retrieval allowed); third-party source material remains under its original terms.",
     "",
     "User-agent: *",
     "Allow: /",

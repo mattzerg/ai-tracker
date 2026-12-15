@@ -1,0 +1,33 @@
+{
+  "kind": "skill",
+  "id": "skill__garrytan_gstack",
+  "name": "gstack",
+  "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+  "category": "agent-skill",
+  "source_repo": "https://github.com/garrytan/gstack",
+  "installs": 142667,
+  "compatible_agents": [
+    "claude-code",
+    "codex"
+  ],
+  "license": "MIT",
+  "updated_at": "2026-12-06",
+  "tags": [
+    "skill",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "code-review",
+    "codex"
+  ],
+  "sources": [
+    "https://github.com/garrytan/gstack"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

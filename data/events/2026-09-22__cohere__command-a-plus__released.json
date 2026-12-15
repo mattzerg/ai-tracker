@@ -1,0 +1,8 @@
+{
+  "date": "2026-09-22",
+  "entity": "cohere__command-a-plus",
+  "type": "released",
+  "summary": "Command A+ released by cohere. 192,000-token context.",
+  "source": "https://openrouter.ai/models/cohere/command-a-plus",
+  "submitted_by": "ingest-bot"
+}

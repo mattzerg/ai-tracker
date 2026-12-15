@@ -1,0 +1,53 @@
+{
+  "kind": "repo",
+  "id": "github__siyuan-note_siyuan",
+  "owner": "siyuan-note",
+  "name": "siyuan",
+  "full_name": "siyuan-note/siyuan",
+  "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 47492,
+  "forks": 3145,
+  "open_issues": 5,
+  "topics": [
+    "agentic-ai",
+    "ai-agent",
+    "knowledge-base",
+    "local-first",
+    "markdown",
+    "mcp",
+    "mindmap",
+    "note-taking",
+    "self-hosted",
+    "siyuan",
+    "workspace"
+  ],
+  "homepage": "https://b3log.org/siyuan",
+  "repo_url": "https://github.com/siyuan-note/siyuan",
+  "package_urls": [],
+  "created_at": "2020-08-30",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agentic-ai",
+    "ai-agent",
+    "knowledge-base",
+    "local-first",
+    "markdown",
+    "mcp",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

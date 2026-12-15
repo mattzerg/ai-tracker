@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-16",
+  "entity": "mistral__mistral-small-2603",
+  "type": "released",
+  "summary": "Mistral Small 4 released by mistral. 262,144-token context.",
+  "source": "https://openrouter.ai/models/mistralai/mistral-small-2603",
+  "submitted_by": "ingest-bot"
+}

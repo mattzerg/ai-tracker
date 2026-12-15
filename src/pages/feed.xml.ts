@@ -1,3 +1,4 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
 import { entityById, eventSlug, loadEvents } from "../lib/data.ts";
 
@@ -16,7 +17,7 @@ function rfc822(dateStr: string): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const events = loadEvents().slice(0, 100); // newest first
   const items = events.map((e) => {
     const ent = entityById(e.entity);

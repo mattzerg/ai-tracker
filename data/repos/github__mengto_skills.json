@@ -1,0 +1,32 @@
+{
+  "kind": "repo",
+  "id": "github__mengto_skills",
+  "owner": "MengTo",
+  "name": "Skills",
+  "full_name": "MengTo/Skills",
+  "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents",
+  "category": "coding-agent",
+  "language": "HTML",
+  "license": "MIT",
+  "stars": 8835,
+  "forks": 1014,
+  "open_issues": 12,
+  "topics": [],
+  "repo_url": "https://github.com/MengTo/Skills",
+  "package_urls": [],
+  "created_at": "2026-02-03",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [],
+  "sources": [
+    "https://github.com/MengTo/Skills"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

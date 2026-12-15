@@ -15,6 +15,16 @@
     "output_per_mtok": 0.32,
     "as_of": "2026-05-11"
   },
+  "benchmarks": {
+    "mmlu_pro": 0.689,
+    "gpqa_diamond": 0.505
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.llama.com",
     "docs": "https://www.llama.com/"
@@ -28,9 +38,5 @@
     "https://www.llama.com/",
     "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "mmlu_pro": 0.689,
-    "gpqa_diamond": 0.505
-  }
+  "status": "ga"
 }

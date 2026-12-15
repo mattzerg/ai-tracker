@@ -1,0 +1,42 @@
+{
+  "kind": "model",
+  "id": "openai__gpt-6.2-sol",
+  "name": "GPT-6.2 Sol",
+  "provider": "openai",
+  "released": "2026-11-17",
+  "context_window": 1050000,
+  "output_window": 128000,
+  "modalities": [
+    "text",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 2,
+    "output_per_mtok": 10,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "gpqa_diamond": 0.96
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://openai.com/api/pricing/",
+    "card": "https://openrouter.ai/models/openai/gpt-6.2-sol"
+  },
+  "tags": [
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/openai/gpt-6.2-sol",
+    "https://llm-stats.com/models/gpt-6.2-sol"
+  ],
+  "status": "ga"
+}

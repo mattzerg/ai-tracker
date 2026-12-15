@@ -1,0 +1,35 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__mempalace_mempalace",
+  "registry_name": "MemPalace/mempalace",
+  "name": "mempalace",
+  "description": "The best-benchmarked open-source AI memory system. And it's free.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/MemPalace/mempalace",
+  "homepage": "http://mempalaceofficial.com/",
+  "use_count": 60782,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai",
+    "chromadb",
+    "llm",
+    "memory",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/MemPalace/mempalace"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

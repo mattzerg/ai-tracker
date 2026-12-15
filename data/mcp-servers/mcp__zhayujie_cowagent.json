@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__zhayujie_cowagent",
+  "registry_name": "zhayujie/CowAgent",
+  "name": "CowAgent",
+  "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/zhayujie/CowAgent",
+  "homepage": "https://cowagent.ai",
+  "use_count": 48168,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "chatgpt-on-wechat",
+    "claude",
+    "claude-code",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/zhayujie/CowAgent"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,105 @@
+---
+import Base from "../../layouts/Base.astro";
+import { eventsForEntity, loadMcpServers, loadRepos } from "../../lib/data.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
+import type { McpServer } from "../../../schemas/index.ts";
+
+export function getStaticPaths() {
+  return loadMcpServers().map((s) => ({ params: { id: s.id }, props: { server: s } }));
+}
+
+interface Props { server: McpServer; }
+const { server } = Astro.props;
+const events = eventsForEntity(server.id);
+const linkedRepo = server.repo_url ? loadRepos().find((r) => r.repo_url === server.repo_url) ?? null : null;
+const site = requireSite(Astro.site);
+const canonicalUrl = new URL(`${siteBase}/mcp/${server.id}`, site).toString();
+const description = `${server.name} (${server.registry_name}) — MCP server, transports: ${server.transport.join(", ")}.`;
+---
+<Base title={`${server.name} — MCP Server — ai-tracker`} description={description} canonical={canonicalUrl} ogType="article">
+  <p class="back"><a href={`${siteBase}/mcp`}>← MCP Servers</a></p>
+  <section class="detail-hero">
+    <div>
+      <p class="eyebrow">MCP Server</p>
+      <h1>{server.name}</h1>
+      <p class="dek">
+        <code>{server.registry_name}</code> · {server.category}
+        {server.radar_ring ? <> · <span class={`ring-badge ring-${server.radar_ring}`}>{server.radar_ring}</span></> : null}
+      </p>
+      {server.description ? <p class="lede">{server.description}</p> : null}
+      <div class="button-row">
+        {server.repo_url ? <a class="button primary" href={server.repo_url} rel="nofollow noopener">Repository</a> : null}
+        {server.homepage ? <a class="button" href={server.homepage} rel="nofollow noopener">Homepage</a> : null}
+        <a class="button" href={`${siteBase}/mcp/${server.id}.json`} data-agent-endpoint="mcp-json">JSON</a>
+        <a class="button" href={`${siteBase}/mcp/${server.id}.md`} data-agent-endpoint="mcp-md">Markdown</a>
+      </div>
+    </div>
+    <aside class="quick panel">
+      <div><span>Transports</span><strong>{server.transport.join(", ")}</strong></div>
+      <div><span>Requires auth</span><strong>{server.requires_auth == null ? "unspecified" : server.requires_auth ? "yes" : "no"}</strong></div>
+      <div><span>License</span><strong>{server.license ?? "n/a"}</strong></div>
+      <div><span>Radar ring</span><strong>{server.radar_ring ?? "assess"}</strong></div>
+      <div><span>Security verdict</span><strong>{server.security?.agent_scan_verdict ?? "unscanned"}</strong></div>
+      {linkedRepo ? (
+        <div><span>Linked repo</span><a href={`${siteBase}/repos/${linkedRepo.id}`}>{linkedRepo.full_name}</a></div>
+      ) : null}
+    </aside>
+  </section>
+
+  {server.tags.length > 0 ? (
+    <section class="panel section-card">
+      <h2>Tags</h2>
+      <div class="pills">{server.tags.map((t) => <span class="pill">{t}</span>)}</div>
+    </section>
+  ) : null}
+
+  {server.security ? (
+    <section class="panel section-card">
+      <h2>Security &amp; Provenance</h2>
+      <ul class="sec-list">
+        <li><strong>Agent scan verdict:</strong> {server.security.agent_scan_verdict ?? "unscanned"}</li>
+        {server.security.openssf_scorecard != null ? <li><strong>OpenSSF Scorecard:</strong> {server.security.openssf_scorecard}/10</li> : null}
+        {server.security.permission_footprint.length ? <li><strong>Permission footprint:</strong> {server.security.permission_footprint.join(", ")}</li> : null}
+        {server.updated_at ? <li><strong>Updated:</strong> {server.updated_at}</li> : null}
+      </ul>
+    </section>
+  ) : null}
+
+  {events.length > 0 ? (
+    <section class="panel section-card">
+      <h2>Timeline</h2>
+      <ul>
+        {events.map((e) => (
+          <li><code>{e.date}</code> · <strong>{e.type}</strong> — {e.summary} <a href={e.source} rel="nofollow noopener">source</a></li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+
+  <section class="panel section-card">
+    <h2>Sources</h2>
+    <ul>{server.sources.map((s) => <li><a href={s} rel="nofollow noopener">{s}</a></li>)}</ul>
+  </section>
+
+  <script is:inline define:vars={{ id: server.id }}>
+    if (window.aitrack) window.aitrack("entity_view", { kind: "mcp-server", id });
+  </script>
+
+  <style>
+    .back { margin: 0 0 1rem; }
+    .detail-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+    .dek { margin: 0.45rem 0 0.9rem; color: var(--text-soft); }
+    .lede { max-width: 680px; margin: 0 0 1.1rem; color: var(--text-soft); }
+    .quick { padding: 1rem; display: grid; gap: 0.75rem; }
+    .quick div { display: grid; gap: 0.2rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line-soft); }
+    .quick div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .quick span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--muted); }
+    .quick strong { color: var(--text); }
+    .section-card { padding: 1rem; margin-top: 1rem; }
+    .section-card h2 { font-size: 1.15rem; margin-bottom: 0.65rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); font-size: 0.8rem; font-weight: 650; }
+    .sec-list { margin: 0; }
+    @media (max-width: 860px) { .detail-hero { grid-template-columns: 1fr; } }
+  </style>
+</Base>

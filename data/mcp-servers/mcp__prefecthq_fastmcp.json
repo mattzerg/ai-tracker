@@ -1,0 +1,38 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__prefecthq_fastmcp",
+  "registry_name": "PrefectHQ/fastmcp",
+  "name": "fastmcp",
+  "description": "🚀 The fast, Pythonic way to build MCP servers and clients.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/PrefectHQ/fastmcp",
+  "homepage": "https://gofastmcp.com",
+  "use_count": 27823,
+  "requires_auth": null,
+  "license": "Apache License 2.0",
+  "updated_at": "2026-09-21",
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "python",
+    "agents",
+    "fastmcp",
+    "llms",
+    "mcp-clients",
+    "mcp-servers",
+    "mcp-tools"
+  ],
+  "sources": [
+    "https://github.com/PrefectHQ/fastmcp"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 85,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

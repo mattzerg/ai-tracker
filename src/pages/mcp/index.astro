@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadMcpServers } from "../../lib/data.ts";
+import { siteBase } from "../../lib/site.ts";
+
+const servers = loadMcpServers();
+const transports = Array.from(new Set(servers.flatMap((s) => s.transport))).sort();
+const rings = ["adopt", "trial", "assess", "hold"];
+---
+<Base
+  title="MCP Servers — ai-tracker"
+  description="Tracked Model Context Protocol (MCP) servers with transports, security metadata, radar rings, and JSON/Markdown twins."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Agent ecosystem</p>
+    <h1>MCP Servers ({servers.length})</h1>
+    <p class="lede">
+      First-class Model Context Protocol servers tracked with transport modes, auth types, radar adoption rings, and source links.
+    </p>
+  </section>
+
+  <section class="filter-bar panel" aria-label="Filter MCP servers">
+    <input type="search" id="mcp-q" placeholder="Filter MCP servers by name, registry, or tag…" aria-label="Filter MCP servers" />
+    <select id="mcp-transport" aria-label="Filter by transport">
+      <option value="">All transports</option>
+      {transports.map((t) => <option value={t}>{t}</option>)}
+    </select>
+    <select id="mcp-ring" aria-label="Filter by radar ring">
+      <option value="">All rings</option>
+      {rings.map((r) => <option value={r}>{r}</option>)}
+    </select>
+    <span id="mcp-count" class="count-label">{servers.length} shown</span>
+  </section>
+
+  <div class="grid" id="mcp-grid">
+    {servers.map((s) => (
+      <article
+        class="card panel"
+        data-text={`${s.name} ${s.registry_name} ${s.category} ${s.tags.join(" ")}`.toLowerCase()}
+        data-transports={s.transport.join(",")}
+        data-ring={s.radar_ring ?? ""}
+      >
+        <div class="card-head">
+          <h2><a href={`${siteBase}/mcp/${s.id}`}>{s.name}</a></h2>
+          {s.radar_ring ? <span class={`ring-badge ring-${s.radar_ring}`}>{s.radar_ring}</span> : null}
+        </div>
+        <p class="meta"><code>{s.registry_name}</code> · {s.category}</p>
+        {s.description ? <p class="desc">{s.description}</p> : null}
+        <div class="pills">
+          {s.transport.map((t) => <span class="pill">{t}</span>)}
+          {s.license ? <span class="pill">{s.license}</span> : null}
+        </div>
+        <div class="card-links">
+          <a href={`${siteBase}/mcp/${s.id}`}>Details</a>
+          <a href={`${siteBase}/mcp/${s.id}.json`} data-agent-endpoint="mcp-json">JSON</a>
+          <a href={`${siteBase}/mcp/${s.id}.md`} data-agent-endpoint="mcp-md">Markdown</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const q = document.getElementById("mcp-q");
+      const tr = document.getElementById("mcp-transport");
+      const ring = document.getElementById("mcp-ring");
+      const count = document.getElementById("mcp-count");
+      const cards = Array.from(document.querySelectorAll("#mcp-grid .card"));
+      function apply() {
+        const needle = (q.value || "").trim().toLowerCase();
+        const tVal = tr.value;
+        const rVal = ring.value;
+        let shown = 0;
+        for (const c of cards) {
+          const okQ = !needle || c.dataset.text.includes(needle);
+          const okT = !tVal || c.dataset.transports.split(",").includes(tVal);
+          const okR = !rVal || c.dataset.ring === rVal;
+          const visible = okQ && okT && okR;
+          c.hidden = !visible;
+          if (visible) shown++;
+        }
+        count.textContent = `${shown} shown`;
+      }
+      q.addEventListener("input", apply);
+      tr.addEventListener("change", apply);
+      ring.addEventListener("change", apply);
+    })();
+  </script>
+
+  <style>
+    .page-hero { padding: 1.5rem 0 1rem; max-width: 820px; }
+    .lede { margin: 0.75rem 0 0; font-size: 1.05rem; color: var(--text-soft); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; padding: 0.85rem 1rem; margin-bottom: 1.25rem; }
+    .filter-bar input, .filter-bar select { min-height: 38px; padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; }
+    .filter-bar input { flex: 1 1 240px; min-width: 0; }
+    .count-label { margin-left: auto; font-size: 0.85rem; color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .card { padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .card[hidden] { display: none; }
+    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.6rem; }
+    .card-head h2 { margin: 0; font-size: 1.05rem; }
+    .card-head a { color: var(--text); text-decoration: none; }
+    .card-head a:hover { color: var(--accent-strong); text-decoration: underline; }
+    .meta { margin: 0; font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+    .desc { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+    .pill { padding: 0.14rem 0.45rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); font-size: 0.76rem; font-weight: 650; }
+    .card-links { display: flex; gap: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line-soft); font-size: 0.82rem; font-weight: 650; }
+  </style>
+</Base>

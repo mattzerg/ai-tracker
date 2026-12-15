@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "entity": "google__gemini-4-carbon",
+  "type": "benchmark_update",
+  "summary": "LMArena text leaderboard snapshot (2026-12-06): #1 Gemini 4 Carbon (High) (1539), #2 Gemini 4 Argon (High) (1528), #3 Gemini 4 Neon (High) (1523), #4 Claude Opus 5.5 (High) (1514), #5 Claude Fable 5.1 (Max) (1512).",
+  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  "submitted_by": "ingest-bot"
+}

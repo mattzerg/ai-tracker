@@ -1,0 +1,55 @@
+{
+  "kind": "repo",
+  "id": "github__stirling-tools_stirling-pdf",
+  "owner": "Stirling-Tools",
+  "name": "Stirling-PDF",
+  "full_name": "Stirling-Tools/Stirling-PDF",
+  "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
+  "category": "rag",
+  "language": "TypeScript",
+  "license": "Other",
+  "stars": 97863,
+  "forks": 9322,
+  "open_issues": 484,
+  "topics": [
+    "docker",
+    "hacktoberfest",
+    "java",
+    "pdf",
+    "pdf-converter",
+    "pdf-editor",
+    "pdf-manipulation",
+    "pdf-merger",
+    "pdf-ocr",
+    "pdf-tools",
+    "pdf-web-apps",
+    "pdfmerger",
+    "self-hosted"
+  ],
+  "homepage": "https://stirling.com",
+  "repo_url": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "package_urls": [],
+  "created_at": "2023-01-27",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "docker",
+    "hacktoberfest",
+    "java",
+    "pdf",
+    "pdf-converter",
+    "pdf-editor",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/Stirling-Tools/Stirling-PDF"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
 import { loadModels } from "../lib/data.ts";
 import { htmlSafeJson } from "../lib/html.ts";
@@ -98,6 +99,14 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
       <span>Estimated workload</span>
       <strong id="monthly-tokens">—</strong>
       <p id="summary-copy">Adjust the inputs to estimate monthly model spend.</p>
+      <div class="picker-cli">
+        <span class="cli-kicker">Equivalent aitr CLI</span>
+        <code id="aitr-cli-cmd">aitr pick task_kind=code-review</code>
+        <div class="cli-actions">
+          <button type="button" id="copy-cli-btn" class="mini-btn">Copy CLI</button>
+          <button type="button" id="copy-url-btn" class="mini-btn">Copy share URL</button>
+        </div>
+      </div>
     </aside>
   </section>
 
@@ -115,10 +124,10 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         <tr>
           <th>Model</th>
           <th>Fit</th>
-          <th>Context</th>
-          <th>$/M in</th>
-          <th>$/M out</th>
-          <th>Monthly est.</th>
+          <th class="num">Context</th>
+          <th class="num">$/M in</th>
+          <th class="num">$/M out</th>
+          <th class="num">Monthly est.</th>
         </tr>
       </thead>
       <tbody id="results-body"></tbody>
@@ -144,20 +153,28 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
     .summary span { color: var(--muted); font-size: 0.82rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; }
     .summary strong { display: block; margin: 0.45rem 0; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; }
     .summary p { margin: 0; }
+    .picker-cli { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.45rem; }
+    .cli-kicker { font-size: 0.72rem; text-transform: uppercase; font-weight: 750; letter-spacing: 0.05em; color: var(--muted); }
+    .picker-cli code { display: block; padding: 0.45rem 0.55rem; border-radius: 6px; background: var(--surface-soft); color: var(--text); font-size: 0.78rem; overflow-wrap: anywhere; }
+    .cli-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .mini-btn { padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
     .results-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 1rem 0; }
     .results-head .eyebrow { margin-bottom: 0.35rem; }
     #result-count { color: var(--muted); font-weight: 700; white-space: nowrap; }
-    .table-shell { overflow: auto; }
+    .table-shell { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.results { width: 100%; border-collapse: collapse; min-width: 820px; }
-    .results th, .results td { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #edf0f5; vertical-align: top; }
-    .results th { color: #445066; background: #f8fafc; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .results td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .model-cell a { color: var(--text); font-weight: 800; text-decoration: none; }
-    .model-cell a:hover { color: var(--blue); }
-    .model-cell span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.86rem; }
-    .fit { display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 280px; }
-    .pill { display: inline-flex; align-items: center; padding: 0.14rem 0.42rem; border-radius: 999px; background: var(--surface-soft); color: #445066; font-size: 0.76rem; font-weight: 700; }
-    .pill.good { background: var(--accent-soft); color: var(--accent-strong); }
+    .results th, #results-body :global(td) { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #edf0f5; vertical-align: top; }
+    .results th { color: #445066; background: #f8fafc; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .results th.num, #results-body :global(td.num) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #results-body :global(tr:last-child td) { border-bottom: none; }
+    #results-body :global(tr:hover td) { background: #f8fafc; }
+    #results-body :global(.model-cell a) { color: var(--text); font-weight: 750; text-decoration: none; }
+    #results-body :global(.model-cell a:hover) { color: var(--accent); text-decoration: underline; }
+    #results-body :global(.model-cell span) { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.84rem; }
+    #results-body :global(.fit) { display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 280px; }
+    #results-body :global(.pill) { display: inline-flex; align-items: center; padding: 0.14rem 0.46rem; border-radius: 999px; background: var(--surface-soft); color: #445066; font-size: 0.76rem; font-weight: 700; }
+    #results-body :global(.pill.good) { background: var(--accent-soft); color: var(--accent-strong); }
     #empty { padding: 1rem; margin: 0; }
     @media (max-width: 900px) {
       .picker-layout { grid-template-columns: 1fr; }
@@ -169,7 +186,7 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
     }
   </style>
 
-  <script is:inline>
+  <script is:inline define:vars={{ siteBase }}>
     (() => {
       const models = JSON.parse(document.getElementById("models-data").textContent);
       const $ = (id) => document.getElementById(id);
@@ -188,7 +205,57 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         count: $("result-count"),
         monthlyTokens: $("monthly-tokens"),
         summary: $("summary-copy"),
+        cliCmd: $("aitr-cli-cmd"),
+        copyCliBtn: $("copy-cli-btn"),
+        copyUrlBtn: $("copy-url-btn"),
       };
+
+      const presetTaskKind = {
+        custom: "code-review",
+        coding: "code-review",
+        rag: "research",
+        extraction: "structured-extract",
+        vision: "summarize",
+        chat: "summarize",
+      };
+
+      function hydrateFromUrl() {
+        const sp = new URLSearchParams(location.search);
+        if (sp.has("preset") && presets[sp.get("preset")] !== undefined) {
+          els.preset.value = sp.get("preset");
+          applyPreset();
+        }
+        if (sp.has("req")) els.requests.value = sp.get("req");
+        if (sp.has("in")) els.input.value = sp.get("in");
+        if (sp.has("out")) els.output.value = sp.get("out");
+        if (sp.has("ctx")) els.context.value = sp.get("ctx");
+        if (sp.has("mod")) els.modality.value = sp.get("mod");
+        if (sp.has("lic")) els.license.value = sp.get("lic");
+        if (sp.has("provider")) els.provider.value = sp.get("provider");
+        if (sp.get("open") === "1") els.openOnly.checked = true;
+      }
+
+      function syncUrl() {
+        const url = new URL(location.href);
+        const setOrDel = (k, v, defVal) => {
+          if (v && String(v) !== String(defVal)) url.searchParams.set(k, String(v));
+          else url.searchParams.delete(k);
+        };
+        setOrDel("preset", els.preset.value, "custom");
+        setOrDel("req", els.requests.value, "100000");
+        setOrDel("in", els.input.value, "2500");
+        setOrDel("out", els.output.value, "600");
+        setOrDel("ctx", els.context.value, "0");
+        setOrDel("mod", els.modality.value, "");
+        setOrDel("lic", els.license.value, "");
+        setOrDel("provider", els.provider.value, "");
+        setOrDel("open", els.openOnly.checked ? "1" : "", "");
+        try {
+          history.replaceState({}, "", url);
+        } catch {
+          /* sandboxed preview */
+        }
+      }
 
       const presets = {
         custom: null,
@@ -256,6 +323,7 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         els.modality.value = preset.modality;
       }
 
+      let pickerTrackTimer = null;
       function render() {
         const preset = presets[els.preset.value];
         const requests = numberValue(els.requests);
@@ -271,6 +339,14 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
 
         els.monthlyTokens.textContent = ((inputMonthly + outputMonthly) / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 }) + "M tokens";
         els.summary.textContent = `${(inputMonthly / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 })}M input + ${(outputMonthly / 1000000).toLocaleString(undefined, { maximumFractionDigits: 1 })}M output tokens / month.`;
+        const cliParts = [
+          "aitr pick",
+          `task_kind=${presetTaskKind[els.preset.value] || "code-review"}`,
+          `context_tokens=${Math.max(minContext, inputTokens + outputTokens)}`,
+        ];
+        if (provider) cliParts.push(`provider=${provider}`);
+        if (els.cliCmd) els.cliCmd.textContent = cliParts.join(" ");
+        syncUrl();
 
         const rows = models
           .filter((m) => !provider || m.provider === provider)
@@ -284,10 +360,24 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
 
         els.count.textContent = `${rows.length} shown`;
         els.empty.hidden = rows.length > 0;
+
+        // Measure picker usage (debounced so settled recommendations are counted,
+        // not every keystroke). Records preset + result count + top pick provider.
+        if (pickerTrackTimer) clearTimeout(pickerTrackTimer);
+        pickerTrackTimer = setTimeout(() => {
+          if (window.aitrack) {
+            window.aitrack("picker_recommend", {
+              preset: els.preset.value || "custom",
+              results: rows.length,
+              top_provider: rows[0]?.model?.provider || "none",
+            });
+          }
+        }, 900);
+
         els.body.innerHTML = rows.map(({ model: m, cost, score }) => `
           <tr>
             <td class="model-cell">
-              <a href="/models/${m.id}">${esc(m.name)}</a>
+              <a href="${siteBase}/models/${m.id}">${esc(m.name)}</a>
               <span>${esc(m.provider)} · ${esc(m.released || "release n/a")} · pricing ${esc(m.pricing.as_of)}</span>
             </td>
             <td><div class="fit">${fitPills(m, score) || `<span class="pill">priced</span>`}</div></td>
@@ -304,6 +394,30 @@ const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
         els[key].addEventListener("input", render);
         els[key].addEventListener("change", render);
       });
+      if (els.copyCliBtn) {
+        els.copyCliBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(els.cliCmd.textContent || "");
+            els.copyCliBtn.textContent = "Copied CLI";
+            if (window.aitrack) window.aitrack("picker_copy_cli", { preset: els.preset.value || "custom" });
+            setTimeout(() => { els.copyCliBtn.textContent = "Copy CLI"; }, 1200);
+          } catch {
+            els.copyCliBtn.textContent = "Copy failed";
+          }
+        });
+      }
+      if (els.copyUrlBtn) {
+        els.copyUrlBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            els.copyUrlBtn.textContent = "Copied URL";
+            setTimeout(() => { els.copyUrlBtn.textContent = "Copy share URL"; }, 1200);
+          } catch {
+            els.copyUrlBtn.textContent = "Copy failed";
+          }
+        });
+      }
+      hydrateFromUrl();
       render();
     })();
   </script>

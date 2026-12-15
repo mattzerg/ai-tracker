@@ -16,6 +16,22 @@
     "output_per_mtok": 15,
     "as_of": "2026-05-09"
   },
+  "benchmarks": {
+    "arena_elo": 1467,
+    "gpqa_diamond": 0.741,
+    "humaneval": 0.931,
+    "math": 0.856,
+    "mmlu": 0.884,
+    "quality_index": 0.9,
+    "swe_bench_verified": 0.796
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
@@ -29,11 +45,8 @@
   "sources": [
     "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
     "https://www.anthropic.com/news/claude-sonnet-4-6",
-    "https://benchlm.ai/models/claude-sonnet-4-6"
+    "https://benchlm.ai/models/claude-sonnet-4-6",
+    "https://www.swfte.com/ai/leaderboard"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "swe_bench_verified": 0.796,
-    "gpqa_diamond": 0.741
-  }
+  "status": "ga"
 }

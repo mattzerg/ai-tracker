@@ -1,6 +1,6 @@
 {
   "name": "ai-tracker-mcp",
-  "version": "0.0.3",
+  "version": "0.2.0",
   "description": "MCP server for ai-tracker — query the canonical AI models, tools, and repos timeline.",
   "license": "MIT",
   "repository": {

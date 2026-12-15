@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-10",
+  "entity": "google__gemini-4-carbon",
+  "type": "released",
+  "summary": "Gemini 4 Carbon released by google. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/google/gemini-4-carbon",
+  "submitted_by": "ingest-bot"
+}

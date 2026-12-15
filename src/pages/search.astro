@@ -1,173 +1,309 @@
 ---
+import { siteBase } from "../lib/site.ts";
 import Base from "../layouts/Base.astro";
+import { loadEvents, loadModels, loadRepos, loadTools } from "../lib/data.ts";
+
+const modelCount = loadModels().length;
+const toolCount = loadTools().length;
+const repoCount = loadRepos().length;
+const eventCount = loadEvents().length;
+const totalCount = modelCount + toolCount + repoCount + eventCount;
 ---
-<Base title="Search — ai-tracker" description="Search every model, tool, repo, and event in the directory.">
-  <h1>Search</h1>
-  <p>Substring match across name, provider/vendor, tags, summary text, and IDs. URL is shareable: <code>/search?q=…</code></p>
+<Base
+  title="Search — ai-tracker"
+  description="Filter and search every tracked AI model, tool, open-source repo, and market change."
+  hideHeaderSearch={true}
+>
+  <div id="search-app" class="search-page" data-site-base={siteBase}>
+    <header class="search-head">
+      <div class="search-head-left">
+        <p class="eyebrow">Directory search</p>
+        <h1>Search the catalog</h1>
+      </div>
+      <div class="search-head-right">
+        <span id="catalog-inventory" class="inventory-pill">
+          {modelCount} models · {toolCount} tools · {repoCount} repos · {eventCount} events
+        </span>
+        <div class="syntax-hints" aria-label="Search syntax examples">
+          <span class="syntax-label">Operators:</span>
+          <button type="button" class="syntax-chip" data-quick-query="provider:anthropic"><code>provider:anthropic</code></button>
+          <button type="button" class="syntax-chip" data-quick-query="lang:python"><code>lang:python</code></button>
+          <button type="button" class="syntax-chip" data-quick-query="is:oss"><code>is:oss</code></button>
+        </div>
+      </div>
+    </header>
 
-  <input type="search" id="q" placeholder="claude · grok · agent-framework · gpt-5.5…" autofocus />
-  <p id="status" class="status">Loading data…</p>
+    <section class="search-command" aria-label="Search controls">
+      <div class="search-input-row" role="search">
+        <svg class="search-input-icon" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5" />
+          <path d="M12.2 12.2 16 16" />
+        </svg>
+        <input
+          type="search"
+          id="q"
+          placeholder={`Search ${totalCount} models, tools, repos, events… (try "claude coding" or "open weights")`}
+          aria-label="Search models, tools, repos, and events"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        />
+        <button type="button" id="q-clear" class="q-clear" aria-label="Clear search" hidden>×</button>
+        <kbd class="q-kbd" aria-hidden="true">/</kbd>
+      </div>
 
-  <section id="results" hidden>
-    <div class="bucket" id="bucket-models">
-      <h2>Models <span class="count" id="count-models">0</span></h2>
-      <ul></ul>
-    </div>
-    <div class="bucket" id="bucket-tools">
-      <h2>Tools <span class="count" id="count-tools">0</span></h2>
-      <ul></ul>
-    </div>
-    <div class="bucket" id="bucket-repos">
-      <h2>Repos <span class="count" id="count-repos">0</span></h2>
-      <ul></ul>
-    </div>
-    <div class="bucket" id="bucket-events">
-      <h2>Events <span class="count" id="count-events">0</span></h2>
-      <ul></ul>
-    </div>
-  </section>
+      <div class="command-toolbar">
+        <div id="scope-tabs" class="scope-tabs" role="tablist" aria-label="Filter by entity type">
+          <button type="button" role="tab" class="scope-tab is-active" data-tab="all" aria-selected="true"><span>All</span><span class="tab-count">{totalCount}</span></button>
+          <button type="button" role="tab" class="scope-tab" data-tab="models" aria-selected="false"><span>Models</span><span class="tab-count">{modelCount}</span></button>
+          <button type="button" role="tab" class="scope-tab" data-tab="tools" aria-selected="false"><span>Tools</span><span class="tab-count">{toolCount}</span></button>
+          <button type="button" role="tab" class="scope-tab" data-tab="repos" aria-selected="false"><span>Repos</span><span class="tab-count">{repoCount}</span></button>
+          <button type="button" role="tab" class="scope-tab" data-tab="events" aria-selected="false"><span>Events</span><span class="tab-count">{eventCount}</span></button>
+        </div>
 
-  <style>
-    #q { width: 100%; padding: 0.6rem 0.8rem; font-size: 1.1rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; margin: 0.5rem 0; }
-    .status { color: #666; font-size: 0.9rem; }
-    .bucket { margin: 1.5rem 0; }
-    .bucket h2 { font-size: 1.1rem; padding-bottom: 0.4rem; border-bottom: 1px solid #eee; }
-    .bucket .count { color: #666; font-weight: 400; font-size: 0.9rem; margin-left: 0.4rem; }
-    .bucket ul { padding-left: 1.25rem; }
-    .bucket[data-empty="1"] { display: none; }
-    mark { background: #fff5b1; padding: 0 1px; border-radius: 2px; }
+        <div class="toolbar-right">
+          <button type="button" id="mobile-filters-btn" class="mobile-filters-btn" aria-controls="facet-rail" aria-expanded="false">Filters</button>
+          <label class="sort-wrap">
+            <span>Sort</span>
+            <select id="sort-select" aria-label="Sort search results">
+              <option value="relevance">Relevance</option>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Lowest input price</option>
+              <option value="context-desc">Largest context</option>
+              <option value="stars-desc">Most GitHub stars</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-workspace">
+      <aside id="facet-rail" class="facet-rail" aria-label="Filter results">
+        <div class="facet-rail-head">
+          <span class="facet-rail-title">Filters</span>
+        </div>
+        <p class="facet-empty">Loading filters…</p>
+      </aside>
+
+      <section class="results-pane" aria-label="Search results">
+        <div class="results-meta-bar">
+          <p id="status-line" class="status-line" role="status" aria-live="polite">Loading catalog index…</p>
+          <span class="kbd-legend" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> open · <kbd>/</kbd> search</span>
+        </div>
+        <div id="active-chips" class="active-chips" hidden></div>
+        <div id="quick-searches" class="quick-searches" hidden></div>
+        <div id="results-body" class="results-body"></div>
+      </section>
+    </div>
+  </div>
+
+  <style is:global>
+    .search-page { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* Compact editorial header */
+    .search-page .search-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .search-page .search-head .eyebrow { margin: 0 0 0.25rem; }
+    .search-page .search-head h1 { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.1; margin: 0; }
+    .search-page .search-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.42rem; }
+    .search-page .inventory-pill { font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .search-page .syntax-hints { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+    .search-page .syntax-label { margin-right: 0.1rem; }
+    .search-page .syntax-chip { border: 1px solid var(--line); background: var(--surface); color: #394457; border-radius: 5px; padding: 0.12rem 0.42rem; font: inherit; cursor: pointer; transition: border-color 0.14s, background 0.14s; }
+    .search-page .syntax-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+    .search-page .syntax-chip code { font-size: 0.76rem; }
+
+    /* Unified command panel */
+    .search-page .search-command { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px rgba(24, 32, 47, 0.05); overflow: hidden; }
+    .search-page .search-input-row { display: flex; align-items: center; gap: 0.65rem; padding: 0.2rem 0.95rem; border-bottom: 1px solid #edf0f5; transition: background 0.15s; }
+    .search-page .search-input-row:focus-within { background: #fbfdfc; box-shadow: inset 0 -2px 0 var(--accent); }
+    .search-page .search-input-icon { color: var(--muted); flex-shrink: 0; }
+    .search-page .search-input-row:focus-within .search-input-icon { color: var(--accent); }
+    .search-page #q { width: 100%; min-width: 0; height: 48px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.03rem; outline: none; }
+    .search-page #q::placeholder { color: #838ea1; }
+    .search-page #q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-page .q-clear { width: 26px; height: 26px; border: 0; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 1.05rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .search-page .q-clear:hover { background: var(--faint); color: var(--text); }
+    .search-page .q-clear[hidden] { display: none; }
+    .search-page .q-kbd { padding: 0.14rem 0.42rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-soft); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; flex-shrink: 0; }
+    .search-page .search-input-row:focus-within .q-kbd { opacity: 0.35; }
+
+    /* Tabs + Sort toolbar */
+    .search-page .command-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0 0.85rem; min-height: 46px; background: #fafbfd; flex-wrap: wrap; }
+    .search-page .scope-tabs { display: flex; align-items: stretch; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+    .search-page .scope-tabs::-webkit-scrollbar { display: none; }
+    .search-page .scope-tab { position: relative; display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.65rem 0.7rem; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 0.89rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: color 0.14s, border-color 0.14s; }
+    .search-page .scope-tab:hover { color: var(--text); }
+    .search-page .scope-tab.is-active { color: var(--text); border-bottom-color: var(--accent); font-weight: 700; }
+    .search-page .tab-count { padding: 0.08rem 0.42rem; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 0.76rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .search-page .scope-tab.is-active .tab-count { background: var(--accent-soft); color: var(--accent-strong); }
+
+    .search-page .toolbar-right { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; }
+    .search-page .sort-wrap { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.83rem; color: var(--muted); }
+    .search-page .sort-wrap select { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.84rem; font-weight: 600; padding: 0.3rem 0.55rem; cursor: pointer; }
+    .search-page .sort-wrap select:focus { outline: none; border-color: var(--accent); }
+    .search-page .mobile-filters-btn { display: none; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.84rem; font-weight: 650; padding: 0.3rem 0.65rem; cursor: pointer; }
+
+    /* Two-column desktop layout */
+    .search-page .search-workspace { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+
+    /* Sticky Left Facet Rail */
+    .search-page .facet-rail { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 0.9rem; box-shadow: 0 8px 24px rgba(24, 32, 47, 0.04); }
+    .search-page .facet-rail-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.65rem; margin-bottom: 0.65rem; border-bottom: 1px solid #edf0f5; }
+    .search-page .facet-rail-title { font-size: 0.84rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); display: inline-flex; align-items: center; gap: 0.4rem; }
+    .search-page .facet-badge { padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+    .search-page .facet-reset { border: 0; background: transparent; color: var(--accent-strong); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 0.15rem 0.3rem; border-radius: 4px; }
+    .search-page .facet-reset:hover { background: var(--accent-soft); }
+    .search-page .facet-empty { margin: 0.25rem 0; font-size: 0.84rem; color: var(--muted); }
+
+    .search-page .facet-group { padding: 0.55rem 0; border-top: 1px solid #edf0f5; }
+    .search-page .facet-group:first-of-type { border-top: 0; padding-top: 0; }
+    .search-page .facet-group summary { list-style: none; cursor: pointer; font-size: 0.77rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: #475368; display: flex; justify-content: space-between; align-items: center; padding: 0.15rem 0 0.4rem; user-select: none; }
+    .search-page .facet-group summary::-webkit-details-marker { display: none; }
+    .search-page .facet-group summary::after { content: "▾"; font-size: 0.75rem; color: var(--muted); transition: transform 0.15s; }
+    .search-page .facet-group:not([open]) summary::after { transform: rotate(-90deg); }
+
+    .search-page .facet-list { display: flex; flex-direction: column; gap: 0.15rem; }
+    .search-page .facet-opt { width: 100%; display: flex; align-items: center; gap: 0.48rem; padding: 0.34rem 0.45rem; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #313c50; font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+    .search-page .facet-opt:hover { background: var(--surface-soft); }
+    .search-page .facet-opt.is-active { background: var(--accent-soft); border-color: #b7e2d9; color: var(--accent-strong); font-weight: 650; }
+    .search-page .facet-check { width: 15px; height: 15px; border: 1.5px solid #b8c2d1; border-radius: 4px; background: var(--surface); display: inline-grid; place-items: center; font-size: 0.68rem; font-weight: 800; line-height: 1; flex-shrink: 0; }
+    .search-page .facet-opt.is-active .facet-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .search-page .facet-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .search-page .facet-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .search-page .facet-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .search-page .facet-opt.is-active .facet-count { color: var(--accent-strong); }
+    .search-page .facet-more { margin-top: 0.3rem; border: 0; background: transparent; color: var(--blue); font: inherit; font-size: 0.79rem; font-weight: 650; padding: 0.2rem 0.35rem; cursor: pointer; }
+    .search-page .facet-more:hover { text-decoration: underline; }
+
+    /* Main Results Column */
+    .search-page .results-pane { min-width: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+    .search-page .results-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .search-page .status-line { margin: 0; font-size: 0.88rem; color: #475368; font-weight: 550; }
+    .search-page .kbd-legend { font-size: 0.77rem; color: #7a8599; display: inline-flex; align-items: center; gap: 0.25rem; }
+    .search-page .kbd-legend kbd { padding: 0.05rem 0.3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); }
+
+    /* Active filter chips & quick searches */
+    .search-page .active-chips,
+    .search-page .quick-searches { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .search-page .active-chips[hidden],
+    .search-page .quick-searches[hidden] { display: none; }
+    .search-page .filter-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.24rem 0.55rem; border: 1px solid #b7e2d9; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+    .search-page .filter-chip:hover { background: #ccebe4; }
+    .search-page .chip-x { font-weight: 800; font-size: 0.9rem; line-height: 1; }
+    .search-page .chips-clear { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer; padding: 0.2rem 0.4rem; }
+    .search-page .chips-clear:hover { color: var(--text); text-decoration: underline; }
+
+    .search-page .quick-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-right: 0.15rem; }
+    .search-page .quick-chip { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: #313c50; font: inherit; font-size: 0.81rem; font-weight: 600; padding: 0.24rem 0.62rem; cursor: pointer; transition: border-color 0.13s, background 0.13s; }
+    .search-page .quick-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+
+    /* Result Buckets & Full-Width Structured Cards */
+    .search-page .results-body { display: flex; flex-direction: column; gap: 1rem; }
+    .search-page .bucket-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(24, 32, 47, 0.04); }
+    .search-page .bucket-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.72rem 1rem; background: #fafbfd; border-bottom: 1px solid #edf0f5; }
+    .search-page .bucket-title-group { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .search-page .bucket-head h2 { margin: 0; font-size: 0.84rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: #394457; }
+    .search-page .bucket-count { padding: 0.08rem 0.45rem; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .search-page .bucket-more-btn { border: 0; background: transparent; color: var(--accent-strong); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 0.2rem 0.4rem; border-radius: 5px; }
+    .search-page .bucket-more-btn:hover { background: var(--accent-soft); }
+
+    .search-page .result-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 0.82rem 1rem; border-top: 1px solid #edf0f5; transition: background 0.12s; }
+    .search-page .result-row:first-child { border-top: 0; }
+    .search-page .result-row:hover { background: #f8fafc; }
+    .search-page .result-row.is-selected { background: #f1f9f7; box-shadow: inset 3px 0 0 var(--accent); }
+    .search-page .result-row-event { align-items: start; }
+
+    .search-page .row-main { min-width: 0; display: flex; flex-direction: column; gap: 0.34rem; }
+    .search-page .row-title-line { display: flex; align-items: center; gap: 0.48rem; flex-wrap: wrap; }
+    .search-page .entity-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+    .search-page .row-title { font-size: 0.98rem; font-weight: 700; color: var(--text); text-decoration: none; line-height: 1.25; }
+    .search-page .row-title:hover { color: var(--blue); text-decoration: underline; }
+
+    .search-page .kind-badge { padding: 0.08rem 0.4rem; border-radius: 5px; font-size: 0.69rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; }
+    .search-page .kind-model { background: #edf3ff; color: #244db8; }
+    .search-page .kind-tool { background: #eef7f4; color: #0b5d4e; }
+    .search-page .kind-repo { background: #f3effc; color: #5b33a8; }
+
+    .search-page .row-meta-line { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+    .search-page .row-provider { font-weight: 600; color: #475368; }
+    .search-page .meta-pill { padding: 0.08rem 0.44rem; border-radius: 999px; font-size: 0.74rem; font-weight: 650; }
+    .search-page .pill-open { background: var(--accent-soft); color: var(--accent-strong); }
+    .search-page .pill-muted { background: var(--surface-soft); color: #4f5a6d; }
+    .search-page .pill-warn { background: #fef3c7; color: #92400e; }
+    .search-page .tag-pill { padding: 0.06rem 0.4rem; border: 1px solid #e6ebf2; border-radius: 5px; background: #fbfcfe; color: #5a667b; font-size: 0.74rem; }
+
+    .search-page .row-metrics { display: flex; align-items: center; gap: 1.05rem; flex-shrink: 0; }
+    .search-page .metric { display: flex; flex-direction: column; align-items: flex-end; min-width: 68px; }
+    .search-page .metric-price { min-width: 118px; }
+    .search-page .metric-ctx { min-width: 66px; }
+    .search-page .metric-stars-col { min-width: 78px; }
+    .search-page .metric-lang { min-width: 82px; }
+    .search-page .metric-date { min-width: 86px; }
+    .search-page .metric-val { font-size: 0.86rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .search-page .metric-stars { color: #8a5a00; }
+    .search-page .metric-sub { font-size: 0.7rem; color: #7a8599; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+
+    .search-page .flag-pill { padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .search-page .flag-oss { background: var(--accent-soft); color: var(--accent-strong); }
+    .search-page .flag-free { background: #e8f1ff; color: #1d4ed8; }
+
+    .search-page .row-action { padding: 0.3rem 0.58rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: #313c50; font-size: 0.78rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: border-color 0.13s, background 0.13s, color 0.13s; }
+    .search-page .row-action:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+
+    .search-page .event-pill { padding: 0.12rem 0.46rem; border-radius: 999px; font-size: 0.71rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .search-page .ep-release { background: var(--accent-soft); color: var(--accent-strong); }
+    .search-page .ep-price { background: #e8f1ff; color: #1d4ed8; }
+    .search-page .ep-warn { background: #fef3c7; color: #92400e; }
+    .search-page .ep-neutral { background: var(--surface-soft); color: #475368; }
+    .search-page .event-summary { margin: 0.1rem 0 0; font-size: 0.88rem; color: #475368; line-height: 1.45; }
+
+    .search-page .bucket-footer { padding: 0.75rem 1rem; border-top: 1px solid #edf0f5; background: #fafbfd; text-align: center; }
+    .search-page .show-more-rows { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 650; padding: 0.42rem 0.9rem; cursor: pointer; }
+    .search-page .show-more-rows:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+    /* Zero-result recovery */
+    .search-page .zero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .search-page .zero-card h2 { margin: 0; font-size: 1.2rem; }
+    .search-page .zero-card p { margin: 0; font-size: 0.92rem; }
+    .search-page .zero-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .search-page .relax-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.42rem 0.75rem; border: 1px solid #b7e2d9; border-radius: 7px; background: var(--accent-soft); color: var(--accent-strong); font: inherit; font-size: 0.84rem; font-weight: 650; cursor: pointer; }
+    .search-page .relax-btn:hover { background: #ccebe4; }
+    .search-page .relax-n { padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--surface); color: var(--accent-strong); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+    .search-page .zero-reset-row { display: flex; gap: 0.6rem; }
+    .search-page .zero-suggestions { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid #edf0f5; }
+
+    /* Calm brand-aligned match highlight */
+    .search-page mark { background: #d4f1ea; color: #073d35; padding: 0 2px; border-radius: 3px; font-weight: 650; }
+
+    /* Tablet & Mobile responsive */
+    @media (max-width: 900px) {
+      .search-page .search-head-right { align-items: flex-start; }
+      .search-page .search-workspace { grid-template-columns: 1fr; }
+      .search-page .mobile-filters-btn { display: inline-flex; align-items: center; }
+      .search-page .facet-rail { display: none; position: static; max-height: none; }
+      .search-page .facet-rail.is-open { display: block; }
+      .search-page .kbd-legend { display: none; }
+    }
+    @media (max-width: 680px) {
+      .search-page .command-toolbar { padding: 0; gap: 0; }
+      .search-page .scope-tabs { width: 100%; padding: 0 0.5rem; gap: 0.1rem; }
+      .search-page .scope-tab { padding: 0.56rem 0.48rem; font-size: 0.83rem; gap: 0.3rem; }
+      .search-page .toolbar-right { width: 100%; justify-content: space-between; padding: 0.48rem 0.75rem; border-top: 1px solid #edf0f5; }
+      .search-page .result-row { grid-template-columns: 1fr; gap: 0.65rem; }
+      .search-page .row-metrics { flex-wrap: wrap; gap: 0.75rem; justify-content: flex-start; }
+      .search-page .metric,
+      .search-page .metric-price,
+      .search-page .metric-ctx,
+      .search-page .metric-stars-col,
+      .search-page .metric-lang,
+      .search-page .metric-date { align-items: flex-start; min-width: auto; }
+      .search-page .row-action { margin-left: auto; }
+      .search-page .q-kbd { display: none; }
+    }
   </style>
 
-  <script is:inline>
-    (() => {
-      const q = document.getElementById("q");
-      const status = document.getElementById("status");
-      const results = document.getElementById("results");
-      const buckets = {
-        models: document.getElementById("bucket-models"),
-        tools: document.getElementById("bucket-tools"),
-        repos: document.getElementById("bucket-repos"),
-        events: document.getElementById("bucket-events"),
-      };
-      const lists = {
-        models: buckets.models.querySelector("ul"),
-        tools: buckets.tools.querySelector("ul"),
-        repos: buckets.repos.querySelector("ul"),
-        events: buckets.events.querySelector("ul"),
-      };
-      const counts = {
-        models: document.getElementById("count-models"),
-        tools: document.getElementById("count-tools"),
-        repos: document.getElementById("count-repos"),
-        events: document.getElementById("count-events"),
-      };
-
-      function escape(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c])); }
-      function highlight(text, query) {
-        if (!query) return escape(text);
-        const t = String(text);
-        const lower = t.toLowerCase();
-        const ql = query.toLowerCase();
-        let out = "";
-        let i = 0;
-        while (i < t.length) {
-          const idx = lower.indexOf(ql, i);
-          if (idx < 0) { out += escape(t.slice(i)); break; }
-          out += escape(t.slice(i, idx));
-          out += "<mark>" + escape(t.slice(idx, idx + ql.length)) + "</mark>";
-          i = idx + ql.length;
-        }
-        return out;
-      }
-
-      let DATA = null;
-      const MAX_PER_BUCKET = 50;
-
-      function modelMatches(m, q) {
-        const hay = [m.id, m.name, m.provider, ...(m.tags || []), m.license].join(" ").toLowerCase();
-        return hay.includes(q);
-      }
-      function toolMatches(t, q) {
-        const hay = [t.id, t.name, t.vendor, t.category, ...(t.tags || []), ...(t.built_on || t.built_on_models || [])].join(" ").toLowerCase();
-        return hay.includes(q);
-      }
-      function repoMatches(r, q) {
-        const hay = [r.id, r.name, r.full_name, r.owner, r.category, r.language, r.license, ...(r.tags || [])].join(" ").toLowerCase();
-        return hay.includes(q);
-      }
-      function eventMatches(e, q, namesById) {
-        const hay = [e.entity, e.type, e.summary, namesById.get(e.entity) || ""].join(" ").toLowerCase();
-        return hay.includes(q);
-      }
-
-      function render(query) {
-        if (!DATA) return;
-        const q = (query || "").trim().toLowerCase();
-        results.hidden = !q;
-        if (!q) { status.textContent = "Type to search " + DATA.models.length + " models, " + DATA.tools.length + " tools, " + DATA.repos.length + " repos, " + DATA.events.length + " events."; return; }
-        status.textContent = "";
-
-        const namesById = new Map();
-        for (const m of DATA.models) namesById.set(m.id, m.name);
-        for (const t of DATA.tools) namesById.set(t.id, t.name);
-        for (const r of DATA.repos) namesById.set(r.id, r.full_name);
-
-        const ms = DATA.models.filter((m) => modelMatches(m, q)).slice(0, MAX_PER_BUCKET);
-        const ts = DATA.tools.filter((t) => toolMatches(t, q)).slice(0, MAX_PER_BUCKET);
-        const rs = DATA.repos.filter((r) => repoMatches(r, q)).slice(0, MAX_PER_BUCKET);
-        const es = DATA.events.filter((e) => eventMatches(e, q, namesById)).slice(0, MAX_PER_BUCKET);
-
-        counts.models.textContent = ms.length === MAX_PER_BUCKET ? ms.length + "+" : ms.length;
-        counts.tools.textContent = ts.length === MAX_PER_BUCKET ? ts.length + "+" : ts.length;
-        counts.repos.textContent = rs.length === MAX_PER_BUCKET ? rs.length + "+" : rs.length;
-        counts.events.textContent = es.length === MAX_PER_BUCKET ? es.length + "+" : es.length;
-
-        buckets.models.dataset.empty = ms.length ? "0" : "1";
-        buckets.tools.dataset.empty = ts.length ? "0" : "1";
-        buckets.repos.dataset.empty = rs.length ? "0" : "1";
-        buckets.events.dataset.empty = es.length ? "0" : "1";
-
-        lists.models.innerHTML = ms.map((m) => {
-          const ctx = m.context ?? m.context_window;
-          return `<li><a href="/models/${escape(m.id)}">${highlight(m.name, q)}</a> · ${highlight(m.provider, q)}` +
-            (ctx ? ` · ${ctx.toLocaleString()} ctx` : "") + `</li>`;
-        }).join("");
-        lists.tools.innerHTML = ts.map((t) =>
-          `<li><a href="/tools/${escape(t.id)}">${highlight(t.name, q)}</a> · ${highlight(t.vendor, q)} · ${highlight(t.category, q)}</li>`
-        ).join("");
-        lists.repos.innerHTML = rs.map((r) =>
-          `<li><a href="/repos/${escape(r.id)}">${highlight(r.full_name, q)}</a> · ${highlight(r.category, q)}` +
-            (r.language ? ` · ${highlight(r.language, q)}` : "") + `</li>`
-        ).join("");
-        lists.events.innerHTML = es.map((e) => {
-          const name = e.entity_name || namesById.get(e.entity) || e.entity;
-          const slug = e.slug || (e.date + "__" + e.entity + "__" + e.type);
-          return `<li><code>${e.date}</code> · ${highlight(e.type, q)} · <a href="/events/${escape(slug)}">${highlight(name, q)}</a> — ${highlight(e.summary, q)}</li>`;
-        }).join("");
-      }
-
-      const params = new URLSearchParams(location.search);
-      if (params.get("q")) q.value = params.get("q");
-
-      function writeUrl() {
-        const url = new URL(location.href);
-        if (q.value) url.searchParams.set("q", q.value);
-        else url.searchParams.delete("q");
-        history.replaceState({}, "", url);
-      }
-
-      let timer = null;
-      q.addEventListener("input", () => {
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => { writeUrl(); render(q.value); }, 80);
-      });
-
-      fetch("/api/search.json").then((r) => r.json()).then((d) => {
-        DATA = d;
-        render(q.value);
-      }).catch((err) => {
-        status.textContent = "Failed to load data: " + err.message;
-      });
-    })();
+  <script>
+    import { initSearchPage } from "../lib/search-client.ts";
+    initSearchPage();
   </script>
 </Base>

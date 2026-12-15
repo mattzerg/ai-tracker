@@ -1,0 +1,62 @@
+{
+  "kind": "repo",
+  "id": "github__agricidaniel_claude-blog",
+  "owner": "AgriciDaniel",
+  "name": "claude-blog",
+  "full_name": "AgriciDaniel/claude-blog",
+  "description": "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.",
+  "category": "coding-agent",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 2945,
+  "forks": 503,
+  "open_issues": 12,
+  "topics": [
+    "agent-skills",
+    "ai",
+    "ai-citations",
+    "ai-content",
+    "ai-marketing",
+    "ai-marketing-hub",
+    "blog",
+    "blog-writing",
+    "claude-code",
+    "claude-code-skill",
+    "claude-plugin",
+    "claude-skill",
+    "content-creation",
+    "content-optimization",
+    "content-strategy",
+    "eeat",
+    "geo",
+    "multilingual",
+    "open-source",
+    "seo"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/AgriciDaniel/claude-blog",
+  "package_urls": [],
+  "created_at": "2026-02-17",
+  "pushed_at": "2026-11-28",
+  "last_verified": "2026-11-28",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "ai",
+    "ai-citations",
+    "ai-content",
+    "ai-marketing",
+    "ai-marketing-hub",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/AgriciDaniel/claude-blog"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 17,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

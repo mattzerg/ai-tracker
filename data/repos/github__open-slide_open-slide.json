@@ -1,0 +1,42 @@
+{
+  "kind": "repo",
+  "id": "github__open-slide_open-slide",
+  "owner": "open-slide",
+  "name": "open-slide",
+  "full_name": "open-slide/open-slide",
+  "description": "A slide framework built for agents.",
+  "category": "agent-framework",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 9974,
+  "forks": 734,
+  "open_issues": 123,
+  "topics": [
+    "agent",
+    "react",
+    "slides"
+  ],
+  "homepage": "https://open-slide.dev",
+  "repo_url": "https://github.com/open-slide/open-slide",
+  "package_urls": [],
+  "created_at": "2026-04-26",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agent",
+    "react",
+    "slides",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/open-slide/open-slide"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

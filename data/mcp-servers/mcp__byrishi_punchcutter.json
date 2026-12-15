@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__byrishi_punchcutter",
+  "registry_name": "byrishi/punchcutter",
+  "name": "punchcutter",
+  "description": "A type foundry for Claude, ChatGPT and Codex. Describe a typeface or send a photo of your handwriting, get a real font family: variable fonts, kerning, OpenType and its own Studio app.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/byrishi/punchcutter",
+  "homepage": "https://byrishi.github.io/punchcutter/",
+  "use_count": 36,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-11-26",
+  "tags": [
+    "mcp",
+    "agent-skills",
+    "ai",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "claude-skills",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/byrishi/punchcutter"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 19,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

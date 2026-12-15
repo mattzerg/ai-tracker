@@ -1,6 +1,6 @@
+import { siteBase } from "../lib/site.ts";
 import type { APIRoute } from "astro";
-import { entityById, eventSlug, loadEvents, loadModels, loadRepoCandidateQueue, loadRepos, loadTools } from "../lib/data.ts";
-import { loadQueueStatus } from "../lib/queueStatus.ts";
+import { entityById, eventSlug, loadEvents, loadMcpServers, loadModels, loadRepos, loadSkills, loadTools } from "../lib/data.ts";
 
 function thirtyDaysAgo(): string {
   const d = new Date();
@@ -9,13 +9,13 @@ function thirtyDaysAgo(): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
+  const base = (site?.origin ?? "") + siteBase;
   const models = loadModels();
   const tools = loadTools();
   const repos = loadRepos();
-  const repoCandidateQueue = loadRepoCandidateQueue();
+  const mcpServers = loadMcpServers();
+  const skills = loadSkills();
   const events = loadEvents();
-  const queue = loadQueueStatus();
   const today = new Date().toISOString().slice(0, 10);
   const cutoff = thirtyDaysAgo();
 
@@ -59,22 +59,21 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`Canonical machine-readable timeline of AI models, tools, and developer repos. Updated ${today}.`);
   lines.push("Designed to be consumed by agents. No login, no signup, AI-bot-friendly.");
   lines.push("");
-  lines.push(`Stats: ${models.length} models · ${tools.length} tools · ${repos.length} repos · ${repoCandidateQueue.candidates.length} repo candidates · ${events.length} events · ${recent30.length} events in last 30 days.`);
+  lines.push(`Stats: ${models.length} models · ${tools.length} tools · ${repos.length} repos · ${mcpServers.length} MCP servers · ${skills.length} skills · ${events.length} events · ${recent30.length} events in last 30 days.`);
   lines.push("");
 
   lines.push("## How to query");
   lines.push("");
-  lines.push(`- Bulk: ${base}/dump/all.json (every model, tool, repo, event, queue status)`);
+  lines.push(`- Bulk: ${base}/dump/all.json (every model, tool, repo, event)`);
   lines.push(`- 30-day events only: ${base}/dump/events-30d.json`);
   lines.push(`- Full corpus as text: ${base}/llms-full.txt`);
   lines.push(`- Per-entity JSON twin: ${base}/models/<id>.json, ${base}/tools/<id>.json, or ${base}/repos/<id>.json`);
   lines.push(`- Per-entity Markdown twin: ${base}/models/<id>.md, ${base}/tools/<id>.md, or ${base}/repos/<id>.md`);
-  lines.push(`- Repo candidate review queue: ${base}/repos/candidates.json`);
   lines.push(`- Per-event detail: ${base}/events/<date>__<entity>__<type>`);
   lines.push(`- Human model picker + workload cost calculator: ${base}/picker`);
   lines.push(`- RSS / Atom: ${base}/feed.xml · ${base}/atom.xml`);
   lines.push(`- Agent sitemap: ${base}/sitemap-agents.xml (all machine-consumable URLs)`);
-  lines.push(`- MCP server: local package in mcp-server/ until npm publish (tools: search_models, search_tools, search_repos, get_entity, get_timeline, recent_events)`);
+  lines.push(`- MCP server: local package in mcp-server/ (tools: search_models, search_tools, search_repos, search_mcp_servers, search_skills, recommend_model, compare_models, get_entity, get_timeline, get_changes, get_security_profile, recent_events)`);
   lines.push("");
 
   lines.push("## Highlights");
@@ -95,20 +94,6 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`Tool categories: ${categoriesByCount.map(([c, n]) => `${c} (${n})`).join(", ")}`);
   lines.push(`Repo categories: ${repoCategoriesByCount.map(([c, n]) => `${c} (${n})`).join(", ")}`);
   lines.push("");
-
-  if (queue.available && queue.branches.length > 0) {
-    lines.push("## Review queue");
-    lines.push("");
-    if (queue.totalQueued === 0) {
-      lines.push("Empty: all submissions and ingest runs reviewed.");
-    } else {
-      for (const b of queue.branches) {
-        const last = b.lastCommit ? ` — last update ${b.lastCommit.slice(0, 10)}` : "";
-        lines.push(`- ${b.name}: ${b.commitsAhead} pending${last}`);
-      }
-    }
-    lines.push("");
-  }
 
   if (recent30.length > 0) {
     lines.push(`## Last 30 days (${recent30.length} events)`);

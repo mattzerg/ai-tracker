@@ -1,0 +1,49 @@
+{
+  "kind": "repo",
+  "id": "github__pinchtab_pinchtab",
+  "owner": "pinchtab",
+  "name": "pinchtab",
+  "full_name": "pinchtab/pinchtab",
+  "description": "High-performance browser automation bridge and multi-instance orchestrator with advanced stealth injection and real-time dashboard.",
+  "category": "browser-automation",
+  "language": "Go",
+  "license": "MIT License",
+  "stars": 10623,
+  "forks": 788,
+  "open_issues": 20,
+  "topics": [
+    "browser-automation",
+    "cdp",
+    "golang",
+    "headless-chrome",
+    "orchestrator",
+    "stealth",
+    "web-scraping"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/pinchtab/pinchtab",
+  "package_urls": [],
+  "created_at": "2026-02-15",
+  "pushed_at": "2026-11-24",
+  "last_verified": "2026-11-24",
+  "archived": false,
+  "tags": [
+    "browser-automation",
+    "cdp",
+    "golang",
+    "headless-chrome",
+    "orchestrator",
+    "stealth",
+    "go"
+  ],
+  "sources": [
+    "https://github.com/pinchtab/pinchtab"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 21,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

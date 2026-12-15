@@ -1,0 +1,59 @@
+{
+  "kind": "repo",
+  "id": "github__infiniflow_ragflow",
+  "owner": "infiniflow",
+  "name": "ragflow",
+  "full_name": "infiniflow/ragflow",
+  "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+  "category": "rag",
+  "language": "Go",
+  "license": "Apache License 2.0",
+  "stars": 95020,
+  "forks": 11463,
+  "open_issues": 1365,
+  "topics": [
+    "agent-harness",
+    "agent-native-database",
+    "agentic-ai",
+    "agentic-retrieval",
+    "agentic-search",
+    "ai",
+    "ai-agents",
+    "context-engine",
+    "context-engineering",
+    "context-management",
+    "harness-engineering",
+    "knowledge-compilation",
+    "rag",
+    "retrieval-augmented-generation",
+    "retrieval-harness",
+    "search-harness"
+  ],
+  "homepage": "https://ragflow.io",
+  "repo_url": "https://github.com/infiniflow/ragflow",
+  "package_urls": [],
+  "created_at": "2023-12-12",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "tool_id": "infiniflow-ragflow",
+  "archived": false,
+  "tags": [
+    "agent-harness",
+    "agent-native-database",
+    "agentic-ai",
+    "agentic-retrieval",
+    "agentic-search",
+    "ai",
+    "go"
+  ],
+  "sources": [
+    "https://github.com/infiniflow/ragflow"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

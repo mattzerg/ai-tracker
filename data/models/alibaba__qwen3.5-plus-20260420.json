@@ -15,6 +15,16 @@
     "output_per_mtok": 2.4,
     "as_of": "2026-05-11"
   },
+  "benchmarks": {
+    "gpqa_diamond": 0.884,
+    "aime_2025": 0.913
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://qwenlm.github.io",
     "docs": "https://qwenlm.github.io/"
@@ -29,9 +39,5 @@
     "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
     "https://codersera.com/blog/qwen-3-5-complete-guide-2026/"
   ],
-  "status": "ga",
-  "benchmarks": {
-    "gpqa_diamond": 0.884,
-    "aime_2025": 0.913
-  }
+  "status": "ga"
 }

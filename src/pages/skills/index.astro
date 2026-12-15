@@ -1,0 +1,99 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadSkills } from "../../lib/data.ts";
+import { siteBase } from "../../lib/site.ts";
+
+const skills = loadSkills();
+const agents = Array.from(new Set(skills.flatMap((s) => s.compatible_agents))).sort();
+---
+<Base
+  title="Agent Skills — ai-tracker"
+  description="Tracked agent skills with compatible agent harnesses, radar rings, security metadata, and JSON/Markdown twins."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Agent ecosystem</p>
+    <h1>Agent Skills ({skills.length})</h1>
+    <p class="lede">
+      Reusable agent skill packages tracked with compatible coding harnesses, install metadata, security profiles, and adoption rings.
+    </p>
+  </section>
+
+  <section class="filter-bar panel" aria-label="Filter skills">
+    <input type="search" id="skill-q" placeholder="Filter skills by name, category, or tag…" aria-label="Filter skills" />
+    <select id="skill-agent" aria-label="Filter by compatible agent">
+      <option value="">All agents</option>
+      {agents.map((a) => <option value={a}>{a}</option>)}
+    </select>
+    <span id="skill-count" class="count-label">{skills.length} shown</span>
+  </section>
+
+  <div class="grid" id="skill-grid">
+    {skills.map((s) => (
+      <article
+        class="card panel"
+        data-text={`${s.name} ${s.category} ${s.tags.join(" ")}`.toLowerCase()}
+        data-agents={s.compatible_agents.join(",")}
+      >
+        <div class="card-head">
+          <h2><a href={`${siteBase}/skills/${s.id}`}>{s.name}</a></h2>
+          {s.radar_ring ? <span class={`ring-badge ring-${s.radar_ring}`}>{s.radar_ring}</span> : null}
+        </div>
+        <p class="meta">{s.category} · {s.license ?? "license n/a"}</p>
+        {s.description ? <p class="desc">{s.description}</p> : null}
+        <div class="pills">
+          {s.compatible_agents.map((a) => <span class="pill">{a}</span>)}
+        </div>
+        <div class="card-links">
+          <a href={`${siteBase}/skills/${s.id}`}>Details</a>
+          <a href={`${siteBase}/skills/${s.id}.json`} data-agent-endpoint="skill-json">JSON</a>
+          <a href={`${siteBase}/skills/${s.id}.md`} data-agent-endpoint="skill-md">Markdown</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const q = document.getElementById("skill-q");
+      const ag = document.getElementById("skill-agent");
+      const count = document.getElementById("skill-count");
+      const cards = Array.from(document.querySelectorAll("#skill-grid .card"));
+      function apply() {
+        const needle = (q.value || "").trim().toLowerCase();
+        const aVal = ag.value;
+        let shown = 0;
+        for (const c of cards) {
+          const okQ = !needle || c.dataset.text.includes(needle);
+          const okA = !aVal || c.dataset.agents.split(",").includes(aVal);
+          const visible = okQ && okA;
+          c.hidden = !visible;
+          if (visible) shown++;
+        }
+        count.textContent = `${shown} shown`;
+      }
+      q.addEventListener("input", apply);
+      ag.addEventListener("change", apply);
+    })();
+  </script>
+
+  <style>
+    .page-hero { padding: 1.5rem 0 1rem; max-width: 820px; }
+    .lede { margin: 0.75rem 0 0; font-size: 1.05rem; color: var(--text-soft); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; padding: 0.85rem 1rem; margin-bottom: 1.25rem; }
+    .filter-bar input, .filter-bar select { min-height: 38px; padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; }
+    .filter-bar input { flex: 1 1 240px; min-width: 0; }
+    .count-label { margin-left: auto; font-size: 0.85rem; color: var(--muted); font-weight: 650; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .card { padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .card[hidden] { display: none; }
+    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.6rem; }
+    .card-head h2 { margin: 0; font-size: 1.05rem; }
+    .card-head a { color: var(--text); text-decoration: none; }
+    .card-head a:hover { color: var(--accent-strong); text-decoration: underline; }
+    .meta { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .desc { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+    .pill { padding: 0.14rem 0.45rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); font-size: 0.76rem; font-weight: 650; }
+    .card-links { display: flex; gap: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line-soft); font-size: 0.82rem; font-weight: 650; }
+  </style>
+</Base>

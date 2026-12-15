@@ -17,11 +17,23 @@
     "as_of": "2026-06-02"
   },
   "benchmarks": {
-    "swe_bench_verified": 0.886,
+    "arena_elo": 1512,
     "gpqa_diamond": 0.936,
-    "terminal_bench": 0.746,
-    "swe_bench_pro": 0.692
+    "humaneval": 0.962,
+    "math": 0.904,
+    "mmlu": 0.906,
+    "quality_index": 0.98,
+    "swe_bench_pro": 0.692,
+    "swe_bench_verified": 0.886,
+    "terminal_bench": 0.746
   },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
   "links": {
     "homepage": "https://www.anthropic.com/claude",
     "docs": "https://platform.claude.com/docs/en/docs/about-claude/models/overview",
@@ -38,7 +50,7 @@
     "https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-8",
     "https://www.anthropic.com/claude/opus",
     "https://llm-stats.com/blog/research/claude-opus-4-8-launch",
-    "https://openrouter.ai/api/v1/models"
+    "https://www.swfte.com/ai/leaderboard"
   ],
   "status": "ga"
 }

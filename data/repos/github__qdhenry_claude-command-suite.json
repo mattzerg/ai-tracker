@@ -1,0 +1,53 @@
+{
+  "kind": "repo",
+  "id": "github__qdhenry_claude-command-suite",
+  "owner": "qdhenry",
+  "name": "Claude-Command-Suite",
+  "full_name": "qdhenry/Claude-Command-Suite",
+  "description": "Professional slash commands for Claude Code that provide   structured workflows for software development tasks including   code review, feature creation, security auditing, and architectural analysis.",
+  "category": "workflow-automation",
+  "language": "Shell",
+  "license": null,
+  "stars": 1360,
+  "forks": 160,
+  "open_issues": 6,
+  "topics": [
+    "ai-tools",
+    "anthropic",
+    "claude-code",
+    "cli-tools",
+    "code-review",
+    "developer-tools",
+    "productivity",
+    "security-audit",
+    "slash-commands",
+    "software-development",
+    "workflow-automation"
+  ],
+  "homepage": "https://docs.anthropic.com/en/docs/claude-code",
+  "repo_url": "https://github.com/qdhenry/Claude-Command-Suite",
+  "package_urls": [],
+  "created_at": "2025-06-13",
+  "pushed_at": "2026-03-01",
+  "last_verified": "2026-03-01",
+  "archived": false,
+  "tags": [
+    "ai-tools",
+    "anthropic",
+    "claude-code",
+    "cli-tools",
+    "code-review",
+    "developer-tools",
+    "shell"
+  ],
+  "sources": [
+    "https://github.com/qdhenry/Claude-Command-Suite"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": null,
+    "last_commit_days": 289,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

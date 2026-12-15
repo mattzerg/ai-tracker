@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-06",
+  "entity": "mistral__mistral-large-4-0",
+  "type": "released",
+  "summary": "Mistral Large 4 released by mistral. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/mistralai/mistral-large-4-0",
+  "submitted_by": "ingest-bot"
+}

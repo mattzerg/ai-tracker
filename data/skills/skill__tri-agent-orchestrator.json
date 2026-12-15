@@ -1,0 +1,39 @@
+{
+  "kind": "skill",
+  "id": "skill__tri-agent-orchestrator",
+  "name": "Tri-Agent Orchestrator",
+  "description": "Multi-agent orchestration framework & skill coordinating Google Antigravity, Anthropic Claude Code, and OpenAI Codex.",
+  "category": "agent-framework",
+  "source_repo": "https://github.com/abhigyan6/tri-agent-orchestrator",
+  "compatible_agents": [
+    "antigravity",
+    "claude-code",
+    "codex"
+  ],
+  "license": "MIT",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "multi-agent",
+    "orchestration",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "skill"
+  ],
+  "sources": [
+    "https://github.com/abhigyan6/tri-agent-orchestrator"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 33,
+    "agent_scan_verdict": "pass",
+    "runs_code_on_install": false,
+    "scanned_at": "2026-12-15",
+    "scanner": "ai-tracker-sandbox-pilot-v0.1",
+    "permission_footprint": [
+      "network:read"
+    ],
+    "notes": "Zero-cred sandbox pilot passed (score 85.6/100); tracked at radar ring 'trial' for catalog coverage without host install."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "model",
+  "id": "google__gemini-4-neon",
+  "name": "Gemini 4 Neon",
+  "provider": "google",
+  "released": "2026-11-18",
+  "context_window": 1048576,
+  "output_window": 943718,
+  "modalities": [
+    "text",
+    "vision",
+    "audio",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 3,
+    "output_per_mtok": 15,
+    "as_of": "2026-12-01"
+  },
+  "benchmarks": {
+    "chartography_no_tools": 0.735
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-4-neon"
+  },
+  "tags": [
+    "frontier",
+    "fast",
+    "long-context"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-4-neon",
+    "https://llm-stats.com/models/gemini-4-neon"
+  ],
+  "status": "ga"
+}

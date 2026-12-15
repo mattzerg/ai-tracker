@@ -1,0 +1,8 @@
+{
+  "date": "2025-04-30",
+  "entity": "meta__llama-guard-4-12b",
+  "type": "released",
+  "summary": "Llama Guard 4 12B released by meta. 163,840-token context.",
+  "source": "https://openrouter.ai/models/meta-llama/llama-guard-4-12b",
+  "submitted_by": "ingest-bot"
+}

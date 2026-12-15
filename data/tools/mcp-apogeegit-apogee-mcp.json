@@ -1,0 +1,41 @@
+{
+  "kind": "tool",
+  "id": "mcp-apogeegit-apogee-mcp",
+  "name": "ad.apogee/apogee",
+  "vendor": "ApogeeGIT",
+  "category": "mcp",
+  "released": null,
+  "built_on_models": [],
+  "repo_id": "github__apogeegit_apogee-mcp",
+  "oss": true,
+  "oss_repo": "https://github.com/ApogeeGIT/apogee-mcp",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Open-source MCP server"
+    }
+  ],
+  "free_tier": true,
+  "modalities": [
+    "text",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://www.apogee.ad/developers/mcp/",
+    "docs": "https://github.com/ApogeeGIT/apogee-mcp"
+  },
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/ApogeeGIT/apogee-mcp",
+    "https://registry.modelcontextprotocol.io"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

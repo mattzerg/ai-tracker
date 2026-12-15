@@ -1,0 +1,38 @@
+{
+  "kind": "model",
+  "id": "cohere__command-a-plus",
+  "name": "Command A+",
+  "provider": "cohere",
+  "released": "2026-09-22",
+  "context_window": 192000,
+  "output_window": 64000,
+  "modalities": [
+    "text"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.3,
+    "output_per_mtok": 1.5,
+    "as_of": "2026-12-01"
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "tool_use": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://docs.cohere.com/docs/models",
+    "card": "https://openrouter.ai/models/cohere/command-a-plus"
+  },
+  "tags": [
+    "enterprise",
+    "rag",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/cohere/command-a-plus"
+  ],
+  "status": "ga"
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "repo",
+  "id": "github__cherryhq_cherry-studio",
+  "owner": "CherryHQ",
+  "name": "cherry-studio",
+  "full_name": "CherryHQ/cherry-studio",
+  "description": "Your AI workspace for models, agents, and productivity.",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "GNU Affero General Public License v3.0",
+  "stars": 54038,
+  "forks": 5307,
+  "open_issues": 3237,
+  "topics": [
+    "agent-skills",
+    "agent-workspace",
+    "agentic-workspace",
+    "ai-agents",
+    "ai-models",
+    "ai-productivity",
+    "ai-workspace",
+    "computer-use",
+    "llm",
+    "mcp",
+    "mcp-client",
+    "ollama",
+    "rag"
+  ],
+  "homepage": "https://cherryai.com",
+  "repo_url": "https://github.com/CherryHQ/cherry-studio",
+  "package_urls": [],
+  "created_at": "2024-05-24",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "tool_id": "cherryhq-cherry-studio",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "agent-workspace",
+    "agentic-workspace",
+    "ai-agents",
+    "ai-models",
+    "ai-productivity",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/CherryHQ/cherry-studio"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

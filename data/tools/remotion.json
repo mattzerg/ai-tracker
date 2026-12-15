@@ -1,0 +1,32 @@
+{
+  "kind": "tool",
+  "id": "remotion",
+  "name": "Remotion",
+  "vendor": "Remotion",
+  "category": "video-gen",
+  "released": null,
+  "built_on_models": [],
+  "oss": true,
+  "oss_repo": "https://github.com/remotion-dev/remotion",
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": true,
+  "modalities": [
+    "video",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://www.remotion.dev"
+  },
+  "tags": [
+    "programmatic-video",
+    "react",
+    "rendering",
+    "agent-video"
+  ],
+  "sources": [
+    "https://www.remotion.dev"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

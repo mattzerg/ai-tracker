@@ -1,0 +1,49 @@
+{
+  "kind": "repo",
+  "id": "github__github_spec-kit",
+  "owner": "github",
+  "name": "spec-kit",
+  "full_name": "github/spec-kit",
+  "description": "💫 Toolkit to help you get started with SDD or any other process!",
+  "category": "other",
+  "language": "Python",
+  "license": "MIT License",
+  "stars": 153336,
+  "forks": 13770,
+  "open_issues": 260,
+  "topics": [
+    "ai",
+    "copilot",
+    "development",
+    "engineering",
+    "prd",
+    "spec",
+    "spec-driven"
+  ],
+  "homepage": "https://github.github.com/spec-kit/",
+  "repo_url": "https://github.com/github/spec-kit",
+  "package_urls": [],
+  "created_at": "2025-08-21",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "ai",
+    "copilot",
+    "development",
+    "engineering",
+    "prd",
+    "spec",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/github/spec-kit"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

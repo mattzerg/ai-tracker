@@ -1,0 +1,34 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.5-plus-20260215",
+  "name": "Qwen3.5 Plus (2026-02-15)",
+  "provider": "alibaba",
+  "released": "2026-02-16",
+  "context_window": 1000000,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.26,
+    "output_per_mtok": 1.56,
+    "as_of": "2026-12-02"
+  },
+  "last_verified": "2026-12-02",
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.5-plus-02-15"
+  },
+  "tags": [
+    "long-context",
+    "multimodal",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.5-plus-02-15"
+  ],
+  "status": "ga"
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__lottiefiles_motion-design-skill",
+  "owner": "LottieFiles",
+  "name": "motion-design-skill",
+  "full_name": "LottieFiles/motion-design-skill",
+  "description": "Universal motion design principles for AI agents — timing, easing, choreography, and Disney animation principles adapted for UI",
+  "category": "coding-agent",
+  "language": null,
+  "license": "MIT License",
+  "stars": 4016,
+  "forks": 309,
+  "open_issues": 9,
+  "topics": [
+    "agent-skills",
+    "animation",
+    "lottie",
+    "motion-design",
+    "ui"
+  ],
+  "homepage": null,
+  "repo_url": "https://github.com/LottieFiles/motion-design-skill",
+  "package_urls": [],
+  "created_at": "2026-03-12",
+  "pushed_at": "2026-11-23",
+  "last_verified": "2026-11-23",
+  "archived": false,
+  "tags": [
+    "agent-skills",
+    "animation",
+    "lottie",
+    "motion-design",
+    "ui"
+  ],
+  "sources": [
+    "https://github.com/LottieFiles/motion-design-skill"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 22,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

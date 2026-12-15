@@ -1,0 +1,45 @@
+{
+  "kind": "repo",
+  "id": "github__upstash_context7",
+  "owner": "upstash",
+  "name": "context7",
+  "full_name": "upstash/context7",
+  "description": "Context7 Platform -- Up-to-date docs for AI agents",
+  "category": "mcp",
+  "language": "TypeScript",
+  "license": "MIT License",
+  "stars": 65755,
+  "forks": 3295,
+  "open_issues": 70,
+  "topics": [
+    "llm",
+    "mcp",
+    "mcp-server",
+    "vibe-coding"
+  ],
+  "homepage": "https://context7.com",
+  "repo_url": "https://github.com/upstash/context7",
+  "package_urls": [],
+  "created_at": "2025-03-26",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "tool_id": "upstash-context7",
+  "archived": false,
+  "tags": [
+    "llm",
+    "mcp",
+    "mcp-server",
+    "vibe-coding",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/upstash/context7"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

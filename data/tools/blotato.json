@@ -1,0 +1,31 @@
+{
+  "kind": "tool",
+  "id": "blotato",
+  "name": "Blotato",
+  "vendor": "Blotato",
+  "category": "marketing",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": false,
+  "modalities": [
+    "text",
+    "video",
+    "image"
+  ],
+  "links": {
+    "homepage": "https://www.blotato.com"
+  },
+  "tags": [
+    "content-creation",
+    "social-publishing",
+    "automation"
+  ],
+  "sources": [
+    "https://www.blotato.com"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-08-21",
+  "entity": "deepseek__deepseek-v4-flash-vision-exp",
+  "type": "released",
+  "summary": "DeepSeek V4 Flash Vision Exp released by deepseek. 1,048,576-token context.",
+  "source": "https://openrouter.ai/models/deepseek/deepseek-v4-flash-vision-exp",
+  "submitted_by": "ingest-bot"
+}

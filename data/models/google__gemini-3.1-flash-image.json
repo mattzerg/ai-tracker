@@ -1,0 +1,39 @@
+{
+  "kind": "model",
+  "id": "google__gemini-3.1-flash-image",
+  "name": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+  "provider": "google",
+  "released": "2026-06-18",
+  "context_window": 131072,
+  "output_window": 32768,
+  "modalities": [
+    "text",
+    "vision",
+    "image-gen"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.5,
+    "output_per_mtok": 3,
+    "as_of": "2026-12-01"
+  },
+  "capability_flags": {
+    "structured_outputs": true,
+    "reasoning_effort": true
+  },
+  "last_verified": "2026-12-15",
+  "links": {
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "card": "https://openrouter.ai/models/google/gemini-3.1-flash-image"
+  },
+  "tags": [
+    "fast",
+    "multimodal",
+    "budget",
+    "image-gen"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/google/gemini-3.1-flash-image"
+  ],
+  "status": "ga"
+}

@@ -6,8 +6,10 @@
   "category": "agent-framework",
   "released": null,
   "built_on_models": [],
+  "repo_id": "github__trycua_cua",
   "oss": false,
   "oss_repo": "https://github.com/trycua/cua",
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Self-hosted software",
@@ -23,7 +25,6 @@
     "notes": "MIT covers the SDK, CLI, Cua Driver and Lume. Cua Spaces and Cua Driver Bench are source-available under FSL-1.1-MIT, which restricts competing commercial products or services; each version gains an MIT license two years after its release. Check component-specific terms.",
     "source": "https://raw.githubusercontent.com/trycua/cua/main/legal/LICENSING.md"
   },
-  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
   "modalities": [],
   "links": {
     "homepage": "https://cua.ai",
@@ -39,5 +40,7 @@
     "https://raw.githubusercontent.com/trycua/cua/main/legal/LICENSING.md",
     "https://raw.githubusercontent.com/trycua/cua/main/libs/cua-driver-bench/LICENSE"
   ],
-  "status": null
+  "status": null,
+  "status_notes": "Formal release status is untracked; repository availability does not establish general availability.",
+  "radar_ring": "assess"
 }

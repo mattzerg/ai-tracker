@@ -1,0 +1,8 @@
+{
+  "date": "2026-09-29",
+  "entity": "openai__gpt-6.1-sol",
+  "type": "released",
+  "summary": "GPT-6.1 Sol released by openai. 1,050,000-token context.",
+  "source": "https://openrouter.ai/models/openai/gpt-6.1-sol",
+  "submitted_by": "ingest-bot"
+}

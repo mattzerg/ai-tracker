@@ -1,0 +1,37 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__codewhale-hq_codewhale",
+  "registry_name": "codewhale-hq/Codewhale",
+  "name": "Codewhale",
+  "description": "Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/codewhale-hq/Codewhale",
+  "homepage": "https://codewhale.net/",
+  "use_count": 41219,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent-client-protocol",
+    "agent-orchestration",
+    "ai-agent",
+    "ai-coding",
+    "cli",
+    "coding-agent",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/codewhale-hq/Codewhale"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

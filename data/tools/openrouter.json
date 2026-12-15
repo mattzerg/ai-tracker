@@ -1,0 +1,45 @@
+{
+  "kind": "tool",
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "vendor": "OpenRouter",
+  "category": "ops",
+  "released": "2023-05-01",
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2023-05-01",
+  "pricing_tiers": [
+    {
+      "name": "Pay-as-you-go",
+      "monthly_usd": 0,
+      "per_seat": false,
+      "notes": "Pass-through model token pricing across providers."
+    }
+  ],
+  "free_tier": true,
+  "pricing_notes": "Free-tier rate-limited routes available; paid usage passes through provider token rates.",
+  "modalities": [
+    "text",
+    "vision",
+    "audio",
+    "image",
+    "code"
+  ],
+  "links": {
+    "homepage": "https://openrouter.ai",
+    "docs": "https://openrouter.ai/docs/quickstart",
+    "pricing": "https://openrouter.ai/pricing"
+  },
+  "tags": [
+    "api-gateway",
+    "router",
+    "multi-provider",
+    "fusion"
+  ],
+  "sources": [
+    "https://openrouter.ai",
+    "https://openrouter.ai/fusion"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}

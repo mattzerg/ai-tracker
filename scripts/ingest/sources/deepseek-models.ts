@@ -72,7 +72,7 @@ const KNOWN: DeepSeekRow[] = [
     inputPerMtok: 0.7,
     outputPerMtok: 2.5,
     tags: ["reasoning"],
-    status: "ga",
+    status: "deprecated",
   },
 ];
 

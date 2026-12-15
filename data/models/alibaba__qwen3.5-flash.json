@@ -1,0 +1,35 @@
+{
+  "kind": "model",
+  "id": "alibaba__qwen3.5-flash",
+  "name": "Qwen3.5-Flash",
+  "provider": "alibaba",
+  "released": "2026-02-25",
+  "context_window": 1000000,
+  "output_window": 65536,
+  "modalities": [
+    "text",
+    "vision",
+    "video"
+  ],
+  "license": "proprietary",
+  "pricing": {
+    "input_per_mtok": 0.065,
+    "output_per_mtok": 0.26,
+    "as_of": "2026-12-02"
+  },
+  "last_verified": "2026-12-02",
+  "links": {
+    "docs": "https://qwenlm.github.io/",
+    "card": "https://openrouter.ai/models/qwen/qwen3.5-flash-02-23"
+  },
+  "tags": [
+    "fast",
+    "long-context",
+    "multimodal",
+    "budget"
+  ],
+  "sources": [
+    "https://openrouter.ai/models/qwen/qwen3.5-flash-02-23"
+  ],
+  "status": "ga"
+}

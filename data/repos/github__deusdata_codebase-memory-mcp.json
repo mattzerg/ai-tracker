@@ -1,0 +1,62 @@
+{
+  "kind": "repo",
+  "id": "github__deusdata_codebase-memory-mcp",
+  "owner": "DeusData",
+  "name": "codebase-memory-mcp",
+  "full_name": "DeusData/codebase-memory-mcp",
+  "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+  "category": "mcp",
+  "language": "C",
+  "license": "MIT License",
+  "stars": 49454,
+  "forks": 4155,
+  "open_issues": 584,
+  "topics": [
+    "aider",
+    "ast",
+    "claude-code",
+    "code-analysis",
+    "code-intelligence",
+    "codex",
+    "cursor",
+    "cypher",
+    "developer-tools",
+    "gemini-cli",
+    "graph-visualization",
+    "kilocode",
+    "knowledge-graph",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "opencode",
+    "sqlite",
+    "tree-sitter",
+    "windsurf"
+  ],
+  "homepage": "https://deusdata.github.io/codebase-memory-mcp/",
+  "repo_url": "https://github.com/DeusData/codebase-memory-mcp",
+  "package_urls": [],
+  "created_at": "2026-02-24",
+  "pushed_at": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "archived": false,
+  "tags": [
+    "aider",
+    "ast",
+    "claude-code",
+    "code-analysis",
+    "code-intelligence",
+    "codex",
+    "c"
+  ],
+  "sources": [
+    "https://github.com/DeusData/codebase-memory-mcp"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 16,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

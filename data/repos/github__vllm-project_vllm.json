@@ -1,0 +1,62 @@
+{
+  "kind": "repo",
+  "id": "github__vllm-project_vllm",
+  "owner": "vllm-project",
+  "name": "vllm",
+  "full_name": "vllm-project/vllm",
+  "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+  "category": "inference",
+  "language": "Python",
+  "license": "Apache License 2.0",
+  "stars": 97975,
+  "forks": 25571,
+  "open_issues": 11559,
+  "topics": [
+    "amd",
+    "blackwell",
+    "cuda",
+    "deepseek",
+    "deepseek-v3",
+    "gpt",
+    "gpt-oss",
+    "inference",
+    "kimi",
+    "llama",
+    "llm",
+    "llm-serving",
+    "model-serving",
+    "moe",
+    "openai",
+    "pytorch",
+    "qwen",
+    "qwen3",
+    "tpu",
+    "transformer"
+  ],
+  "homepage": "https://vllm.ai",
+  "repo_url": "https://github.com/vllm-project/vllm",
+  "package_urls": [],
+  "created_at": "2023-02-09",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "amd",
+    "blackwell",
+    "cuda",
+    "deepseek",
+    "deepseek-v3",
+    "gpt",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/vllm-project/vllm"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

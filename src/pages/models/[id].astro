@@ -3,24 +3,29 @@ import Base from "../../layouts/Base.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import Votes from "../../components/Votes.astro";
-import { eventsForEntity, loadModels, loadTools } from "../../lib/data.ts";
+import { eventsForEntity, loadConcordSummary, loadModels, loadTools } from "../../lib/data.ts";
 import { freshnessForEntity } from "../../lib/freshness.ts";
-import { requireSite } from "../../lib/site.ts";
+import { qualityForModel } from "../../lib/quality.ts";
+import { requireSite, siteBase } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return loadModels().map((m) => ({ params: { id: m.id }, props: { model: m } }));
 }
 
 const { model } = Astro.props;
+const quality = qualityForModel(model, new Date());
+const signals = model.signals ?? null;
 const events = eventsForEntity(model.id);
+const concordSummary = loadConcordSummary();
+const concordEntry = concordSummary?.models.find((m) => m.tracker_model_id === model.id) ?? null;
 const usedBy = loadTools()
   .filter((t) => t.built_on_models.includes(model.id))
   .sort((a, b) => a.name.localeCompare(b.name));
 const site = requireSite(Astro.site);
-const canonicalUrl = new URL(`/models/${model.id}`, site).toString();
+const canonicalUrl = new URL(`${siteBase}/models/${model.id}`, site).toString();
 const priceBit =
   model.pricing?.input_per_mtok != null && model.pricing?.output_per_mtok != null
-    ? ` $${model.pricing.input_per_mtok}/M in · $${model.pricing.output_per_mtok}/M out.`
+    ? ` $${model.pricing.input_per_mtok}/Mtok input · $${model.pricing.output_per_mtok}/Mtok output.`
     : "";
 const ctxBit = model.context_window ? ` ${(model.context_window / 1000).toLocaleString()}K context.` : "";
 const description = `${model.name} by ${model.provider}.${ctxBit}${priceBit}`.trim();
@@ -154,30 +159,30 @@ const freshness = freshnessForEntity(model, events);
 <Base
   title={`${model.name} — ai-tracker`}
   description={description}
-  ogImage={`/og/models/${model.id}.png`}
+  ogImage={`${siteBase}/og/models/${model.id}.png`}
   ogType="article"
   canonical={canonicalUrl}
 >
   <JsonLd entity={model} url={canonicalUrl} />
-  <p class="back"><a href="/models">← Models</a></p>
+  <p class="back"><a href={`${siteBase}/models`}>← Models</a></p>
   <section class="model-hero">
     <div>
       <p class="eyebrow">Model profile</p>
       <h1>{model.name}</h1>
       <p class="dek">
         <ProviderMark provider={model.provider} />
-        <strong><a href={`/providers/${model.provider}`}>{model.provider}</a></strong>
+        <strong><a href={`${siteBase}/providers/${model.provider}`}>{model.provider}</a></strong>
         · {model.released ? `released ${model.released}` : "release date n/a"}
-        · {model.status}
+        · {model.status === "ga" ? "ga" : <span class={`status-badge status-${model.status}`}>{model.status}</span>}
         · {model.license}
       </p>
       <div class="tag-row">
         {model.modalities.map((m) => <span>{m}</span>)}
         {model.tags.slice(0, 8).map((t) => <span>{t}</span>)}
       </div>
-      <Votes entityId={model.id} />
+      <Votes entityId={model.id} entityName={model.name} />
     </div>
-    <aside class="quick panel">
+    <section class="quick panel" aria-label="Model quick reference">
       <div>
         <span>API-style id</span>
         <code>{apiId}</code>
@@ -194,11 +199,42 @@ const freshness = freshnessForEntity(model, events);
         <div>
           <span>Price</span>
           <strong>
-            {model.pricing.input_per_mtok != null ? `$${model.pricing.input_per_mtok}/M in` : "input n/a"}
+            {model.pricing.input_per_mtok != null ? `$${model.pricing.input_per_mtok} / 1M input` : "input n/a"}
             {" · "}
-            {model.pricing.output_per_mtok != null ? `$${model.pricing.output_per_mtok}/M out` : "output n/a"}
+            {model.pricing.output_per_mtok != null ? `$${model.pricing.output_per_mtok} / 1M output` : "output n/a"}
+            {model.pricing.cached_input_per_mtok != null ? ` · $${model.pricing.cached_input_per_mtok} cached` : ""}
           </strong>
           <small>as of {model.pricing.as_of}</small>
+        </div>
+      ) : null}
+      {model.pricing_tiers && model.pricing_tiers.length > 0 ? (
+        <div>
+          <span>Pricing tiers</span>
+          <small>
+            {model.pricing_tiers.map((tier) => (
+              <div class="tier-row">
+                <strong>
+                  {tier.max_prompt_tokens_inclusive
+                    ? `≤${fmtTokens(tier.max_prompt_tokens_inclusive)}`
+                    : tier.min_prompt_tokens_exclusive
+                      ? `>${fmtTokens(tier.min_prompt_tokens_exclusive)}`
+                      : "Tier"}:
+                </strong>{" "}
+                ${tier.input_per_mtok} in / ${tier.output_per_mtok} out
+                {tier.cached_input_per_mtok != null ? ` / $${tier.cached_input_per_mtok} cached` : ""}
+              </div>
+            ))}
+          </small>
+        </div>
+      ) : null}
+      {model.performance && (model.performance.ttft_ms != null || model.performance.throughput_tps != null) ? (
+        <div>
+          <span>Speed</span>
+          <strong>
+            {model.performance.ttft_ms != null ? `${Math.round(model.performance.ttft_ms)}ms TTFT` : ""}
+            {model.performance.ttft_ms != null && model.performance.throughput_tps != null ? " · " : ""}
+            {model.performance.throughput_tps != null ? `${Math.round(model.performance.throughput_tps)} tok/s` : ""}
+          </strong>
         </div>
       ) : null}
       <div>
@@ -206,7 +242,7 @@ const freshness = freshnessForEntity(model, events);
         <strong>{freshness.label}</strong>
         <small>{freshness.source}</small>
       </div>
-    </aside>
+    </section>
   </section>
 
   <section class="dev-grid">
@@ -233,22 +269,118 @@ const freshness = freshnessForEntity(model, events);
         <p>No provider links recorded yet.</p>
       )}
       <div class="machine-links">
-        <a href={`/models/${model.id}.json`}>JSON</a>
-        <a href={`/models/${model.id}.md`}>Markdown</a>
-        <a href="/picker">Cost picker</a>
-        <a href={`/compare?models=${model.id}`}>Compare</a>
+        <a href={`${siteBase}/models/${model.id}.json`} data-agent-endpoint="model-json">JSON</a>
+        <a href={`${siteBase}/models/${model.id}.md`} data-agent-endpoint="model-md">Markdown</a>
+        <a href={`${siteBase}/picker?provider=${model.provider}`}>Cost picker</a>
+        <a href={`${siteBase}/compare?models=${model.id}`}>Compare</a>
+      </div>
+      <div class="cli-box">
+        <span class="cli-label">CLI / MCP lookup</span>
+        <code id="cli-snippet">ai-tracker show {model.id}</code>
+        <button class="copy-btn small-btn" type="button" data-copy-target="cli-snippet">Copy</button>
       </div>
     </div>
   </section>
 
+  {model.pricing && model.pricing.input_per_mtok != null && model.pricing.output_per_mtok != null ? (
+    <section class="panel content-panel" aria-label="Interactive token cost estimator">
+      <h2>Token Cost Estimator</h2>
+      <div class="est-grid">
+        <label>
+          Input tokens
+          <input type="number" id="est-in" min="0" step="1000" value="100000" />
+        </label>
+        <label>
+          Output tokens
+          <input type="number" id="est-out" min="0" step="1000" value="20000" />
+        </label>
+        <label>
+          Cache hit %
+          <input type="number" id="est-cache" min="0" max="100" step="5" value={model.pricing.cached_input_per_mtok != null ? "50" : "0"} />
+        </label>
+        <div class="est-out">
+          <span>Estimated cost</span>
+          <strong id="est-total">—</strong>
+        </div>
+      </div>
+    </section>
+  ) : null}
+
+  {concordEntry ? (
+    <section class="panel content-panel">
+      <h2>Concord benchmark</h2>
+      <p class="muted small">
+        Multi-agent strategic-game performance from <a href={`${siteBase}/concord`}>Concord</a> ({concordEntry.matches_played} matches as <code>{concordEntry.concord_model_id}</code>). Different from single-agent benchmarks — measures how this model plays against other LLMs.
+      </p>
+      <div class="concord-grid">
+        <div class="concord-stat">
+          <span class="concord-label">Victory rate</span>
+          <strong>{(concordEntry.victory_rate * 100).toFixed(0)}%</strong>
+        </div>
+        <div class="concord-stat">
+          <span class="concord-label">Survival rate</span>
+          <strong>{(concordEntry.survival_rate * 100).toFixed(0)}%</strong>
+        </div>
+        <div class="concord-stat">
+          <span class="concord-label">Avg territories</span>
+          <strong>{concordEntry.avg_territories_at_end.toFixed(1)}</strong>
+        </div>
+      </div>
+      {concordEntry.matches_played < 5 ? (
+        <p class="caveat">Low-N caveat: {concordEntry.matches_played} matches isn't enough for high confidence. Treat as directional.</p>
+      ) : null}
+    </section>
+  ) : null}
+
   {model.benchmarks && Object.keys(model.benchmarks).length > 0 ? (
     <section class="panel content-panel">
       <h2>Benchmarks</h2>
-      <ul class="benchmarks">
-        {Object.entries(model.benchmarks).map(([k, v]) => <li>{k}: {v}</li>)}
-      </ul>
+      <p class="muted small">Per-benchmark scores as reported by the provider or independent evaluators. Fractions (≤1) shown as percentages; raw scores shown as-is. Arena Elo is an integer.</p>
+      <div class="bench-wrap">
+        <table class="benchmarks-table">
+          <thead><tr><th scope="col">Benchmark</th><th scope="col" class="bench-score">Score</th></tr></thead>
+          <tbody>
+            {Object.entries(model.benchmarks).map(([k, v]) => {
+              const display = v > 1 ? v.toLocaleString() : `${(v * 100).toFixed(1)}%`;
+              return (
+                <tr>
+                  <td><code>{k}</code></td>
+                  <td class="bench-score">{display}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </section>
   ) : null}
+
+  <section class="panel content-panel">
+    <h2>Quality &amp; signal</h2>
+    <p class="muted small">Composite quality score (0-100) blends benchmark strength, reference signal, and recency — components renormalize when one is missing. Signal reflects how often this model is cited in tracked AI sources.</p>
+    <div class="qs-grid">
+      <div class="qs-card">
+        <div class="qs-num">{quality.score}<span class="qs-den">/100</span></div>
+        <div class="qs-label">Quality score</div>
+        <ul class="qs-components">
+          {quality.components.map((c) => (
+            <li><span class="qs-c-key">{c.key}</span><span class="qs-c-val">{Math.round(c.value)}</span><span class="qs-c-w">×{c.weight}%</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="qs-card">
+        <div class="qs-num">{signals?.signal_score ?? 0}</div>
+        <div class="qs-label">Signal score</div>
+        {signals && signals.mentions.length > 0 ? (
+          <ul class="qs-mentions">
+            {signals.mentions.slice(0, 5).map((m) => (
+              <li><code>{m.source}</code>{m.ts ? <span class="muted small"> · {m.ts}</span> : null}</li>
+            ))}
+          </ul>
+        ) : <p class="muted small">No tracked references yet.</p>}
+      </div>
+    </div>
+  </section>
 
   <section class="panel content-panel">
     <h2>Timeline</h2>
@@ -273,7 +405,7 @@ const freshness = freshnessForEntity(model, events);
     <section class="panel content-panel">
       <h2>Used by</h2>
       <ul class="tool-list">
-        {usedBy.map((t) => <li><a href={`/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}</li>)}
+        {usedBy.map((t) => <li><a href={`${siteBase}/tools/${t.id}`}>{t.name}</a> · {t.vendor} · {t.category}</li>)}
       </ul>
     </section>
   ) : null}
@@ -283,8 +415,14 @@ const freshness = freshnessForEntity(model, events);
     <ul class="sources">{model.sources.map((s) => <li><a href={s} rel="nofollow noopener">{s}</a></li>)}</ul>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{
+    modelId: model.id,
+    inPrice: model.pricing?.input_per_mtok ?? null,
+    outPrice: model.pricing?.output_per_mtok ?? null,
+    cachedPrice: model.pricing?.cached_input_per_mtok ?? null,
+  }}>
     (() => {
+      if (window.aitrack) window.aitrack("entity_view", { kind: "model", id: modelId });
       document.querySelectorAll("[data-copy-target]").forEach((button) => {
         button.addEventListener("click", async () => {
           const target = document.getElementById(button.dataset.copyTarget);
@@ -299,10 +437,56 @@ const freshness = freshnessForEntity(model, events);
           }
         });
       });
+
+      const estIn = document.getElementById("est-in");
+      const estOut = document.getElementById("est-out");
+      const estCache = document.getElementById("est-cache");
+      const estTotal = document.getElementById("est-total");
+      if (estIn && estOut && estCache && estTotal && inPrice != null && outPrice != null) {
+        const calc = () => {
+          const inp = Math.max(0, Number(estIn.value) || 0);
+          const out = Math.max(0, Number(estOut.value) || 0);
+          const cachePct = Math.min(100, Math.max(0, Number(estCache.value) || 0)) / 100;
+          const effCached = cachedPrice != null ? cachedPrice : inPrice;
+          const cost = ((inp * (1 - cachePct)) / 1e6) * inPrice
+            + ((inp * cachePct) / 1e6) * effCached
+            + (out / 1e6) * outPrice;
+          estTotal.textContent = cost < 0.01 ? `$${cost.toFixed(4)}` : `$${cost.toFixed(2)}`;
+        };
+        [estIn, estOut, estCache].forEach((el) => el.addEventListener("input", calc));
+        calc();
+      }
     })();
   </script>
 
   <style>
+    .status-badge { display: inline-flex; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.74rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
+    .status-deprecated { background: #fef3c7; color: #92400e; }
+    .status-retired { background: #e5e7eb; color: #4b5563; }
+    .status-preview { background: #dbeafe; color: #1e40af; }
+    .concord-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin: 0.8rem 0; }
+    .concord-stat { padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); }
+    .concord-stat .concord-label { display: block; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 0.25rem; }
+    .concord-stat strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; color: var(--text); }
+    .caveat { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+    .bench-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.6rem; }
+    .benchmarks-table { width: 100%; max-width: 520px; border-collapse: collapse; }
+    .benchmarks-table th, .benchmarks-table td { padding: 0.45rem 0.8rem; border-bottom: 1px solid #eef0f4; text-align: left; }
+    .benchmarks-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .benchmarks-table th.bench-score, .benchmarks-table td.bench-score { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
+    .qs-card { border: 1px solid #eef0f4; border-radius: 12px; padding: 1rem 1.1rem; }
+    .qs-num { font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent, #1a4cff); }
+    .qs-den { font-size: 1rem; font-weight: 600; color: var(--muted); }
+    .qs-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-top: 0.3rem; }
+    .qs-components { list-style: none; padding: 0; margin: 0.7rem 0 0; display: flex; flex-direction: column; gap: 0.25rem; }
+    .qs-components li { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.85rem; }
+    .qs-c-key { flex: 1; color: var(--muted); text-transform: capitalize; }
+    .qs-c-val { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .qs-c-w { font-size: 0.72rem; color: var(--muted); }
+    .qs-mentions { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
+    @media (max-width: 640px) { .qs-grid { grid-template-columns: 1fr; } }
+    .small { font-size: 0.85rem; }
     .back { margin: 0 0 1rem; }
     .model-hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.25rem; align-items: start; padding: 1rem 0 1.5rem; }
     .model-hero > *, .dev-grid > * { min-width: 0; }
@@ -330,6 +514,17 @@ const freshness = freshnessForEntity(model, events);
     .availability li { margin: 0.35rem 0; }
     .machine-links { display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.85rem; border-top: 1px solid #edf0f5; }
     .machine-links a { padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--surface-soft); color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+    .cli-box { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--line-soft); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.45rem; align-items: center; }
+    .cli-label { grid-column: 1 / -1; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--muted); }
+    .cli-box code { padding: 0.32rem 0.5rem; border-radius: 6px; background: var(--surface-soft); color: var(--text); font-size: 0.78rem; overflow-wrap: anywhere; }
+    .small-btn { min-height: 30px; padding: 0.2rem 0.55rem; font-size: 0.8rem; }
+    .est-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.85rem; align-items: end; }
+    .est-grid label { display: grid; gap: 0.3rem; font-size: 0.82rem; font-weight: 650; color: var(--muted); }
+    .est-grid input { min-height: 38px; padding: 0.35rem 0.55rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; }
+    .est-out { padding: 0.55rem 0.85rem; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--accent-soft); }
+    .est-out span { display: block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--accent-strong); }
+    .est-out strong { font-size: 1.5rem; color: var(--text); font-variant-numeric: tabular-nums; }
+    .tier-row { margin-top: 0.2rem; }
     .content-panel { margin-top: 1rem; }
     .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
     .timeline li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1rem; padding-top: 0.85rem; border-top: 1px solid #edf0f5; }

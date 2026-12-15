@@ -1,0 +1,49 @@
+{
+  "kind": "repo",
+  "id": "github__storytold_photocraft",
+  "owner": "storytold",
+  "name": "photocraft",
+  "full_name": "storytold/photocraft",
+  "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+  "category": "other",
+  "language": "Rust",
+  "license": "Apache License 2.0",
+  "stars": 82502,
+  "forks": 14468,
+  "open_issues": 6675,
+  "topics": [
+    "art",
+    "image-editing",
+    "image-editing-software",
+    "image-editor",
+    "images",
+    "photo-editing",
+    "rust"
+  ],
+  "homepage": "https://getartcraft.com/apps/photocraft",
+  "repo_url": "https://github.com/storytold/photocraft",
+  "package_urls": [],
+  "created_at": "2026-09-30",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "art",
+    "image-editing",
+    "image-editing-software",
+    "image-editor",
+    "images",
+    "photo-editing",
+    "rust"
+  ],
+  "sources": [
+    "https://github.com/storytold/photocraft"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "Apache License 2.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

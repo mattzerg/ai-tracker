@@ -11,10 +11,12 @@
     "google__gemini-2.5-pro"
   ],
   "oss": false,
+  "last_verified": "2026-12-15",
   "pricing_tiers": [
     {
       "name": "Free",
-      "monthly_usd": 0
+      "monthly_usd": 0,
+      "per_seat": false
     },
     {
       "name": "Pro",
@@ -42,5 +44,6 @@
   "sources": [
     "https://www.perplexity.ai"
   ],
-  "status": "ga"
+  "status": "ga",
+  "radar_ring": "trial"
 }

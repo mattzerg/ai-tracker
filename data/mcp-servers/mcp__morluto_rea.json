@@ -1,0 +1,38 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__morluto_rea",
+  "registry_name": "morluto/rea",
+  "name": "rea",
+  "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/morluto/rea",
+  "homepage": "https://rea.tools",
+  "use_count": 490991,
+  "requires_auth": null,
+  "license": "MIT",
+  "updated_at": "2026-12-06",
+  "tags": [
+    "mcp",
+    "agent-skills",
+    "ai",
+    "android",
+    "claude-code",
+    "cli",
+    "cpp",
+    "typescript",
+    "skill"
+  ],
+  "sources": [
+    "https://github.com/morluto/rea"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "MIT",
+    "last_commit_days": 9,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

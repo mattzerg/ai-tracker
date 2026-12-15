@@ -1,0 +1,53 @@
+{
+  "kind": "repo",
+  "id": "github__superdesigndev_treg",
+  "owner": "superdesigndev",
+  "name": "treg",
+  "full_name": "superdesigndev/treg",
+  "description": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
+  "category": "mcp",
+  "language": "Python",
+  "license": "Other",
+  "stars": 10041,
+  "forks": 1060,
+  "open_issues": 456,
+  "topics": [
+    "agents",
+    "api-keys",
+    "cli",
+    "credentials",
+    "developer-tools",
+    "dsh-plugin",
+    "mcp",
+    "proxy",
+    "python",
+    "registry",
+    "secrets"
+  ],
+  "homepage": "https://treg.to",
+  "repo_url": "https://github.com/superdesigndev/treg",
+  "package_urls": [],
+  "created_at": "2026-07-15",
+  "pushed_at": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "archived": false,
+  "tags": [
+    "agents",
+    "api-keys",
+    "cli",
+    "credentials",
+    "developer-tools",
+    "dsh-plugin",
+    "python"
+  ],
+  "sources": [
+    "https://github.com/superdesigndev/treg"
+  ],
+  "radar_ring": "trial",
+  "security": {
+    "license_spdx": "Other",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

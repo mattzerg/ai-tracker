@@ -1,0 +1,36 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__koala73_worldmonitor",
+  "registry_name": "koala73/worldmonitor",
+  "name": "worldmonitor",
+  "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/koala73/worldmonitor",
+  "homepage": "https://www.worldmonitor.app",
+  "use_count": 91393,
+  "requires_auth": null,
+  "license": "GNU Affero General Public License v3.0",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "agent",
+    "ai",
+    "dashboard",
+    "gemini-cli-extension",
+    "geopolitics",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/koala73/worldmonitor"
+  ],
+  "radar_ring": "adopt",
+  "security": {
+    "license_spdx": "GNU Affero General Public License v3.0",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

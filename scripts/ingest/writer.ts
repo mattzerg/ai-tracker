@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, unlinkSync, writeSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { repoCandidateQueueSchema, type Event, type Model, type Repo, type Tool } from "../../schemas/index.ts";
 import type { EventDiff, ModelDiff, RepoDiff, ToolDiff } from "./diff.ts";
+import { partitionAutoPromote } from "./auto-promote.ts";
 
 export interface WriteTarget {
   /** Absolute path to the data root (with subdirs models/, tools/, repos/, events/). */
@@ -9,8 +10,12 @@ export interface WriteTarget {
   /** True = clear & rewrite; false = additive (added writes only, updated entries get overwritten in place). */
   fresh?: boolean;
   /** True = skip new entries (added.*), only write updated.* + events. Use when supplementary sources
-   * propose new entities that should require human review before being added to the curated set. */
+   * propose new entities that should require human review before being added to the curated set.
+   * EXCEPTION: newly-discovered repos that clear the strict auto-promotion bar
+   * (see auto-promote.ts) are still written, to widen coverage without manual gating. */
   updatesOnly?: boolean;
+  /** Clock for auto-promotion recency checks (defaults to now). */
+  now?: Date;
 }
 
 export interface WriteResult {
@@ -24,13 +29,39 @@ export interface WriteResult {
   paths: string[];
 }
 
-function eventSlug(e: Event): string {
-  // Mirrors data/events/<date>__<entity>__<type>.json — collisions on (date,entity,type) deliberately overwrite.
+function sanitizeFieldSlug(field: string): string {
+  return field.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function eventSlug(e: Event): string {
+  // Disambiguate multi-delta same-day events (e.g. input + output price changes or
+  // multiple benchmark updates on the same day) so neither overwrites the other.
+  if ((e.type === "price_change" || e.type === "benchmark_update") && e.delta?.field) {
+    return `${e.date}__${e.entity}__${e.type}__${sanitizeFieldSlug(e.delta.field)}.json`;
+  }
   return `${e.date}__${e.entity}__${e.type}.json`;
 }
 
 function writeJson(path: string, body: unknown): void {
-  writeFileSync(path, `${JSON.stringify(body, null, 2)}\n`);
+  const dir = dirname(path);
+  mkdirSync(dir, { recursive: true });
+  const tmp = join(dir, `.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`);
+  const payload = `${JSON.stringify(body, null, 2)}\n`;
+  let fd: number | null = null;
+  try {
+    fd = openSync(tmp, "wx", 0o644);
+    writeSync(fd, payload, 0, "utf8");
+    fsyncSync(fd);
+    closeSync(fd);
+    fd = null;
+    renameSync(tmp, path);
+  } catch (err) {
+    if (fd !== null) {
+      try { closeSync(fd); } catch { /* ignore */ }
+    }
+    try { unlinkSync(tmp); } catch { /* ignore */ }
+    throw err;
+  }
 }
 
 export function writeDiff(
@@ -87,12 +118,15 @@ export function writeDiff(
   }
 
   const mergedRepoById = new Map(mergedRepos.map((r) => [r.id, r]));
-  if (!target.updatesOnly) {
-    for (const r of repoDiff.added) {
-      const path = join(root, "repos", `${r.id}.json`);
-      writeJson(path, r);
-      paths.push(path);
-    }
+  // In updatesOnly mode, new repos normally require human review — but those that
+  // clear the strict auto-promotion bar are written straight in to widen coverage.
+  const reposToAdd = target.updatesOnly
+    ? partitionAutoPromote(repoDiff.added, { now: target.now }).promote
+    : repoDiff.added;
+  for (const r of reposToAdd) {
+    const path = join(root, "repos", `${r.id}.json`);
+    writeJson(path, r);
+    paths.push(path);
   }
   for (const u of repoDiff.updated) {
     const merged = mergedRepoById.get(u.id);
@@ -113,7 +147,7 @@ export function writeDiff(
     modelsUpdated: modelDiff.updated.length,
     toolsAdded: target.updatesOnly ? 0 : toolDiff.added.length,
     toolsUpdated: toolDiff.updated.length,
-    reposAdded: target.updatesOnly ? 0 : repoDiff.added.length,
+    reposAdded: reposToAdd.length,
     reposUpdated: repoDiff.updated.length,
     eventsAdded: eventDiff.added.length,
     paths,

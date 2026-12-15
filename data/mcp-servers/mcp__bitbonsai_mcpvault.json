@@ -1,0 +1,30 @@
+{
+  "kind": "mcp-server",
+  "id": "mcp__bitbonsai_mcpvault",
+  "registry_name": "bitbonsai/mcpvault",
+  "name": "mcpvault",
+  "description": "A lightweight Model Context Protocol (MCP) server for safe Obsidian vault access",
+  "category": "mcp",
+  "transport": [
+    "stdio"
+  ],
+  "repo_url": "https://github.com/bitbonsai/mcpvault",
+  "use_count": 1733,
+  "requires_auth": null,
+  "license": "MIT License",
+  "updated_at": "2026-12-01",
+  "tags": [
+    "mcp",
+    "typescript"
+  ],
+  "sources": [
+    "https://github.com/bitbonsai/mcpvault"
+  ],
+  "radar_ring": "assess",
+  "security": {
+    "license_spdx": "MIT License",
+    "last_commit_days": 14,
+    "agent_scan_verdict": "unscanned",
+    "permission_footprint": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "tool",
+  "id": "aiapply",
+  "name": "AIApply",
+  "vendor": "AIApply",
+  "category": "writing",
+  "released": null,
+  "built_on_models": [],
+  "oss": false,
+  "last_verified": "2026-12-15",
+  "pricing_tiers": [],
+  "free_tier": false,
+  "modalities": [
+    "text"
+  ],
+  "links": {
+    "homepage": "https://aiapply.co"
+  },
+  "tags": [
+    "resume",
+    "job-search",
+    "cover-letters"
+  ],
+  "sources": [
+    "https://aiapply.co"
+  ],
+  "status": "ga",
+  "radar_ring": "assess"
+}
