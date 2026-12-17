@@ -8,8 +8,8 @@
   "category": "browser-automation",
   "language": "JavaScript",
   "license": "MIT",
-  "stars": 129868,
-  "forks": 8814,
+  "stars": 130146,
+  "forks": 8825,
   "open_issues": 41,
   "topics": [
     "agent-skills",
@@ -28,7 +28,7 @@
   "repo_url": "https://github.com/Leonxlnx/taste-skill",
   "package_urls": [],
   "created_at": "2026-02-19",
-  "pushed_at": "2026-12-16",
+  "pushed_at": "2026-12-17",
   "last_verified": "2026-12-04",
   "archived": false,
   "tags": [
