@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-18",
+  "entity": "google__gemini-4-carbon",
+  "type": "benchmark_update",
+  "summary": "LMArena text leaderboard snapshot (2026-12-18): #1 GPT-6.3 Astra (Max) (1546), #2 Gemini 4 Carbon (High) (1538), #3 Gemini 4 Argon (High) (1531), #4 Gemini 4 Neon (xHigh) (1521), #5 Claude Opus 5.5 (High) (1511).",
+  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  "submitted_by": "ingest-bot"
+}

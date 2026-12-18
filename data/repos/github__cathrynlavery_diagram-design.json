@@ -8,8 +8,8 @@
   "category": "coding-agent",
   "language": "HTML",
   "license": "MIT",
-  "stars": 82596,
-  "forks": 5681,
+  "stars": 82789,
+  "forks": 5692,
   "open_issues": 31,
   "topics": [
     "agent-skills",
@@ -25,7 +25,7 @@
   "repo_url": "https://github.com/cathrynlavery/diagram-design",
   "package_urls": [],
   "created_at": "2026-04-16",
-  "pushed_at": "2026-12-16",
+  "pushed_at": "2026-12-18",
   "last_verified": "2026-12-05",
   "archived": false,
   "tags": [

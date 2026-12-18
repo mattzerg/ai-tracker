@@ -8,8 +8,8 @@
   "category": "coding-agent",
   "language": "Rust",
   "license": "Apache-2.0",
-  "stars": 127508,
-  "forks": 7777,
+  "stars": 127918,
+  "forks": 7806,
   "open_issues": 56,
   "topics": [
     "agent-skills",
@@ -22,7 +22,7 @@
   "repo_url": "https://github.com/pbakaus/impeccable",
   "package_urls": [],
   "created_at": "2025-11-16",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-18",
   "last_verified": "2026-12-06",
   "archived": false,
   "tags": [
