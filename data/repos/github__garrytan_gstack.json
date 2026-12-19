@@ -8,8 +8,8 @@
   "category": "skill",
   "language": "TypeScript",
   "license": "MIT",
-  "stars": 144739,
-  "forks": 21464,
+  "stars": 144916,
+  "forks": 21475,
   "topics": [
     "agent-skills",
     "ai-agents",
@@ -21,7 +21,7 @@
   "repo_url": "https://github.com/garrytan/gstack",
   "package_urls": [],
   "created_at": "2026-03-11",
-  "pushed_at": "2026-12-18",
+  "pushed_at": "2026-12-19",
   "last_verified": "2026-12-06",
   "archived": false,
   "tags": [
